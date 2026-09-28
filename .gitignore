@@ -33,6 +33,9 @@ next-env.d.ts
 dist/
 dist
 
+# Server-only API secrets (copy config.sample.php on host)
+frontend/public/api/config.php
+
 # Environment files (comprehensive coverage)
 
 *token.json*

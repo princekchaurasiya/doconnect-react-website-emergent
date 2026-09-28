@@ -18,6 +18,7 @@ npm run deploy:zip
 
 ## After go-live
 
+- [CPANEL-FORMS-ADMIN.md](./CPANEL-FORMS-ADMIN.md) — booking form + `/admin` leads (MySQL on Venture).
 - [GSC-SITEMAP.md](./GSC-SITEMAP.md) — Search Console sitemap.
 - [BACKEND-PRODUCTION.md](./BACKEND-PRODUCTION.md) — API later.
 
