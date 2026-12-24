@@ -13,11 +13,20 @@ const queryClient = new QueryClient({
   },
 });
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
+const container = document.getElementById("root");
+const app = (
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
     </QueryClientProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// Pages written by scripts/prerender.mjs already contain the rendered markup (and the correct
+// <title>/<meta>/<link rel="canonical"> in <head>), so hydrate it. The generic app shell
+// (served for unknown URLs) has an empty #root and is rendered from scratch.
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app);
+} else {
+  ReactDOM.createRoot(container).render(app);
+}

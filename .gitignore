@@ -97,3 +97,6 @@ credentials.json
 
 # Lead/patient data exports - never commit
 deploy/*-production-import.sql
+
+# prerender temp
+frontend/.prerender/

@@ -1,6 +1,15 @@
 import { Helmet } from "react-helmet-async";
 import { SITE, localBusinessSchema, IMAGES, GEO_COORDINATES } from "../data/site";
+import { canonicalUrl, absoluteUrl } from "../lib/canonical";
 
+/**
+ * Per-page head tags. Each page renders exactly one <Seo/>.
+ *
+ * public/index.html deliberately contains NO title / description / canonical / geo tags:
+ * those come only from here, so there is exactly one of each. At build time
+ * scripts/prerender.mjs renders every route and writes these tags into that route's
+ * static HTML, so crawlers that do not run JavaScript see the same correct tags.
+ */
 export default function Seo({
   title,
   description,
@@ -9,7 +18,8 @@ export default function Seo({
   image = IMAGES.hero,
   noindex = false,
 }) {
-  const url = `${SITE.domain}${path}`;
+  const url = canonicalUrl(path);
+  const imageUrl = absoluteUrl(image);
   const schemas = [localBusinessSchema, ...jsonLd];
   const geoPosition = `${GEO_COORDINATES.latitude};${GEO_COORDINATES.longitude}`;
   const icbm = `${GEO_COORDINATES.latitude}, ${GEO_COORDINATES.longitude}`;
@@ -17,7 +27,7 @@ export default function Seo({
     <Helmet htmlAttributes={{ lang: "en-IN" }}>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
+      {noindex ? null : <link rel="canonical" href={url} />}
       {noindex ? (
         <meta name="robots" content="noindex, follow" />
       ) : (
@@ -33,11 +43,11 @@ export default function Seo({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={imageUrl} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={imageUrl} />
       {schemas.map((s, i) => (
         <script key={i} type="application/ld+json">
           {JSON.stringify(s)}
