@@ -4,12 +4,15 @@
  *   node scripts/seo-validate.mjs                        # checks the files in build/
  *   node scripts/seo-validate.mjs --base http://localhost:8099   # fetches over HTTP as Googlebot smartphone
  *   node scripts/seo-validate.mjs --base https://www.doconnect.org --only /blog/home-visit-doctor-borivali-west
+ *   node scripts/seo-validate.mjs --base https://www.doconnect.org --ip 45.199.139.32   # new host, before DNS cutover
  *
  * For each page: exactly one canonical equal to https://www.doconnect.org<path>, exactly one <title>,
  * one meta description, unique title + description across the site, og:url equal to the canonical,
  * exactly one <h1>, and no homepage canonical on a deep URL.
  */
 import fs from "node:fs";
+import http from "node:http";
+import https from "node:https";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -32,7 +35,35 @@ function sitemapPaths() {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&")).pathname);
 }
 
+/** Like curl --resolve: connect to a specific IP while sending the real host name (pre-DNS-cutover checks). */
+function getViaIp(url, ip) {
+  const u = new URL(url);
+  const mod = u.protocol === "https:" ? https : http;
+  return new Promise((resolve, reject) => {
+    const req = mod.request(
+      {
+        host: ip,
+        port: u.port || (u.protocol === "https:" ? 443 : 80),
+        path: u.pathname + u.search,
+        method: "GET",
+        servername: u.hostname,
+        rejectUnauthorized: false,
+        headers: { Host: u.host, "User-Agent": GOOGLEBOT_UA },
+      },
+      (res) => {
+        let body = "";
+        res.setEncoding("utf8");
+        res.on("data", (c) => (body += c));
+        res.on("end", () => resolve({ status: res.statusCode, html: body, location: res.headers.location }));
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
+}
+
 async function getHtml(routePath) {
+  if (base && argValue("--ip")) return getViaIp(`${base.replace(/\/$/, "")}${routePath}`, argValue("--ip"));
   if (base) {
     // --forward-https: a local test server on plain http pretends the request came in over https
     const headers = { "User-Agent": GOOGLEBOT_UA, ...(args.includes("--forward-https") ? { "X-Forwarded-Proto": "https" } : {}) };
