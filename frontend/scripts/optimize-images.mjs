@@ -74,9 +74,10 @@ async function variants({ input, outDirRel, base, widths, fallback }) {
     const resized = () => sharp(input).rotate().resize({ width: w, withoutEnlargement: true });
     const avif = path.join(outDir, `${base}-${w}.avif`);
     const webp = path.join(outDir, `${base}-${w}.webp`);
+    const fresh = (f) => fs.existsSync(f) && fs.statSync(f).mtimeMs >= fs.statSync(input).mtimeMs; // skip unchanged
     if (!checkOnly) {
-      await resized().avif(AVIF).toFile(avif);
-      await resized().webp(WEBP).toFile(webp);
+      if (!fresh(avif)) await resized().avif(AVIF).toFile(avif);
+      if (!fresh(webp)) await resized().webp(WEBP).toFile(webp);
     } else if (!fs.existsSync(avif) || !fs.existsSync(webp)) throw new Error(`missing variants for ${base}-${w}`);
     const m = await sharp(webp).metadata();
     sizes.push({ w: m.width, h: m.height, avifBytes: fs.statSync(avif).size, webpBytes: fs.statSync(webp).size });
@@ -104,6 +105,12 @@ for (const file of fs.readdirSync(blogDir).filter((f) => /\.jpe?g$/i.test(f))) {
   const base = file.replace(/\.jpe?g$/i, "");
   const v = await variants({ input: path.join(blogDir, file), outDirRel: "images/blog", base, widths: BLOG_WIDTHS, fallback: false });
   manifest[`/images/blog/${file}`] = { dir: "/images/blog", base, width: v.original.w, height: v.original.h, widths: v.sizes.map(({ w, h }) => ({ w, h })) };
+}
+
+// Team portraits (prepared by scripts/make-team-photos.mjs into image-src/team/)
+for (const name of ["prince-chaurasiya", "priyanka-gupta", "swaroop-choudhari"]) {
+  const v = await variants({ input: path.join(root, "image-src", "team", `${name}.jpg`), outDirRel: "images/team", base: name, widths: [420, 640, 960], fallback: true });
+  manifest[`/images/team/${name}.jpg`] = { dir: "/images/team", base: name, width: v.fallback.w, height: v.fallback.h, widths: v.sizes.map(({ w, h }) => ({ w, h })) };
 }
 
 {

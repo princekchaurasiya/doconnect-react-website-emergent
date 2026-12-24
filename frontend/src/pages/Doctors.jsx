@@ -1,66 +1,105 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Stethoscope, ShieldCheck, Clock, Phone, ArrowRight } from "lucide-react";
 import Seo, { breadcrumbSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
-import Founder from "../components/Founder";
+import { CoFounders, DoctorPanel } from "../components/Team";
 import CtaBand from "../components/CtaBand";
-import { SITE } from "../data/site";
-import { FOUNDER } from "../data/team";
+import { SITE, ORGANIZATION_ID } from "../data/site";
+import { FOUNDER, FOUNDER_ID, COFOUNDER, DOCTOR_PANEL } from "../data/team";
 
 const APPROACH = [
-  { icon: ShieldCheck, title: "Verified qualifications", text: "Every doctor in the Doconnect network is verified for qualifications and registration before seeing patients." },
-  { icon: Stethoscope, title: "Home-setting experience", text: "Our doctors are experienced in assessing and managing patients at home — with ICU and emergency care backgrounds." },
+  { icon: ShieldCheck, title: "Qualified doctors", text: "Doctors on the Doconnect panel are qualified physicians. Their qualifications and areas of practice are listed on this page." },
+  { icon: Stethoscope, title: "Care in the home setting", text: "Doctors assess and manage patients in their own home, and advise on follow-up or hospital referral when the situation needs it." },
   { icon: Clock, title: "Matched to your need", text: "When you call, we match the right doctor to the patient's condition, location and urgency." },
 ];
 
-export default function Doctors() {
-  const doctorSchema = {
+const WORKS_FOR = { "@id": ORGANIZATION_ID };
+const img = (p) => `${SITE.domain}${p}`;
+
+/**
+ * People schema. Only facts supplied by the business are used: no registration numbers, awards or ratings are
+ * invented. Physician nodes carry qualification text in `description`/`knowsAbout` rather than guessed
+ * schema.org enumerations.
+ */
+const peopleSchema = [
+  {
     "@context": "https://schema.org",
     "@type": "Physician",
+    "@id": `${SITE.domain}/doctors#${FOUNDER_ID}`,
     name: FOUNDER.name,
-    jobTitle: "General Practitioner",
+    jobTitle: FOUNDER.role,
     description: FOUNDER.bio,
-    image: `${SITE.domain}${FOUNDER.photo}`,
-    worksFor: { "@type": "MedicalBusiness", name: "Doconnect", url: SITE.domain },
-  };
+    image: img(FOUNDER.photo),
+    url: `${SITE.domain}/doctors#${FOUNDER_ID}`,
+    worksFor: WORKS_FOR,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE.domain}/doctors#${COFOUNDER.id}`,
+    name: COFOUNDER.name,
+    jobTitle: `${COFOUNDER.role}, ${COFOUNDER.roleDetail}`,
+    description: COFOUNDER.bio,
+    image: img(COFOUNDER.photo),
+    url: `${SITE.domain}/doctors#${COFOUNDER.id}`,
+    worksFor: WORKS_FOR,
+    sameAs: [COFOUNDER.association.url],
+  },
+  ...DOCTOR_PANEL.map((d) => ({
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "@id": `${SITE.domain}/doctors#${d.id}`,
+    name: d.name,
+    jobTitle: d.specialty ? `Physician, ${d.specialty}` : "Physician",
+    description: [d.qualification, d.specialty, d.experience, d.areas ? `Teleconsultation for ${d.areas.join(", ")}` : null]
+      .filter(Boolean)
+      .join(". "),
+    image: img(d.photo),
+    url: `${SITE.domain}/doctors#${d.id}`,
+    ...(d.areas ? { knowsAbout: d.areas } : {}),
+    worksFor: WORKS_FOR,
+  })),
+];
 
+export default function Doctors() {
   return (
     <>
       <Seo
-        title="Our Doctors | Dr. Anoop Jaiswar | Doconnect Mumbai"
-        description="Meet Dr. Anoop Jaiswar, founder of Doconnect. Doctor home visits on the Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line."
+        title="Our Doctors & Co-Founders | Doconnect Mumbai"
+        description="Meet Doconnect's co-founders Dr. Anoop Jaiswar and Prince Chaurasiya, and doctors Swaroop Choudhari and Priyanka Gupta. Western line home visits, Mumbai."
         path="/doctors"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Doctors", path: "/doctors" }]),
-          doctorSchema,
+          ...peopleSchema,
         ]}
       />
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Our Doctors</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Our Doctors &amp; Co-Founders</p>
             <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-              Doctor-led care, from our founder to your doorstep
+              Doctor-led care, from our founders to your doorstep
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Doconnect is founded and led by a physician who has spent over a decade in Mumbai's hospitals and ICUs.
-              Every doctor in our network is verified, experienced in home settings, and matched to your patient's
-              specific need.
+              Doconnect is co-founded by Dr. Anoop Jaiswar, a physician with over a decade of clinical and ICU
+              experience, and Prince Chaurasiya, who leads technology and operations. Alongside them, our doctor panel
+              includes Dr. Swaroop Choudhari and Dr. Priyanka Gupta. When you call, we match the right doctor to the
+              patient's need.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <Founder />
+      <CoFounders detailed />
+      <DoctorPanel />
 
       <section className="bg-white py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">The wider Doconnect network</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">How Doconnect works with doctors</h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              Beyond our founding physician, Doconnect works with a verified network of doctors, nurses and
-              physiotherapists on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour
-              line.
+              Doconnect coordinates doctors, nurses and physiotherapists on the Western line, from Borivali to Bandra.
+              Not the Central line. Not the Harbour line.
             </p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">

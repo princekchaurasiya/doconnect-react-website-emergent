@@ -16,6 +16,9 @@ import { POSTS, postPath } from "./posts";
  */
 export const PAGE_LASTMOD = {
   "/locations/doctor-home-visit-borivali": "2026-12-24", // title, H1, description and intro rewritten
+  "/": "2026-12-24", // co-founders + doctor panel sections added
+  "/about": "2026-12-24", // co-founders section
+  "/doctors": "2026-12-24", // co-founders + doctor panel
 };
 
 export const STATIC_PAGES = [

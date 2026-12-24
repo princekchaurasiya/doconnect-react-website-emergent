@@ -208,6 +208,10 @@ export const localBusinessSchema = {
     longitude: GEO_COORDINATES.longitude,
   },
   hasMap: SITE.directionsUrl,
+  founder: [
+    { "@type": "Person", "@id": `${SITE.domain}/doctors#dr-anoop-jaiswar`, name: "Dr. Anoop Jaiswar", jobTitle: "Co-Founder & General Physician", url: `${SITE.domain}/doctors#dr-anoop-jaiswar` },
+    { "@type": "Person", "@id": `${SITE.domain}/doctors#prince-chaurasiya`, name: "Prince Chaurasiya", jobTitle: "Co-Founder, Technology & technical operations", url: `${SITE.domain}/doctors#prince-chaurasiya` },
+  ],
   openingHoursSpecification: OPEN_ALL_WEEK,
   areaServed: SERVICE_AREAS.map((name) => {
     const node = { "@type": "AdministrativeArea", name: `${name}, Mumbai` };

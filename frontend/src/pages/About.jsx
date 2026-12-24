@@ -3,7 +3,7 @@ import { ArrowRight, HeartHandshake, MapPin, ShieldCheck, Clock } from "lucide-r
 import Seo, { breadcrumbSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import Picture from "../components/Picture";
-import Founder from "../components/Founder";
+import { CoFounders } from "../components/Team";
 import CtaBand from "../components/CtaBand";
 import { IMAGES } from "../data/site";
 
@@ -61,7 +61,7 @@ export default function About() {
         </div>
       </section>
 
-      <Founder />
+      <CoFounders />
 
       <section className="bg-slate-50 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

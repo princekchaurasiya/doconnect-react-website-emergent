@@ -8,7 +8,7 @@ import Seo, { faqSchema, breadcrumbSchema } from "../components/Seo";
 import Picture, { preloadProps } from "../components/Picture";
 import Reveal, { MaskedLine } from "../components/Reveal";
 import MapSection from "../components/MapSection";
-import Founder from "../components/Founder";
+import { CoFounders, DoctorPanel } from "../components/Team";
 import CtaBand, { EmergencyNote } from "../components/CtaBand";
 import { SITE, TRUST_STRIP, IMAGES, webSiteSchema, SERVICE_AREA_LINE, SERVICE_AREA_TEXT } from "../data/site";
 import { SERVICES } from "../data/services";
@@ -321,7 +321,8 @@ export default function Home() {
         </div>
       </section>
 
-      <Founder compact />
+      <CoFounders />
+      <DoctorPanel compact />
 
       {/* PACKAGES PREVIEW */}
       <section className="py-16 sm:py-24 bg-slate-50" data-testid="packages-section">
