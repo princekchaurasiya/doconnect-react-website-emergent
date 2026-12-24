@@ -1,0 +1,120 @@
+# DOConnect SEO fix implementation report
+
+Date: 2026-12-24. Source audit: `deploy/SEO-AUDIT-2026-12-24.md` (82 URLs). Per-URL decisions: `deploy/SEO-FIX-URL-DECISIONS.csv`. Test evidence: `deploy/SEO-FIX-VALIDATION-REPORT.md`.
+
+Status legend: **DONE** = implemented and verified offline/locally. **PARTIAL** = implemented, part needs an owner. **BLOCKED** = cannot be done from the repository (needs hosting access or business information).
+
+## Summary
+
+| Area | Item | Status |
+|---|---|---|
+| Content | A1/A2 area article vs location page consolidation | DONE |
+| Content | A3 keyword-overlap check against search data | BLOCKED (needs Search Console export) |
+| Content | A4 real publication dates | BLOCKED (needs business input) |
+| Trust | C1/C2 unsupported medical and credential claims | PARTIAL (register produced, owner must confirm) |
+| Schema | D1 organisation / location / article schema | DONE |
+| Schema | D2 walk-in availability in schema | PARTIAL (not asserted; needs owner confirmation) |
+| Linking | B1-B3 internal link architecture | DONE |
+| Redirects | F1 first-hop redirect at host level | BLOCKED (vhost/panel) |
+| Redirects | `.html` duplicates, retired URLs (app level) | DONE |
+| Performance | E1 caching headers | DONE |
+| Performance | E2 image dimensions, formats, self-hosting | DONE |
+| Low priority | favicon, titles/descriptions, sitemap lastmod | DONE (favicon design needs approval) |
+| New | Co-founders section and doctor panel | DONE (credentials need owner confirmation) |
+
+## A1/A2 - area articles vs location pages
+
+Evidence (`frontend/scripts/area-pair-analysis.mjs`): the 12 area articles were 79-94% identical template text, and their few area-specific sentences already appear on the matching location page.
+
+Decision: one URL per intent.
+- 11 area articles (`/blog/home-visit-doctor-{kandivali, malad, goregaon, ram-mandir, jogeshwari, andheri-west, andheri, vile-parle, santacruz, khar, bandra}`) are retired with a permanent 301 to `/locations/doctor-home-visit-{area}` (`frontend/public/.htaccess`, `src/data/areaBlogMap.js`). They are removed from the sitemap, from internal links and from the build.
+- Borivali is kept as the single informational guide (`/blog/home-visit-doctor-borivali-west`): new title, H1, description and intro ("what to expect"). The transactional Borivali location page was rewritten to a different intent.
+- No content was invented: the Borivali text re-uses facts already on the site (service line, office, hours, emergency note).
+
+## A3 - keyword overlap with real data (BLOCKED)
+
+The audit cannot be completed from the repository: it needs a Search Console performance export (queries by page, 3-12 months). Until then the consolidation above rests on text duplication, not on ranking data. Recommendation: after deploy, export queries for the 11 retired URLs and confirm that the location pages pick up the impressions.
+
+## A4 - publication dates (BLOCKED)
+
+Post dates in `src/data/posts.js` were not changed because the real original publication dates are not in the repository. Sitemap `lastmod` was made honest instead: it appears only where a page was really changed in this work (`PAGE_LASTMOD` in `src/data/routes.js`) or where a post carries its own `updated`; elsewhere it is omitted rather than invented.
+
+## B1-B3 - internal linking
+
+`src/data/relations.js` builds links from facts already in the data: geography order (neighbouring areas), keyword-matched services and articles, and load-balanced related posts, so no post becomes an orphan and the hub pages are not over-linked.
+
+Unique pages linking in (before -> after, `deploy/seo-fix-2026-12-24/data/link-stats.json`):
+
+| Page group | All links, min/median/max | Contextual (inside `<main>`), min/median/max |
+|---|---|---|
+| Location pages (12) | 81/81/81 -> 70/70/70 | 15/16/69 -> 19/24/46 |
+| Service pages (10) | 2/81/81 -> 17/70/70 | 2/17/24 -> 15/18/25 |
+| Blog posts (44 -> 33) | 1/2/46 -> 3/6/25 | 1/2/46 -> 3/6/25 |
+
+Reading: the minimum inbound for blog posts went from 1 to 3 and for service pages from 2 to 15 contextual links; the drop in "all links" is the 11 retired area articles that no longer link anywhere. The regression suite also fails the build if an internal link points to a redirected or missing URL.
+
+## C1/C2 - medical and credential claims (PARTIAL)
+
+Principle: no fabricated credentials, ratings, outcomes or reviews.
+
+Done in code:
+- Removed "Doctors available now" from the home hero (a live-availability claim with no data behind it); it now says "Open 24 hours".
+- Removed "every doctor is verified for qualifications and registration" and "ICU and emergency backgrounds" from `/doctors`.
+- Testimonials are not shown; the page says only the Google listing is the public review record.
+- Registration numbers are never printed unless supplied (`registration: null` in `src/data/team.js`).
+
+Register: `deploy/seo-fix-2026-12-24/data/claims-register.md` (generated by `frontend/scripts/claims-scan.mjs`). Items needing owner confirmation:
+1. Dr. Anoop Jaiswar: BLS certification (Kokilaben Dhirubhai Ambani Hospital), "10+ years clinical and ICU experience", MCGM felicitation, Senior Resident Medical Officer (`src/data/team.js`).
+2. Prince Chaurasiya: "12 years in IT problem-solving"; LeadTroopers association (shown as a separate business).
+3. Dr. Swaroop Choudhari and Dr. Priyanka Gupta: MD/MBBS, specialty, years and the 15 teleconsultation areas, exactly as supplied. Registration numbers are missing.
+4. Whether fitness certificates and 2D Echo can be delivered by teleconsultation.
+5. A named medical reviewer for articles: not added, because no reviewer data exists.
+6. "Prince Chaurasiya" appears in the unused `TESTIMONIALS` data in `src/data/site.js`; recommend deleting it.
+
+## D - structured data
+
+- Organisation node is `MedicalBusiness` (a LocalBusiness subtype) with address, phone, hours, geo, area served, and `founder` references.
+- Each location page has a `Service` node whose provider is the organisation (not a separate fake "clinic" per area).
+- Blog posts use `BlogPosting` with real `datePublished`/`dateModified` only where known.
+- `/doctors` has `Physician`/`Person` nodes for the four people, with only supplied facts (no `aggregateRating`, no registration numbers).
+- FAQ schema only where the questions are visible on the page (checked by the regression suite).
+- D2 (walk-in availability): not asserted anywhere. Needs the owner to confirm if the Google Business Profile should say walk-in; recommendation: keep it as a home-visit business and do not claim walk-in.
+
+## E1 - caching
+
+`public/.htaccess`: hashed JS/CSS `max-age=31536000, immutable`; HTML `max-age=0, must-revalidate`; images, sitemap, robots, favicon 30 days and not immutable; AVIF mime type added. Verified for GET and HEAD with `frontend/scripts/check-headers.mjs` (also usable against production after deploy).
+
+## E2 - images
+
+- All images have width/height from a manifest of real pixel sizes (no layout shift).
+- AVIF + WebP + JPG fallback at several widths via `sharp`; `Picture.jsx` builds the `srcset`.
+- LCP/hero image is eager with `fetchpriority=high` and a preload; everything else is lazy.
+- Unsplash hot-linking removed: stock photos are self-hosted (`image-src/stock`), with alt text rewritten to describe what is actually in each picture.
+- Image pipeline is incremental (`npm run images:optimize` skips unchanged outputs).
+
+## F1 - redirects at the host (BLOCKED)
+
+The application-level rules in `.htaccess` handle www/https/trailing slash/`.html` on LiteSpeed, but the very first hop (http -> https, non-www -> www) for DNS that still points elsewhere is a vhost/panel setting. Action for the host: force HTTPS and `www` at the vhost so every variant reaches the final URL in one 301. Do not change DNS or hosting without approval.
+
+## Low-priority items
+
+- `.html` duplicates: `/page.html` -> 301 `/page`; `index.html` -> `/`.
+- Favicon: SVG + ICO + 180x180 apple-touch icon generated from the existing wordmark; **needs design approval**; replace with a real logo file when you have one.
+- Titles/descriptions: 51 pages have new metadata; titles are at most 60 and descriptions at most 160 characters (regression suite: 0 WARN).
+- `lang="en-IN"` on the document.
+
+## New feature in this release - co-founders and doctor panel
+
+- Home: co-founders (Dr. Anoop Jaiswar, Prince Chaurasiya) and a three-card doctor panel.
+- About: co-founders.
+- `/doctors`: full co-founder profiles and a full doctor panel (Dr. Anoop Jaiswar's entry links to his single full profile; no duplicate profile).
+- Portraits were cropped and lightly brightened only (faces/expressions untouched). Dr. Priyanka Gupta's source is a small promotional poster: a proper portrait and consent are recommended.
+
+## Not done
+
+- Lighthouse / PageSpeed lab run: not run in this environment, so there are no Core Web Vitals numbers in this report (and no field/CrUX claims are made).
+- Real logo, real photographs, GBP changes, Search Console actions: owner tasks.
+
+## Deployment instructions
+
+See the last section of `deploy/SEO-FIX-VALIDATION-REPORT.md`.

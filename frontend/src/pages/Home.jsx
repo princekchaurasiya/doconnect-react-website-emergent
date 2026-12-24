@@ -118,7 +118,7 @@ export default function Home() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-60" />
                       <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-600" />
                     </span>
-                    Doctors available now
+                    Open 24 hours
                   </p>
                   <p className="mt-1 text-xs text-slate-500">Western line · Borivali to Bandra</p>
                 </div>
