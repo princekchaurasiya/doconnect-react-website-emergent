@@ -61,6 +61,11 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/services" className="font-medium text-teal-700 hover:text-teal-800 transition-colors">
+                  All home services
+                </Link>
+              </li>
             </ul>
           </div>
           <div>

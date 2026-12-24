@@ -27,7 +27,7 @@ export default function Doctors() {
   return (
     <>
       <Seo
-        title="Our Doctors | Dr. Anoop Jaiswar & Verified Doctor Network | Doconnect Mumbai"
+        title="Our Doctors | Dr. Anoop Jaiswar | Doconnect Mumbai"
         description="Meet Dr. Anoop Jaiswar, founder of Doconnect. Doctor home visits on the Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line."
         path="/doctors"
         jsonLd={[

@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal, { MaskedLine } from "../components/Reveal";
+import Picture from "../components/Picture";
 import CtaBand, { EmergencyNote } from "../components/CtaBand";
 import NapBlock from "../components/NapBlock";
 import { SITE, IMAGES, ORGANIZATION_ID, SERVICE_AREAS, SERVICE_AREA_LINE } from "../data/site";
@@ -44,8 +45,8 @@ export default function DoctorHomeVisit() {
   return (
     <>
       <Seo
-        title="Doctor Home Visit in Mumbai | Book a Doctor at Home | Doconnect"
-        description="How a doctor home visit in Mumbai works: book a doctor at home on the Western line, Borivali to Bandra. Not Central or Harbour. Open 24 hours. Call 084248 45423."
+        title="Doctor Home Visit Mumbai | Book a Doctor at Home | Doconnect"
+        description="How a Mumbai doctor home visit works. Book a doctor at home on the Western line, Borivali to Bandra. Not Central or Harbour. Open 24 hours. Call 084248 45423."
         path="/doctor-home-visit-mumbai"
         jsonLd={[
           breadcrumbSchema([
@@ -116,7 +117,7 @@ export default function DoctorHomeVisit() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
           <Reveal>
             <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12)]">
-              <img src={IMAGES.consult} alt={IMAGES.consultAlt} loading="lazy" className="w-full h-[340px] object-cover" />
+              <Picture src={IMAGES.consult} alt={IMAGES.consultAlt} sizes="(min-width: 1024px) 600px, 100vw" className="w-full h-[340px] object-cover" />
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -211,7 +212,7 @@ export default function DoctorHomeVisit() {
           <Reveal className="mt-14">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Guides in this cluster</h2>
             <p className="mt-3 text-slate-600 leading-relaxed">
-              Each question and each Western-line station has its own page. The name, address and phone stay the same.
+              Each question has its own guide, and every Western-line station has its own page in the list above. The name, address and phone stay the same.
             </p>
             <ul className="mt-5 space-y-2">
               {CLUSTER_POSTS.map((p) => (

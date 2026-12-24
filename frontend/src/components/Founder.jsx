@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { BadgeCheck, ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
+import Picture from "./Picture";
 import { FOUNDER } from "../data/team";
 
 export default function Founder({ compact = false }) {
@@ -12,7 +13,7 @@ export default function Founder({ compact = false }) {
             <Reveal className="lg:col-span-5">
               <div className="relative max-w-sm mx-auto lg:mx-0">
                 <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.15)]">
-                  <img src={FOUNDER.photo} alt={FOUNDER.photoAlt} loading="lazy" className="w-full aspect-[4/5] object-cover object-top" data-testid="founder-photo" />
+                  <Picture src={FOUNDER.photo} alt={FOUNDER.photoAlt} sizes="(min-width: 1024px) 420px, 90vw" className="w-full aspect-[4/5] object-cover object-top" data-testid="founder-photo" />
                 </div>
                 <div className="absolute -bottom-4 left-4 right-4 rounded-2xl border border-slate-100 bg-white/95 backdrop-blur px-5 py-3.5 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.12)]">
                   <p className="text-sm font-bold text-slate-900">{FOUNDER.name}</p>
@@ -46,7 +47,7 @@ export default function Founder({ compact = false }) {
           <Reveal className="lg:col-span-5">
             <div className="relative max-w-sm mx-auto lg:mx-0">
               <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.15)]">
-                <img src={FOUNDER.photo} alt={FOUNDER.photoAlt} loading="lazy" className="w-full aspect-[4/5] object-cover object-top" data-testid="founder-photo" />
+                <Picture src={FOUNDER.photo} alt={FOUNDER.photoAlt} sizes="(min-width: 1024px) 420px, 90vw" className="w-full aspect-[4/5] object-cover object-top" data-testid="founder-photo" />
               </div>
               <div className="absolute -bottom-4 left-4 right-4 rounded-2xl border border-slate-100 bg-white/95 backdrop-blur px-5 py-4 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.12)]">
                 <p className="text-sm font-bold text-slate-900">{FOUNDER.name}</p>

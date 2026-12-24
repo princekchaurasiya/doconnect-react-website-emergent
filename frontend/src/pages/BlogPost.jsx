@@ -2,11 +2,15 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { Clock, ChevronRight, ArrowRight, Phone } from "lucide-react";
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
+import Picture from "../components/Picture";
 import { EmergencyNote } from "../components/CtaBand";
 import NapBlock from "../components/NapBlock";
 import { SITE } from "../data/site";
 import { POSTS, postPath } from "../data/posts";
-import { LOCATIONS, locationPath } from "../data/locations";
+import { locationPath } from "../data/locations";
+import { AREA_ARTICLE_REDIRECTS } from "../data/areaBlogMap";
+import { relatedPosts, servicesForPost, locationsForPost } from "../data/relations";
+import { postTitleTag, postDescription } from "../data/seoOverrides";
 
 const formatDate = (d) =>
   new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
@@ -14,18 +18,24 @@ const formatDate = (d) =>
 export default function BlogPost() {
   const { slug } = useParams();
   const post = POSTS.find((p) => p.slug === slug);
+  // Retired area articles are 301-redirected to their location page by the server (public/.htaccess);
+  // this covers in-app navigation to a stale link.
+  if (!post && AREA_ARTICLE_REDIRECTS[slug]) return <Navigate to={AREA_ARTICLE_REDIRECTS[slug]} replace />;
   if (!post) return <Navigate to="/blog" replace />;
   if (post.isResourceLink && post.resourcePath) {
     return <Navigate to={post.resourcePath} replace />;
   }
   const path = postPath(post.slug);
-  const related = POSTS.filter((p) => p.slug !== slug && !p.isResourceLink).slice(0, 3);
+  const related = relatedPosts(post, 4);
+  const aboutServices = servicesForPost(post, 3);
+  const nearLocations = locationsForPost(post, 3);
   const relatedPath = (p) => (p.isResourceLink && p.resourcePath ? p.resourcePath : postPath(p.slug));
   const absoluteImage = post.image.startsWith("http") ? post.image : `${SITE.domain}${post.image}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    inLanguage: "en-IN",
     headline: post.title,
     description: post.metaDescription,
     image: absoluteImage,
@@ -35,15 +45,23 @@ export default function BlogPost() {
     author: { "@type": "Organization", name: "Doconnect Editorial Team", url: SITE.domain },
     publisher: { "@type": "Organization", name: "Doconnect", url: SITE.domain },
     mainEntityOfPage: `${SITE.domain}${path}`,
+    // Only emitted when the business has supplied (and approved) a named reviewer / sources. Never invented.
+    ...(post.reviewedBy
+      ? { reviewedBy: { "@type": "Person", name: post.reviewedBy.name, ...(post.reviewedBy.credentials ? { jobTitle: post.reviewedBy.credentials } : {}) } }
+      : {}),
+    ...(post.references?.length ? { citation: post.references.map((r) => r.url) } : {}),
   };
 
   return (
     <>
       <Seo
-        title={`${post.title} | Doconnect Blog`}
-        description={post.metaDescription}
+        title={postTitleTag(post)}
+        description={postDescription(post)}
         path={path}
         image={absoluteImage}
+        ogType="article"
+        published={post.date}
+        modified={post.updated}
         jsonLd={[
           articleSchema,
           faqSchema(post.faq),
@@ -74,6 +92,12 @@ export default function BlogPost() {
               <span>Published {formatDate(post.date)}</span>
               <span>Updated {formatDate(post.updated)}</span>
               <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {post.readTime}</span>
+              {post.reviewedBy ? (
+                <span data-testid="post-reviewer">
+                  Medically reviewed by <strong className="text-slate-700">{post.reviewedBy.name}</strong>
+                  {post.reviewedBy.credentials ? `, ${post.reviewedBy.credentials}` : ""}
+                </span>
+              ) : null}
             </div>
           </Reveal>
 
@@ -85,7 +109,7 @@ export default function BlogPost() {
 
           <Reveal delay={0.1} className="mt-8">
             <div className="rounded-3xl overflow-hidden border border-slate-200">
-              <img src={post.image} alt={post.imageAlt} className="w-full h-64 sm:h-80 object-cover" data-testid="post-image" />
+              <Picture src={post.image} alt={post.imageAlt} sizes="(min-width: 768px) 720px, 100vw" eager className="w-full h-64 sm:h-80 object-cover" data-testid="post-image" />
             </div>
           </Reveal>
 
@@ -212,7 +236,7 @@ export default function BlogPost() {
 
           <Reveal className="mt-12">
             <h2 className="text-xl font-semibold text-slate-900">Related reading</h2>
-            <div className="mt-5 grid sm:grid-cols-3 gap-4">
+            <div className="mt-5 grid sm:grid-cols-2 gap-4">
               {related.map((r) => (
                 <Link key={r.slug} to={relatedPath(r)} data-testid={`related-post-${r.slug}`}
                   className="group rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-teal-300 transition-colors">
@@ -235,14 +259,40 @@ export default function BlogPost() {
               <Link to="/doctor-home-visit-mumbai" className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-100 transition-colors">
                 Doctor Home Visit Mumbai
               </Link>
-              {LOCATIONS.slice(0, 5).map((l) => (
+              {nearLocations.map((l) => (
                 <Link key={l.slug} to={locationPath(l.slug)}
                   className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors">
-                  {l.name}
+                  Doctor home visit in {l.name}
                 </Link>
               ))}
             </div>
+            {aboutServices.length ? (
+              <>
+                <h3 className="mt-8 text-base font-semibold text-slate-900">Related home services</h3>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {aboutServices.map((s) => (
+                    <Link key={s.slug} to={`/services/${s.slug}`}
+                      className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:border-teal-300 hover:text-teal-700 transition-colors">
+                      {s.name}
+                    </Link>
+                  ))}
+                </div>
+              </>
+            ) : null}
           </Reveal>
+
+          {post.references?.length ? (
+            <Reveal className="mt-12">
+              <h2 className="text-xl font-semibold text-slate-900">Sources</h2>
+              <ul className="mt-4 space-y-2 text-sm">
+                {post.references.map((r) => (
+                  <li key={r.url}>
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-teal-800 underline">{r.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
 
           <p className="mt-12 text-xs text-slate-500 leading-relaxed border-t border-slate-100 pt-6">
             This article is for general education only and is not medical advice, diagnosis or treatment. Always

@@ -2,7 +2,7 @@
 ErrorDocument 503 /error_pages/503.html
 # END MilesWeb-ErrorPages
 
-# Doconnect: prerendered React pages + legacy redirects (Apache / cPanel)
+# Doconnect: prerendered React pages + legacy redirects (Apache / LiteSpeed / cPanel)
 #
 # Every indexable page is a static file written by `npm run build` (scripts/prerender.mjs):
 #   /about            -> about.html            /blog/<slug>  -> blog/<slug>.html
@@ -22,6 +22,14 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
+  # 0. Content redirects. These come FIRST and carry the full https://www target, so a request on any
+  #    scheme/host (http, apex, www) reaches the final URL in a single hop.
+  #    Eleven area articles duplicated their location page (audit A1/A2) and now redirect to it.
+  #    Decisions: deploy/SEO-FIX-URL-DECISIONS.csv. Keep in sync with AREA_ARTICLE_REDIRECTS in src/data/areaBlogMap.js.
+  RewriteRule ^blog/home-visit-doctor-(kandivali|malad|goregaon|ram-mandir|jogeshwari|andheri-west|andheri|vile-parle|santacruz|khar|bandra)(?:\.html|/)?$ https://www.doconnect.org/locations/doctor-home-visit-$1 [L,R=301]
+  #    Mistyped Borivali slug -> the retained Borivali guide (no canonical exists for the short slug)
+  RewriteRule ^blog/home-visit-doctor-borivali(?:\.html|/)?$ https://www.doconnect.org/blog/home-visit-doctor-borivali-west [L,R=301]
+
   # 1. Preferred host: doconnect.org -> https://www.doconnect.org (single hop, any scheme)
   RewriteCond %{HTTP_HOST} ^doconnect\.org$ [NC]
   RewriteRule ^ https://www.doconnect.org%{REQUEST_URI} [L,R=301]
@@ -38,15 +46,19 @@ Options -Indexes
   RewriteRule ^contact\.php$ /contact [L,R=301,NC]
   RewriteRule ^location\.php$ /locations [L,R=301,NC]
 
-  # 4. Retired / mistyped slug: the article lives at the -west URL. (No canonical exists for the short slug.)
-  RewriteRule ^blog/home-visit-doctor-borivali/?$ /blog/home-visit-doctor-borivali-west [L,R=301]
-
   # Admin panel is a real folder; DirectorySlash is off (see top), so add its slash by hand
   RewriteRule ^admin$ /admin/ [L,R=301]
 
-  # 5. /index.html is the homepage
+  # 4. /index.html is the homepage
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
   RewriteRule ^index\.html$ / [L,R=301]
+
+  # 5. The prerendered .html files are an implementation detail: /about.html -> /about (one URL per page).
+  #    THE_REQUEST is the browser's original request line, so the internal /about -> about.html rewrite
+  #    below never triggers this (no loop). app-shell.html is only ever served as the 404 page.
+  RewriteCond %{THE_REQUEST} \s/[^\s?]+\.html[\s?]
+  RewriteCond %{REQUEST_URI} !^/(app-shell\.html|admin/|api/|error_pages/)
+  RewriteRule ^(.+)\.html$ /$1 [L,R=301]
 
   # 6. One URL per page: strip trailing slashes (canonicals have none). Real directories are left alone.
   RewriteCond %{REQUEST_URI} !^/(admin|api|static|images|error_pages)/
@@ -64,14 +76,38 @@ Options -Indexes
   # unknown URLs get the 404 app shell above.
 </IfModule>
 
-# Cache static assets
+# ---------------------------------------------------------------------------------------------------
+# Caching (audit E1)
+#   - Only content-hashed build output (main.<8 hex>.js, <id>.<8 hex>.chunk.js, main.<8 hex>.css) is immutable:
+#     its URL changes whenever its content changes, so a year of caching can never serve stale code.
+#   - HTML is always revalidated so a new deploy is visible immediately. HTML is never "immutable".
+#   - Everything else (images, sitemap, robots, llms.txt) keeps ordinary, non-immutable freshness.
+# ---------------------------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  <FilesMatch "\.[0-9a-f]{8}(\.chunk)?\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  # The 404 shell has no canonical of its own; never let it be indexed if it is requested directly.
+  <FilesMatch "^app-shell\.html$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+</IfModule>
+
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  # HTML must be revalidated so a new deploy is picked up immediately
-  ExpiresByType text/html "access plus 0 seconds"
+  # Images are not fingerprinted, so 30 days (not a year) lets a replaced image reach visitors.
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType image/vnd.microsoft.icon "access plus 30 days"
 </IfModule>

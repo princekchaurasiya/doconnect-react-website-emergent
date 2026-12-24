@@ -17,6 +17,9 @@ export default function Seo({
   jsonLd = [],
   image = IMAGES.hero,
   noindex = false,
+  ogType = "website",
+  published,
+  modified,
 }) {
   const url = canonicalUrl(path);
   const imageUrl = absoluteUrl(image);
@@ -37,7 +40,9 @@ export default function Seo({
       <meta name="geo.placename" content="Andheri West, Mumbai" />
       <meta name="geo.position" content={geoPosition} />
       <meta name="ICBM" content={icbm} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
+      {ogType === "article" && published ? <meta property="article:published_time" content={published} /> : null}
+      {ogType === "article" && modified ? <meta property="article:modified_time" content={modified} /> : null}
       <meta property="og:locale" content="en_IN" />
       <meta property="og:site_name" content="Doconnect" />
       <meta property="og:title" content={title} />

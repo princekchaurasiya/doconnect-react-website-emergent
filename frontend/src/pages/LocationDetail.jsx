@@ -7,8 +7,9 @@ import NapBlock from "../components/NapBlock";
 import { SITE, SERVICE_AREA_LINE, locationLocalSchema } from "../data/site";
 import { LOCATIONS, locationPath } from "../data/locations";
 import { AREA_BLOG_MAP } from "../data/areaBlogMap";
-import { postPath } from "../data/posts";
+import { POSTS, postPath } from "../data/posts";
 import { SERVICES } from "../data/services";
+import { nearbyLocations, linkedNearbyName } from "../data/relations";
 
 export default function LocationDetail() {
   const { slug: rawSlug } = useParams();
@@ -16,7 +17,11 @@ export default function LocationDetail() {
   const loc = LOCATIONS.find((l) => l.slug === slug);
   if (!loc) return <Navigate to="/locations" replace />;
   const path = locationPath(loc.slug);
-  const others = LOCATIONS.filter((l) => l.slug !== slug).slice(0, 4);
+  // "Nearby areas" chips already link the areas named in the location data; this block adds the next-closest
+  // areas along the Western line (never the same link twice on one page).
+  const chipSlugs = new Set(loc.nearby.map(linkedNearbyName).filter(Boolean).map((l) => l.slug));
+  const others = nearbyLocations(loc.slug, 8).filter((l) => !chipSlugs.has(l.slug)).slice(0, 3);
+  const guide = AREA_BLOG_MAP[loc.slug] ? POSTS.find((p) => p.slug === AREA_BLOG_MAP[loc.slug]) : null;
 
   return (
     <>
@@ -55,11 +60,13 @@ export default function LocationDetail() {
             <div className="mt-6">
               <NapBlock />
             </div>
-            {AREA_BLOG_MAP[loc.slug] ? (
-              <p className="mt-4 text-base">
-                <Link className="font-semibold text-teal-800 underline" to={postPath(AREA_BLOG_MAP[loc.slug])}>
-                  Read the {loc.name} home-visit guide
+            {guide ? (
+              <p className="mt-4 text-base text-slate-700">
+                Before you call, read{" "}
+                <Link className="font-semibold text-teal-800 underline" to={postPath(guide.slug)}>
+                  {guide.title}
                 </Link>
+                .
               </p>
             ) : null}
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -93,7 +100,7 @@ export default function LocationDetail() {
                 <CheckCircle2 className="h-4 w-4 mt-0.5 text-teal-600 shrink-0" />
                 <Link to="/doctor-home-visit-mumbai" className="hover:text-teal-700 font-medium">Doctor home consultations</Link>
               </li>
-              {SERVICES.slice(0, 7).map((s) => (
+              {SERVICES.map((s) => (
                 <li key={s.slug} className="flex gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-sm text-slate-700">
                   <CheckCircle2 className="h-4 w-4 mt-0.5 text-teal-600 shrink-0" />
                   <Link to={`/services/${s.slug}`} className="hover:text-teal-700">{s.name}</Link>
@@ -105,11 +112,19 @@ export default function LocationDetail() {
           <Reveal className="mt-12">
             <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">Nearby areas we also serve</h2>
             <div className="mt-5 flex flex-wrap gap-2.5">
-              {loc.nearby.map((n) => (
-                <span key={n} className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700">
-                  <MapPin className="h-3.5 w-3.5 text-teal-600" /> {n}
-                </span>
-              ))}
+              {loc.nearby.map((n) => {
+                const target = linkedNearbyName(n);
+                const chip = "inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700";
+                return target && target.slug !== loc.slug ? (
+                  <Link key={n} to={locationPath(target.slug)} className={`${chip} hover:border-teal-300 hover:text-teal-700 transition-colors`}>
+                    <MapPin className="h-3.5 w-3.5 text-teal-600" /> {n}
+                  </Link>
+                ) : (
+                  <span key={n} className={chip}>
+                    <MapPin className="h-3.5 w-3.5 text-teal-600" /> {n}
+                  </span>
+                );
+              })}
             </div>
           </Reveal>
 
@@ -133,7 +148,7 @@ export default function LocationDetail() {
           </Reveal>
 
           <Reveal className="mt-12">
-            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">Other service areas</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">More areas along the Western line</h2>
             <div className="mt-5 grid sm:grid-cols-2 gap-3">
               {others.map((l) => (
                 <Link key={l.slug} to={locationPath(l.slug)} data-testid={`nearby-location-${l.slug}`}

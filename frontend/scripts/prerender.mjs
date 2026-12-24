@@ -71,7 +71,7 @@ await build({
   logLevel: "warning",
 });
 
-const { render, getRoutes, getPageEntries, canonicalUrl, CONTENT_LASTMOD, SITE_DOMAIN } = await import(pathToFileURL(bundleFile).href);
+const { render, getRoutes, getPageEntries, canonicalUrl, SITE_DOMAIN } = await import(pathToFileURL(bundleFile).href);
 
 // ---- head extraction -------------------------------------------------------------------------
 const HEAD_TAG = /^(<title>[\s\S]*?<\/title>|<meta\b[^>]*>|<link\b[^>]*>)/;
@@ -152,7 +152,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const urls = getPageEntries().map((e) => {
   const loc = canonicalUrl(e.path);
   const image = e.image ? `<image:image><image:loc>${esc(`${SITE_DOMAIN}${e.image}`)}</image:loc></image:image>` : "";
-  return `  <url><loc>${esc(loc)}</loc><lastmod>${CONTENT_LASTMOD}</lastmod><changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority>${image}</url>`;
+  return `  <url><loc>${esc(loc)}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}<changefreq>${e.changefreq}</changefreq><priority>${e.priority}</priority>${image}</url>`;
 });
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

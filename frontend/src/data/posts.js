@@ -15,8 +15,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "14 min read",
-    image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A doctor sitting with a patient during a home visit",
+    image: "/images/stock/consult.jpg",
+    imageAlt: "Two doctors reviewing scan images on a monitor",
     excerpt: "Near me only helps if the doctor can reach your building. Here is who Doconnect will visit, what a GP home visit is, and why a chat is not a doctor.",
     directAnswer: "Yes, a doctor can visit you at home if you are on Mumbai's Western line, from Borivali to Bandra. Doconnect is open 24 hours from Andheri West. Call 084248 45423. We do not visit the Central line or the Harbour line, and a chat program is not the doctor.",
     further: [
@@ -164,8 +164,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "12 min read",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A doctor speaking with a patient during a home consultation",
+    image: "/images/stock/hero.jpg",
+    imageAlt: "A doctor in a white coat with a stethoscope holding a smartphone",
     excerpt: "Doctor on call is not a magic button and it is not an ambulance. It is a way for a Mumbai family to reach a doctor, explain the problem, and get a home visit when a home visit is the right care.",
     directAnswer: "A doctor on call in Mumbai is a doctor you can phone when someone at home is unwell, including at night. The doctor, or the clinic team, listens first. If the problem can be assessed at home, a doctor visits. If it is an emergency, they should tell you to go to hospital.",
     further: [
@@ -273,8 +273,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "11 min read",
-    image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A family looking up how to book a doctor at home",
+    image: "/images/stock/doctor-tablet.jpg",
+    imageAlt: "Two people holding hands in a comforting gesture",
     excerpt: "Families ask for a price before they ask for a time. That is fair. Here is how a Mumbai home-visit bill is built, and why a blog should not invent a number for your parent.",
     directAnswer: "Doconnect tells you the price on the call, before a doctor is sent. The figure depends on the visit itself, the suburb, the time, and whether a procedure such as an injection, a drip, or a dressing is added. Medicines from the pharmacy are separate.",
     further: [
@@ -393,8 +393,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "12 min read",
-    image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A physician sitting with a patient at home",
+    image: "/images/stock/consult.jpg",
+    imageAlt: "Two doctors reviewing scan images on a monitor",
     excerpt: "The advertisement says a doctor will come. The useful question is which doctor, from where, and what they will refuse to treat in a living room.",
     directAnswer: "Pick a home visit doctor who names a real clinic, sends a qualified physician, quotes the fee before travelling, and will send you to hospital when the home is the wrong place. Proximity to your suburb matters as much as the slogan.",
     further: [
@@ -492,8 +492,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "13 min read",
-    image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A nurse supporting an older patient at home",
+    image: "/images/stock/elderly.jpg",
+    imageAlt: "A doctor talking with an older patient seated on a hospital bed",
     excerpt: "A nurse at home can take a great deal off a family. A nurse at home cannot replace a hospital bed. The useful guide is knowing which jobs belong to which.",
     directAnswer: "Home nursing is a qualified nurse coming to the house for a defined job: an injection, a dressing, a sugar check, a drip, or help after discharge. It is not a ventilator, not a 24-hour ICU, and not a substitute for emergency care.",
     further: [
@@ -606,8 +606,8 @@ export const POSTS = [
     date: "2026-10-16",
     updated: "2026-10-16",
     readTime: "11 min read",
-    image: "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "A clinician checking on a patient during an overnight visit",
+    image: "/images/stock/stock-1584432810601.jpg",
+    imageAlt: "A nurse in uniform with a stethoscope standing with her hands clasped",
     excerpt: "Night is when the building lift is off, the chemist is shut, and every cough sounds worse. Some of those nights need a doctor. Some need a hospital. Some can wait until tea.",
     directAnswer: "Call a night doctor at home when someone is unwell, awake, and unsafe to leave until morning, but not in an emergency. Doconnect answers 24 hours from Andheri West. Chest pain, severe breathlessness, a stroke, or unconsciousness still go to hospital.",
     further: [
@@ -1475,24 +1475,24 @@ export const POSTS = [
   },
   {
     slug: "home-visit-doctor-borivali-west",
-    title: "Home Visit Doctor in Borivali West",
-    metaDescription: "Home visit doctor in Borivali West, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
+    title: "Home Doctor Visit in Borivali: What to Expect",
+    metaDescription: "What happens on a home doctor visit in Borivali: what to tell us when you call, how the arrival window and charge are given, and when to go to hospital instead.",
     category: "Mumbai Healthcare",
     date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-borivali-west.jpg",
-    imageAlt: "Home Visit Doctor in Borivali West",
-    excerpt: "A home visit doctor can come to Borivali West. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Borivali West. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
+    updated: "2026-12-24",
+    readTime: "3 min read",
+    image: "/images/blog/home-doctor-visit-borivali-what-to-expect.jpg",
+    imageAlt: "Doconnect title card: Home Doctor Visit in Borivali, What to Expect. Western line, Borivali to Bandra.",
+    excerpt: "A home doctor visit in Borivali starts with a phone call. This guide explains what to say, how the arrival window and the charge are given, and when a hospital is the right place instead.",
+    directAnswer: "Call or WhatsApp 084248 45423 with the patient's age, the problem and the building. Ask for the arrival window, because Borivali is a longer drive from our Andheri West office than Jogeshwari. The charge is said before the doctor leaves Andheri West.",
     further: [
       {
         to: "/locations/doctor-home-visit-borivali",
-        label: "Borivali West location page",
+        label: "Doctor home visit in Borivali: coverage and booking",
       },
       {
         to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
+        label: "How a doctor home visit in Mumbai works",
       },
       {
         to: "/blog/doctor-home-visit-cost-mumbai",
@@ -1501,695 +1501,46 @@ export const POSTS = [
     ],
     sections: [
       {
-        h2: "What a visit in Borivali West is like",
+        h2: "What to tell us when you call",
         paragraphs: [
-          "Borivali West is the north end. IC Colony and the station side are in area. Dahisar, further north, is not. The drive from Andheri West is longer than Jogeshwari, so ask for the window.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
+          "Give the patient's age, what the problem is, and the building. Name the pocket of Borivali as well. IC Colony, Gorai, Shimpoli and the station side are all worth naming, because the lanes are not all the same drive and the pocket changes the arrival window.",
+          "A relative outside Mumbai can book for a parent in Borivali. Give the parent's address and your own number, and ask for an update after the doctor leaves.",
+        ],
+      },
+      {
+        h2: "The arrival window and the charge",
+        paragraphs: [
+          "Borivali is further from our Andheri West office than Jogeshwari, so the arrival window is longer. Ask for that window on the call. We would rather give a later honest time than a fast one we cannot keep.",
+          "The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
         ],
       },
       {
         h2: "Who should book, and who should go to hospital",
         paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Borivali West. A relative outside Mumbai can book and ask for an update.",
+          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge. These are the visits a doctor can do properly at home.",
           "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
         ],
       },
       {
-        h2: "Same name, address and phone",
+        h2: "What is covered in Borivali",
         paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
+          "Both Borivali East and West are covered, and Borivali is the north end of the Western line area. Dahisar, further north, is not.",
+          "Visits are only on the Western line, from Borivali to Bandra. The Central line and the Harbour line are not covered. For the full list of what we do in Borivali and to book, see the Borivali location page.",
         ],
       },
     ],
     faq: [
       {
-        q: "Do you visit Borivali West at night?",
+        q: "Do you visit Borivali at night?",
         a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
       },
       {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
+        q: "Is Borivali East covered as well as Borivali West?",
+        a: "Yes. Both sides of Borivali are covered. Dahisar, north of Borivali, is not.",
       },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-kandivali",
-    title: "Home Visit Doctor in Kandivali",
-    metaDescription: "Home visit doctor in Kandivali, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-kandivali.jpg",
-    imageAlt: "Home Visit Doctor in Kandivali",
-    excerpt: "A home visit doctor can come to Kandivali. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Kandivali. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
       {
-        to: "/locations/doctor-home-visit-kandivali",
-        label: "Kandivali location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Kandivali is like",
-        paragraphs: [
-          "Kandivali sits between Borivali and Malad. Thakur Village, Mahavir Nagar and Charkop are different lanes. East and West are both on this Western line stretch.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Kandivali. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Kandivali at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-malad",
-    title: "Home Visit Doctor in Malad",
-    metaDescription: "Home visit doctor in Malad, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-malad.jpg",
-    imageAlt: "Home Visit Doctor in Malad",
-    excerpt: "A home visit doctor can come to Malad. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Malad. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-malad",
-        label: "Malad location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Malad is like",
-        paragraphs: [
-          "Malad East and West, Link Road, and the turn toward Marve or Madh are not the same drive. Name the pocket. Home lab collection can be arranged when a test was asked for.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Malad. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Malad at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-goregaon",
-    title: "Home Visit Doctor in Goregaon",
-    metaDescription: "Home visit doctor in Goregaon, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-goregaon.jpg",
-    imageAlt: "Home Visit Doctor in Goregaon",
-    excerpt: "A home visit doctor can come to Goregaon. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Goregaon. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-goregaon",
-        label: "Goregaon location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Goregaon is like",
-        paragraphs: [
-          "Goregaon East and West, the station, MG Road and Film City Road are covered. Families often book after a discharge, for a fever, or for a dressing.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Goregaon. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Goregaon at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-ram-mandir",
-    title: "Home Visit Doctor in Ram Mandir",
-    metaDescription: "Home visit doctor in Ram Mandir, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-ram-mandir.jpg",
-    imageAlt: "Home Visit Doctor in Ram Mandir",
-    excerpt: "A home visit doctor can come to Ram Mandir. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Ram Mandir. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-ram-mandir",
-        label: "Ram Mandir location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Ram Mandir is like",
-        paragraphs: [
-          "Ram Mandir station sits between Goregaon and Kandivali. The societies along that Western line stretch are a regular stop, not an exception.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Ram Mandir. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Ram Mandir at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-jogeshwari",
-    title: "Home Visit Doctor in Jogeshwari",
-    metaDescription: "Home visit doctor in Jogeshwari, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-jogeshwari.jpg",
-    imageAlt: "Home Visit Doctor in Jogeshwari",
-    excerpt: "A home visit doctor can come to Jogeshwari. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Jogeshwari. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-jogeshwari",
-        label: "Jogeshwari location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Jogeshwari is like",
-        paragraphs: [
-          "Jogeshwari is just north of the Andheri West office. SV Road and the lanes flood in the monsoon. East and West are covered. Say the wing and the gate.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Jogeshwari. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Jogeshwari at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-andheri-west",
-    title: "Home Visit Doctor in Andheri West",
-    metaDescription: "Home visit doctor in Andheri West, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-andheri-west.jpg",
-    imageAlt: "Home Visit Doctor in Andheri West",
-    excerpt: "A home visit doctor can come to Andheri West. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Andheri West. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-andheri-west",
-        label: "Andheri West location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Andheri West is like",
-        paragraphs: [
-          "The office is in Andheri West, at BMC Colony, Anand Nagar. Lokhandwala, Versova, Four Bungalows and Oshiwara are the shortest trips. This is usually the fastest arrival.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Andheri West. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Andheri West at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-andheri",
-    title: "Home Visit Doctor in Andheri",
-    metaDescription: "Home visit doctor in Andheri, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-andheri.jpg",
-    imageAlt: "Home Visit Doctor in Andheri",
-    excerpt: "A home visit doctor can come to Andheri. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Andheri. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-andheri",
-        label: "Andheri location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Andheri is like",
-        paragraphs: [
-          "Andheri West and Andheri East are on this service. Andheri East is not permission to continue into the Central line. Kurla, Ghatkopar and beyond are outside.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Andheri. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Andheri at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-vile-parle",
-    title: "Home Visit Doctor in Vile Parle",
-    metaDescription: "Home visit doctor in Vile Parle, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-vile-parle.jpg",
-    imageAlt: "Home Visit Doctor in Vile Parle",
-    excerpt: "A home visit doctor can come to Vile Parle. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Vile Parle. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-vile-parle",
-        label: "Vile Parle location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Vile Parle is like",
-        paragraphs: [
-          "Vile Parle East and West, the station, and JVPD are south of Andheri. Many bookings are for older parents who should not do the clinic trip.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Vile Parle. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Vile Parle at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-santacruz",
-    title: "Home Visit Doctor in Santacruz",
-    metaDescription: "Home visit doctor in Santacruz, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-santacruz.jpg",
-    imageAlt: "Home Visit Doctor in Santacruz",
-    excerpt: "A home visit doctor can come to Santacruz. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Santacruz. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-santacruz",
-        label: "Santacruz location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Santacruz is like",
-        paragraphs: [
-          "Santacruz is between Vile Parle and Khar. East and West are covered. Do not assume that means Kurla. Kurla is Central line and is not this service.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Santacruz. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Santacruz at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-khar",
-    title: "Home Visit Doctor in Khar",
-    metaDescription: "Home visit doctor in Khar, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-khar.jpg",
-    imageAlt: "Home Visit Doctor in Khar",
-    excerpt: "A home visit doctor can come to Khar. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Khar. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-khar",
-        label: "Khar location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Khar is like",
-        paragraphs: [
-          "Khar is a short Western line hop between Santacruz and Bandra. Linking Road and the station side still need a landmark, because evening SV Road traffic is slow.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Khar. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Khar at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
-      },
-    ],
-  },
-  {
-    slug: "home-visit-doctor-bandra",
-    title: "Home Visit Doctor in Bandra",
-    metaDescription: "Home visit doctor in Bandra, Mumbai. Doconnect, Andheri West, 084248 45423. Western line only, Borivali to Bandra. Not Central or Harbour line.",
-    category: "Mumbai Healthcare",
-    date: "2026-10-16",
-    updated: "2026-10-16",
-    readTime: "8 min read",
-    image: "/images/blog/home-visit-doctor-bandra.jpg",
-    imageAlt: "Home Visit Doctor in Bandra",
-    excerpt: "A home visit doctor can come to Bandra. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    directAnswer: "A home visit doctor can come to Bandra. Doconnect covers it on the Western line, from Borivali to Bandra. The phone is 084248 45423. Not the Central line. Not the Harbour line.",
-    further: [
-      {
-        to: "/locations/doctor-home-visit-bandra",
-        label: "Bandra location page",
-      },
-      {
-        to: "/doctor-home-visit-mumbai",
-        label: "Doctor home visit in Mumbai",
-      },
-      {
-        to: "/blog/doctor-home-visit-cost-mumbai",
-        label: "Doctor home visit charges",
-      },
-    ],
-    sections: [
-      {
-        h2: "What a visit in Bandra is like",
-        paragraphs: [
-          "Bandra is the south end. Bandra West, Pali Hill, Hill Road and Bandra East are covered. Dadar and Mahim are further south and are outside. Harbour line is outside.",
-          "Call with the patient's age, the problem, and the building. The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
-        ],
-      },
-      {
-        h2: "Who should book, and who should go to hospital",
-        paragraphs: [
-          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge in Bandra. A relative outside Mumbai can book and ask for an update.",
-          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
-        ],
-      },
-      {
-        h2: "Same name, address and phone",
-        paragraphs: [
-          "The clinic name is Doconnect. The office is S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. The phone is 084248 45423. Use this same name, address and phone everywhere, including the Google listing.",
-          "Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. If a page, a WhatsApp chat, or a map listing shows a different address or a different number, treat that as a different business.",
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: "Do you visit Bandra at night?",
-        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
-      },
-      {
-        q: "Which lines are not covered?",
-        a: "Central line and Harbour line. Also anywhere north of Borivali or south of Bandra.",
+        q: "Can I book for my parents in Borivali if I live elsewhere?",
+        a: "Yes. Call with their address and your number, and ask for an update after the doctor leaves.",
       },
     ],
   },
@@ -2201,8 +1552,8 @@ export const POSTS = [
     date: "2026-06-12",
     updated: "2026-06-12",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Doctor examining a patient during a home visit in Mumbai",
+    image: "/images/stock/hero.jpg",
+    imageAlt: "A doctor in a white coat with a stethoscope holding a smartphone",
     excerpt: "Not every illness needs a clinic trip. Here is how Mumbai families can decide when a doctor home visit is the smarter, kinder option.",
     sections: [
       {
@@ -2259,8 +1610,8 @@ export const POSTS = [
     date: "2026-06-10",
     updated: "2026-06-10",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Patient booking a doctor home visit on a laptop",
+    image: "/images/stock/doctor-tablet.jpg",
+    imageAlt: "Two people holding hands in a comforting gesture",
     excerpt: "From the first phone call to the doctor ringing your doorbell — here is exactly how booking a home visit works.",
     sections: [
       {
@@ -2314,8 +1665,8 @@ export const POSTS = [
     date: "2026-06-05",
     updated: "2026-06-05",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Doctor in consultation with a patient at home",
+    image: "/images/stock/consult.jpg",
+    imageAlt: "Two doctors reviewing scan images on a monitor",
     excerpt: "A home consultation is more thorough than most people expect. Here is a walkthrough of a typical Doconnect visit.",
     sections: [
       {
@@ -2369,8 +1720,8 @@ export const POSTS = [
     date: "2026-05-28",
     updated: "2026-05-28",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Doctor checking an elderly patient's blood pressure at home",
+    image: "/images/stock/elderly.jpg",
+    imageAlt: "A doctor talking with an older patient seated on a hospital bed",
     excerpt: "For Mumbai's seniors, every clinic trip is an expedition. Home healthcare brings the doctor to them — here is how families can set it up well.",
     sections: [
       {
@@ -2428,8 +1779,8 @@ export const POSTS = [
     date: "2026-05-20",
     updated: "2026-05-20",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Stethoscope on a doctor's desk representing clinic and home consultations",
+    image: "/images/stock/stock-1550831107.jpg",
+    imageAlt: "A surgeon in a mask and scrubs in an operating theatre",
     excerpt: "Both have their place. Here is an honest look at when each option serves the patient better.",
     sections: [
       {
@@ -2477,8 +1828,8 @@ export const POSTS = [
     date: "2026-05-14",
     updated: "2026-05-14",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Medical documents and stethoscope prepared for a doctor's home visit",
+    image: "/images/stock/stethoscope.jpg",
+    imageAlt: "Surgeons working in an operating theatre",
     excerpt: "Ten minutes of preparation can make the consultation significantly more useful. Here is the checklist we share with every family.",
     sections: [
       {
@@ -2538,8 +1889,8 @@ export const POSTS = [
     date: "2026-05-08",
     updated: "2026-05-08",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Thermometer showing fever temperature",
+    image: "/images/stock/stock-1584432810601.jpg",
+    imageAlt: "A nurse in uniform with a stethoscope standing with her hands clasped",
     excerpt: "Most fevers settle on their own. Some do not. Here is how to tell the difference — educational information, not a diagnosis.",
     sections: [
       {
@@ -2599,8 +1950,8 @@ export const POSTS = [
     date: "2026-04-30",
     updated: "2026-04-30",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Nurse providing post-hospitalisation care to a patient at home",
+    image: "/images/stock/nurse.jpg",
+    imageAlt: "Hands in blue medical gloves",
     excerpt: "Discharge day feels like the finish line. It is actually the halfway point. Here is how to manage the weeks after a hospital stay.",
     sections: [
       {
@@ -2660,8 +2011,8 @@ export const POSTS = [
     date: "2026-04-22",
     updated: "2026-04-22",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1638202993928-7267aad84c31?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Blood pressure being measured at home",
+    image: "/images/stock/stock-1638202993928.jpg",
+    imageAlt: "A hand holding a stethoscope against a white coat",
     excerpt: "A home BP monitor is only useful if you measure correctly. Here is how to get readings your doctor can actually rely on.",
     sections: [
       {
@@ -2719,8 +2070,8 @@ export const POSTS = [
     date: "2026-04-15",
     updated: "2026-04-15",
     readTime: "5 min read",
-    image: "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Caring hands supporting a senior citizen at home",
+    image: "/images/stock/care.jpg",
+    imageAlt: "A doctor talking with an older woman",
     excerpt: "Mumbai's seniors now have real alternatives to hospital trips for routine care. Here is what exists and how to choose wisely.",
     sections: [
       {
@@ -2778,8 +2129,8 @@ export const POSTS = [
     date: "2026-04-08",
     updated: "2026-04-08",
     readTime: "4 min read",
-    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=70",
-    imageAlt: "Doctor listening to a patient's chest with a stethoscope",
+    image: "/images/stock/stock-1579684385127.jpg",
+    imageAlt: "A surgical team seen from below in an operating theatre",
     excerpt: "A cough that overstays its welcome is telling you something. Here is how to read the signs — educational guidance, not a diagnosis.",
     sections: [
       {
@@ -2853,15 +2204,4 @@ export const CLUSTER_POST_SLUGS = [
   "benefits-of-doctor-home-visits",
   "quickest-way-to-see-a-doctor-mumbai",
   "home-visit-doctor-borivali-west",
-  "home-visit-doctor-kandivali",
-  "home-visit-doctor-malad",
-  "home-visit-doctor-goregaon",
-  "home-visit-doctor-ram-mandir",
-  "home-visit-doctor-jogeshwari",
-  "home-visit-doctor-andheri-west",
-  "home-visit-doctor-andheri",
-  "home-visit-doctor-vile-parle",
-  "home-visit-doctor-santacruz",
-  "home-visit-doctor-khar",
-  "home-visit-doctor-bandra",
 ];

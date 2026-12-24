@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, HeartHandshake, MapPin, ShieldCheck, Clock } from "lucide-react";
 import Seo, { breadcrumbSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
+import Picture from "../components/Picture";
 import Founder from "../components/Founder";
 import CtaBand from "../components/CtaBand";
 import { IMAGES } from "../data/site";
@@ -53,7 +54,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.15}>
               <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12)]">
-                <img src={IMAGES.elderly} alt={IMAGES.elderlyAlt} className="w-full h-[380px] object-cover" loading="lazy" />
+                <Picture src={IMAGES.elderly} alt={IMAGES.elderlyAlt} sizes="(min-width: 1024px) 600px, 100vw" className="w-full h-[380px] object-cover" />
               </div>
             </Reveal>
           </div>

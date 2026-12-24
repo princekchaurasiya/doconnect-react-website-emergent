@@ -70,6 +70,10 @@
     "build:spa": "craco build",
     "seo:validate": "node scripts/seo-validate.mjs",
     "seo:audit": "node scripts/seo-audit-static.mjs",
+    "seo:regression": "node scripts/regression-check.mjs",
+    "seo:headers": "node scripts/check-headers.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "images:check": "node scripts/optimize-images.mjs --check",
     "deploy:zip": "powershell -ExecutionPolicy Bypass -File scripts/package-production.ps1"
   },
   "browserslist": {
@@ -99,6 +103,7 @@
     "eslint-plugin-react-hooks": "5.2.0",
     "globals": "15.15.0",
     "postcss": "8.5.10",
+    "sharp": "^0.35.6",
     "tailwindcss": "3.4.17"
   },
   "resolutions": {

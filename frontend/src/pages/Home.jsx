@@ -5,6 +5,7 @@ import {
   Activity, FlaskConical, Brain, ShieldCheck, ArrowRight, CheckCircle2,
 } from "lucide-react";
 import Seo, { faqSchema, breadcrumbSchema } from "../components/Seo";
+import Picture, { preloadProps } from "../components/Picture";
 import Reveal, { MaskedLine } from "../components/Reveal";
 import MapSection from "../components/MapSection";
 import Founder from "../components/Founder";
@@ -34,6 +35,10 @@ const STEPS = [
   { n: "04", title: "Follow Up", text: "Tests, procedures and follow-up visits are coordinated so care continues smoothly." },
 ];
 
+// The FAQ list shown on the page and the FAQPage JSON-LD must contain the same questions.
+const HOME_FAQ_COUNT = 5;
+const HERO_SIZES = "(min-width: 1024px) 480px, 100vw";
+
 export default function Home() {
   return (
     <>
@@ -44,9 +49,11 @@ export default function Home() {
         jsonLd={[
           webSiteSchema,
           breadcrumbSchema([{ name: "Home", path: "/" }]),
-          faqSchema(FAQS.slice(0, 6)),
+          faqSchema(FAQS.slice(0, HOME_FAQ_COUNT)),
         ]}
       />
+
+      <link {...preloadProps(IMAGES.hero, HERO_SIZES)} />
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-white" data-testid="hero-section">
@@ -100,9 +107,10 @@ export default function Home() {
               </MaskedLine>
             </div>
             <div className="lg:col-span-5">
-              <Reveal delay={0.3} className="relative">
+              {/* Plain div, not <Reveal>: the LCP image must be visible in the first paint, not wait for JS to animate it in. */}
+              <div className="relative">
                 <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.15)]">
-                  <img src={IMAGES.hero} alt={IMAGES.heroAlt} className="w-full h-[380px] sm:h-[440px] object-cover" fetchPriority="high" data-testid="hero-image" />
+                  <Picture src={IMAGES.hero} alt={IMAGES.heroAlt} sizes={HERO_SIZES} priority className="w-full h-[380px] sm:h-[440px] object-cover" data-testid="hero-image" />
                 </div>
                 <div className="absolute -bottom-5 left-5 right-5 sm:right-auto rounded-2xl border border-slate-100 bg-white/95 backdrop-blur px-5 py-4 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.12)]">
                   <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
@@ -114,7 +122,7 @@ export default function Home() {
                   </p>
                   <p className="mt-1 text-xs text-slate-500">Western line · Borivali to Bandra</p>
                 </div>
-              </Reveal>
+              </div>
             </div>
           </div>
           {/* Trust strip */}
@@ -306,7 +314,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.15}>
               <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.12)]">
-                <img src={IMAGES.mumbai} alt={IMAGES.mumbaiAlt} loading="lazy" className="w-full h-[320px] sm:h-[400px] object-cover" />
+                <Picture src={IMAGES.mumbai} alt={IMAGES.mumbaiAlt} sizes="(min-width: 1024px) 560px, 100vw" className="w-full h-[320px] sm:h-[400px] object-cover" />
               </div>
             </Reveal>
           </div>
@@ -389,7 +397,7 @@ export default function Home() {
                 <Link to={postPath(p.slug)} data-testid={`blog-card-${p.slug}`}
                   className="group block h-full rounded-2xl border border-slate-200/80 bg-white overflow-hidden hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.12)] hover:border-teal-300 transition-all duration-200">
                   <div className="overflow-hidden">
-                    <img src={p.image} alt={p.imageAlt} loading="lazy" className="h-44 w-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+                    <Picture src={p.image} alt={p.imageAlt} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw" className="h-44 w-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                   </div>
                   <div className="p-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">{p.category}</p>
@@ -413,7 +421,7 @@ export default function Home() {
             </h2>
           </Reveal>
           <div className="mt-10 space-y-3">
-            {FAQS.slice(0, 5).map((f, i) => (
+            {FAQS.slice(0, HOME_FAQ_COUNT).map((f, i) => (
               <Reveal key={f.q} delay={i * 0.04}>
                 <details className="group rounded-2xl border border-slate-200/80 bg-white p-5 open:border-teal-300 transition-colors" data-testid={`faq-item-${i}`}>
                   <summary className="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-900 list-none">

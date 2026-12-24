@@ -8,7 +8,7 @@ export default function Faq() {
   return (
     <>
       <Seo
-        title="Doctor Home Visit Mumbai: Charges, Near Me, Elderly Care | Doconnect"
+        title="Doctor Home Visit FAQ: Charges, Near Me, Elderly | Doconnect"
         description="Doctor home visits only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Call 084248 45423."
         path="/faq"
         jsonLd={[

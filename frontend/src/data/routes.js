@@ -8,8 +8,15 @@ import { POSTS, postPath } from "./posts";
  * the prerendered HTML files and the canonicals can never drift apart.
  */
 
-/** Bump when page content changes materially (used as sitemap <lastmod>). */
-export const CONTENT_LASTMOD = "2026-12-24";
+/**
+ * Sitemap <lastmod> must be the date a page's content REALLY changed - a blanket "today" teaches Google to ignore it.
+ *  - articles: their own `updated` date (shown on the page)
+ *  - other pages: listed here ONLY when this release changed their text or metadata; everything else has no
+ *    <lastmod> at all rather than a made-up one.
+ */
+export const PAGE_LASTMOD = {
+  "/locations/doctor-home-visit-borivali": "2026-12-24", // title, H1, description and intro rewritten
+};
 
 export const STATIC_PAGES = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
@@ -30,16 +37,19 @@ export const STATIC_PAGES = [
   { path: "/cancellation-refund-policy", priority: "0.2", changefreq: "yearly" },
 ];
 
+const withLastmod = (e) => (PAGE_LASTMOD[e.path] ? { ...e, lastmod: PAGE_LASTMOD[e.path] } : e);
+
 /** Every indexable page, in sitemap order. */
 export function getPageEntries() {
   return [
-    ...STATIC_PAGES,
-    ...SERVICES.map((s) => ({ path: `/services/${s.slug}`, priority: "0.6", changefreq: "monthly" })),
-    ...LOCATIONS.map((l) => ({ path: locationPath(l.slug), priority: "0.7", changefreq: "monthly" })),
+    ...STATIC_PAGES.map(withLastmod),
+    ...SERVICES.map((s) => withLastmod({ path: `/services/${s.slug}`, priority: "0.6", changefreq: "monthly" })),
+    ...LOCATIONS.map((l) => withLastmod({ path: locationPath(l.slug), priority: "0.7", changefreq: "monthly" })),
     ...POSTS.filter((p) => !p.isResourceLink).map((p) => ({
       path: postPath(p.slug),
       priority: "0.6",
       changefreq: "monthly",
+      lastmod: p.updated,
       image: typeof p.image === "string" && p.image.startsWith("/") ? p.image : undefined,
     })),
   ];

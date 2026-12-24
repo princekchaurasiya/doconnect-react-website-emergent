@@ -10,7 +10,7 @@ export default function Packages() {
     <>
       <Seo
         title="Home Healthcare Packages & Plans in Mumbai | Doconnect"
-        description="Doconnect care plans — doctor home visits, nurse visits, 24x7 doctor on call, home lab tests and a dedicated care coordinator. Transparent pricing on call: 084248 45423."
+        description="Doconnect care plans: doctor home visits, nurse visits, 24x7 doctor on call, home lab tests, a care coordinator. Transparent pricing on call: 084248 45423."
         path="/packages"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/packages" }])]}
       />

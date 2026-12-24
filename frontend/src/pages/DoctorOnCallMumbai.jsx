@@ -26,7 +26,7 @@ export default function DoctorOnCallMumbai() {
     <>
       <Seo
         title="Doctor on Call in Mumbai | 24-Hour Home Visit | Doconnect"
-        description="Call a doctor on Mumbai's Western line, from Borivali to Bandra, any hour. Not the Central line. Not the Harbour line. Emergencies go to hospital. Call 084248 45423."
+        description="Call a doctor on Mumbai's Western line, Borivali to Bandra, any hour. Not the Central or Harbour line. Emergencies go to hospital. Call 084248 45423."
         path="/doctor-on-call-mumbai"
         jsonLd={[
           breadcrumbSchema([

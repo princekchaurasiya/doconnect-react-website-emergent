@@ -9,6 +9,7 @@ import { EmergencyNote } from "../components/CtaBand";
 import { SITE, ORGANIZATION_ID, SERVICE_AREAS } from "../data/site";
 import { SERVICES } from "../data/services";
 import { LOCATIONS, locationPath } from "../data/locations";
+import { relatedServices, guidesForService } from "../data/relations";
 
 const ICONS = { Wind, Droplets, Syringe, Bandage, Thermometer, Droplet, HeartPulse, Activity, FlaskConical, Brain, Stethoscope };
 
@@ -40,13 +41,14 @@ export default function ServiceDetail() {
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return <Navigate to="/services" replace />;
   const Icon = ICONS[service.icon] || Stethoscope;
-  const related = SERVICES.filter((s) => s.slug !== slug).slice(0, 3);
+  const related = relatedServices(slug);
+  const guides = guidesForService(slug, 3);
 
   return (
     <>
       <Seo
         title={`${service.name} in Mumbai | Doconnect`}
-        description={`${service.tagline} Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call 084248 45423.`}
+        description={`${service.tagline} Western line only, Borivali to Bandra. Call 084248 45423.`}
         path={`/services/${service.slug}`}
         jsonLd={[
           breadcrumbSchema([
@@ -159,6 +161,18 @@ export default function ServiceDetail() {
               ))}
             </div>
           </Section>
+
+          {guides.length ? (
+            <Section title="Guides that mention this service">
+              <ul className="space-y-2">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link to={`/blog/${g.slug}`} className="font-semibold text-teal-800 underline" data-testid={`service-guide-${g.slug}`}>{g.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ) : null}
 
           <Section title="Available across Mumbai">
             <div className="flex flex-wrap gap-2.5">

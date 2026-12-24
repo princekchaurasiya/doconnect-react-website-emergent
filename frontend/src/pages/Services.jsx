@@ -15,7 +15,7 @@ export default function Services() {
     <>
       <Seo
         title="Home Healthcare Services in Mumbai | Doconnect"
-        description="Doctor home visits, nursing, physiotherapy, IV fluids, wound care and home lab tests on the Western line only, from Borivali to Bandra. Not Central or Harbour line."
+        description="Doctor home visits, nursing, physiotherapy, IV fluids, wound care and home lab tests on the Western line, Borivali to Bandra. Not Central or Harbour line."
         path="/services"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]}
       />

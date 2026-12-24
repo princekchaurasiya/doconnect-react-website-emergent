@@ -88,35 +88,35 @@ export const TESTIMONIALS = [
 ];
 
 export const IMAGES = {
-  hero: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=70",
+  hero: "/images/stock/hero.jpg",
   heroAlt:
-    "Doconnect doctor consulting a patient during a home visit in Mumbai",
+    "A doctor in a white coat with a stethoscope holding a smartphone",
   elderly:
-    "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=1000&q=70",
-  elderlyAlt: "Doctor checking blood pressure of an elderly patient at home",
+    "/images/stock/elderly.jpg",
+  elderlyAlt: "A doctor talking with an older patient seated on a hospital bed",
   stethoscope:
-    "https://images.unsplash.com/photo-1504439468489-c8920d796a29?auto=format&fit=crop&w=1000&q=70",
-  stethoscopeAlt: "Stethoscope and medical equipment prepared for a home visit",
+    "/images/stock/stethoscope.jpg",
+  stethoscopeAlt: "Surgeons working in an operating theatre",
   consult:
-    "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=1000&q=70",
-  consultAlt: "Doctor in a friendly consultation with a patient",
+    "/images/stock/consult.jpg",
+  consultAlt: "Two doctors reviewing scan images on a monitor",
   nurse:
-    "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1000&q=70",
-  nurseAlt: "Nursing professional providing care",
-  lab: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1000&q=70",
-  labAlt: "Laboratory sample testing",
+    "/images/stock/nurse.jpg",
+  nurseAlt: "Hands in blue medical gloves",
+  lab: "/images/stock/lab.jpg",
+  labAlt: "A laboratory with sample-testing equipment",
   physio:
-    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=70",
-  physioAlt: "Physiotherapy exercise guidance",
+    "/images/stock/physio.jpg",
+  physioAlt: "A woman doing a floor exercise on a mat",
   mumbai:
-    "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=70",
-  mumbaiAlt: "Western line from Borivali to Bandra, the only stretch Doconnect visits",
+    "/images/stock/mumbai.jpg",
+  mumbaiAlt: "The Gateway of India in Mumbai at sunset",
   care:
-    "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=70",
-  careAlt: "Caring hands supporting an elderly person",
+    "/images/stock/care.jpg",
+  careAlt: "A doctor talking with an older woman",
   doctorTablet:
-    "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=70",
-  doctorTabletAlt: "Doctor reviewing patient records on a laptop",
+    "/images/stock/doctor-tablet.jpg",
+  doctorTabletAlt: "Two people holding hands in a comforting gesture",
 };
 
 /** Verified office location — Anand Nagar, Andheri West (production values) */
@@ -167,22 +167,33 @@ const OPEN_ALL_WEEK = {
   closes: "23:59",
 };
 
+/**
+ * Sitewide organisation node (audit item D2).
+ *
+ * Operating model, as stated on the site itself: Doconnect is a doctor HOME-VISIT service. The doctor travels to
+ * the patient's home on the Western line; the Andheri West address is the office / registered address (it is
+ * what the Google listing and every NAP block use). The site never says patients can walk in.
+ *
+ * Therefore the type is `MedicalBusiness` (a schema.org LocalBusiness subtype: name, address, phone, 24-hour
+ * hours and the areas served are all visible on the pages) and NOT `MedicalClinic`, which would assert a clinic
+ * premises that patients attend. Removed because nothing visible supports them: `logo` (it pointed at a stock
+ * photo - there is no logo asset), `priceRange` ("$$"), `contactPoint.availableLanguage` (no page lists
+ * languages) and the Google *search* URL in `sameAs` (not an entity profile).
+ * If the owner confirms walk-in consultations at the office, switch back to MedicalClinic.
+ */
 export const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "MedicalClinic",
+  "@type": "MedicalBusiness",
   "@id": ORGANIZATION_ID,
   name: "Doconnect",
   alternateName: "Doconnect Home Healthcare",
   url: SITE.domain,
-  image: IMAGES.hero,
-  logo: IMAGES.hero,
+  image: `${SITE.domain}${IMAGES.hero}`,
   telephone: "+918424845423",
   email: SITE.email,
   description:
     "Doconnect sends a doctor to the patient's home on Mumbai's Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Office: S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053.",
   slogan: "Doctor home visit in Mumbai",
-  priceRange: "$$",
-  currenciesAccepted: "INR",
   address: {
     "@type": "PostalAddress",
     streetAddress: "S-II C-1, BMC Colony, Anand Nagar",
@@ -197,7 +208,6 @@ export const localBusinessSchema = {
     longitude: GEO_COORDINATES.longitude,
   },
   hasMap: SITE.directionsUrl,
-  sameAs: [SITE.googleReviewsUrl],
   openingHoursSpecification: OPEN_ALL_WEEK,
   areaServed: SERVICE_AREAS.map((name) => {
     const node = { "@type": "AdministrativeArea", name: `${name}, Mumbai` };
@@ -234,7 +244,6 @@ export const localBusinessSchema = {
     telephone: "+918424845423",
     contactType: "customer service",
     areaServed: "IN",
-    availableLanguage: ["English", "Hindi", "Marathi"],
     hoursAvailable: OPEN_ALL_WEEK,
   },
 };
@@ -250,23 +259,30 @@ export const webSiteSchema = {
   publisher: { "@id": ORGANIZATION_ID },
 };
 
-/** Local landing pages — reinforces Mumbai neighbourhood SEO */
+/**
+ * Location landing pages. Previously each location page declared a second MedicalClinic with the Andheri West
+ * address, i.e. 12 extra "clinics" that all shared one address and phone. A location page describes where the
+ * ONE business travels to, so it is now a `Service` (the home visit) provided by the sitewide organisation node
+ * and limited to this area. Same visible facts as before: name, area, phone, URL.
+ */
 export function locationLocalSchema(loc, path) {
   return {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-    "@id": `${SITE.domain}${path}#local`,
-    name: `Doconnect — Doctor Home Visit in ${loc.name}`,
+    "@type": "Service",
+    "@id": `${SITE.domain}${path}#service`,
+    name: `Doctor home visit in ${loc.name}, Mumbai`,
+    serviceType: "Doctor home visit",
     url: `${SITE.domain}${path}`,
-    telephone: "+918424845423",
-    email: SITE.email,
     description: loc.metaDescription,
-    address: localBusinessSchema.address,
-    geo: localBusinessSchema.geo,
+    provider: { "@id": ORGANIZATION_ID },
     areaServed: {
       "@type": "Place",
       name: `${loc.name}, Mumbai, Maharashtra, India`,
     },
-    parentOrganization: { "@id": ORGANIZATION_ID },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE.domain}/contact`,
+      servicePhone: { "@type": "ContactPoint", telephone: "+918424845423", contactType: "customer service" },
+    },
   };
 }

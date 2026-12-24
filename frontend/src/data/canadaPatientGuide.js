@@ -6,7 +6,7 @@ export const CANADA_GUIDE_SEO = {
     "Guide for Canadians planning medical care in India: specialties, visa steps, travel tips, and Mumbai home healthcare support from Doconnect.",
   path: CANADA_GUIDE_PATH,
   image:
-    "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=70",
+    "/images/stock/canada-guide.jpg",
   updated: "2026-06-01",
 };
 
@@ -384,7 +384,7 @@ export const blogTeaser = {
   updated: "2026-06-01",
   readTime: "18 min read",
   image: CANADA_GUIDE_SEO.image,
-  imageAlt: "Healthcare planning for Canadian patients considering treatment in India",
+  imageAlt: "A person typing on a laptop with a stethoscope on the desk",
   excerpt:
     "A practical overview for Canadians exploring treatment in India — plus how Doconnect supports home healthcare in Mumbai.",
   isResourceLink: true,

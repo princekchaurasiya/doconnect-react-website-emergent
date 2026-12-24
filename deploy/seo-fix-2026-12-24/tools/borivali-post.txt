@@ -1,0 +1,71 @@
+  {
+    slug: "home-visit-doctor-borivali-west",
+    title: "Home Doctor Visit in Borivali: What to Expect",
+    metaDescription: "What happens on a home doctor visit in Borivali: what to tell us when you call, how the arrival window and charge are given, and when to go to hospital instead.",
+    category: "Mumbai Healthcare",
+    date: "2026-10-16",
+    updated: "2026-12-24",
+    readTime: "3 min read",
+    image: "/images/blog/home-doctor-visit-borivali-what-to-expect.jpg",
+    imageAlt: "Doconnect title card: Home Doctor Visit in Borivali, What to Expect. Western line, Borivali to Bandra.",
+    excerpt: "A home doctor visit in Borivali starts with a phone call. This guide explains what to say, how the arrival window and the charge are given, and when a hospital is the right place instead.",
+    directAnswer: "Call or WhatsApp 084248 45423 with the patient's age, the problem and the building. Ask for the arrival window, because Borivali is a longer drive from our Andheri West office than Jogeshwari. The charge is said before the doctor leaves Andheri West.",
+    further: [
+      {
+        to: "/locations/doctor-home-visit-borivali",
+        label: "Doctor home visit in Borivali: coverage and booking",
+      },
+      {
+        to: "/doctor-home-visit-mumbai",
+        label: "How a doctor home visit in Mumbai works",
+      },
+      {
+        to: "/blog/doctor-home-visit-cost-mumbai",
+        label: "Doctor home visit charges",
+      },
+    ],
+    sections: [
+      {
+        h2: "What to tell us when you call",
+        paragraphs: [
+          "Give the patient's age, what the problem is, and the building. Name the pocket of Borivali as well. IC Colony, Gorai, Shimpoli and the station side are all worth naming, because the lanes are not all the same drive and the pocket changes the arrival window.",
+          "A relative outside Mumbai can book for a parent in Borivali. Give the parent's address and your own number, and ask for an update after the doctor leaves.",
+        ],
+      },
+      {
+        h2: "The arrival window and the charge",
+        paragraphs: [
+          "Borivali is further from our Andheri West office than Jogeshwari, so the arrival window is longer. Ask for that window on the call. We would rather give a later honest time than a fast one we cannot keep.",
+          "The charge is said before the doctor leaves Andheri West. Medicines are bought from a pharmacy unless the person on the phone says otherwise.",
+        ],
+      },
+      {
+        h2: "Who should book, and who should go to hospital",
+        paragraphs: [
+          "Book for fever, an elderly parent, a prescribed injection, or a check after discharge. These are the visits a doctor can do properly at home.",
+          "Do not book, and do not wait, for chest pain, severe breathlessness, a collapse, or heavy bleeding. Those go to hospital.",
+        ],
+      },
+      {
+        h2: "What is covered in Borivali",
+        paragraphs: [
+          "Both Borivali East and West are covered, and Borivali is the north end of the Western line area. Dahisar, further north, is not.",
+          "Visits are only on the Western line, from Borivali to Bandra. The Central line and the Harbour line are not covered. For the full list of what we do in Borivali and to book, see the Borivali location page.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Do you visit Borivali at night?",
+        a: "The phone is open 24 hours. A night visit depends on the problem and on a doctor being free. Ask for the window.",
+      },
+      {
+        q: "Is Borivali East covered as well as Borivali West?",
+        a: "Yes. Both sides of Borivali are covered. Dahisar, north of Borivali, is not.",
+      },
+      {
+        q: "Can I book for my parents in Borivali if I live elsewhere?",
+        a: "Yes. Call with their address and your number, and ask for an update after the doctor leaves.",
+      },
+    ],
+  },

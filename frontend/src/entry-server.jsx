@@ -4,11 +4,11 @@ import { StaticRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Shell } from "./App";
-import { getPageEntries, CONTENT_LASTMOD } from "./data/routes";
+import { getPageEntries } from "./data/routes";
 import { canonicalUrl } from "./lib/canonical";
 import { SITE } from "./data/site";
 
-export { getPageEntries, CONTENT_LASTMOD, canonicalUrl };
+export { getPageEntries, canonicalUrl };
 export const SITE_DOMAIN = SITE.domain;
 
 /**

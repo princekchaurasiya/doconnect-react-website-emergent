@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Clock } from "lucide-react";
 import Seo, { breadcrumbSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
+import Picture from "../components/Picture";
 import CtaBand from "../components/CtaBand";
 import { POSTS, postPath } from "../data/posts";
 
@@ -14,7 +15,7 @@ export default function Blog() {
   return (
     <>
       <Seo
-        title="Doctor Home Visit Mumbai Blog | Healthcare Guides | Doconnect"
+        title="Doctor Home Visit Mumbai Blog | Health Guides | Doconnect"
         description="Practical guides on doctor home visits, elderly care, post-hospitalisation recovery and health education — written for Mumbai families by Doconnect."
         path="/blog"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])]}
@@ -36,7 +37,7 @@ export default function Blog() {
             <Link to={articleLink(POSTS[0])} data-testid={`blog-featured-${POSTS[0].slug}`}
               className="group grid lg:grid-cols-2 gap-0 rounded-3xl border border-slate-200/80 bg-white overflow-hidden hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.12)] hover:border-teal-300 transition-all duration-200">
               <div className="overflow-hidden">
-                <img src={POSTS[0].image} alt={POSTS[0].imageAlt} className="h-64 lg:h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+                <Picture src={POSTS[0].image} alt={POSTS[0].imageAlt} sizes="(min-width: 1024px) 600px, 100vw" eager className="h-64 lg:h-full w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
               </div>
               <div className="p-8 sm:p-10 flex flex-col justify-center">
                 <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">{POSTS[0].category}</p>
@@ -61,7 +62,7 @@ export default function Blog() {
                 <Link to={articleLink(p)} data-testid={`blog-card-${p.slug}`}
                   className="group block h-full rounded-2xl border border-slate-200/80 bg-white overflow-hidden hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.12)] hover:border-teal-300 transition-all duration-200">
                   <div className="overflow-hidden">
-                    <img src={p.image} alt={p.imageAlt} loading="lazy" className="h-44 w-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+                    <Picture src={p.image} alt={p.imageAlt} sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw" className="h-44 w-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                   </div>
                   <div className="p-6">
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">{p.category}</p>

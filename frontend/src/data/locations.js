@@ -7,10 +7,10 @@ export const LOCATIONS = [
   {
     slug: "borivali",
     name: "Borivali",
-    title: "Home Visit Doctor in Borivali West | Doconnect",
-    h1: "Home Visit Doctor in Borivali West",
-    metaDescription: "Home visit doctor in Borivali West, Mumbai. Western line only, from Borivali to Bandra. Not Central or Harbour line. Open 24 hours. Call 084248 45423.",
-    intro: "If you need a home visit doctor in Borivali West, Doconnect comes to the house. Borivali East is covered too. Borivali is the northern end of our Western line. We do not travel north of Borivali, and we do not visit the Central line or the Harbour line.",
+    title: "Doctor Home Visit in Borivali, East & West | Doconnect",
+    h1: "Doctor Home Visit in Borivali, East and West",
+    metaDescription: "Book a doctor home visit in Borivali East or West. Borivali is the north end of our Western line area, Borivali to Bandra. Open 24 hours. Call 084248 45423.",
+    intro: "Doconnect comes to the house in Borivali East and West. Borivali is the northern end of our Western line area. We do not travel north of Borivali, and we do not visit the Central line or the Harbour line.",
     body: [
       "Families in Borivali book Doconnect when a parent cannot face the train or a cab to a clinic. The visit covers a consultation at home, and, when already prescribed, an injection, a dressing, a sugar check or a drip.",
       "Borivali is further from our Andheri West office than Jogeshwari, so the arrival window is longer. Ask for that window on the call. We would rather give a later honest time than a fast one we cannot keep.",
