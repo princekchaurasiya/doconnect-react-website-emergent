@@ -1,0 +1,32 @@
+import fs from "node:fs";
+const d = JSON.parse(fs.readFileSync(new URL("./crawl.json", import.meta.url)));
+const inb = JSON.parse(fs.readFileSync(new URL("./inbound.json", import.meta.url)));
+const BASE = "https://www.doconnect.org";
+const flat = (ld) => ld.flatMap((x) => (x["@graph"] ? x["@graph"] : [x]));
+const type = (p) => p === "/" ? "home" : p.startsWith("/blog/") ? (/^\/blog\/home-visit-doctor-/.test(p) ? "blog (area)" : "blog") : p === "/blog" ? "blog index" : p.startsWith("/locations/") ? "location" : p === "/locations" ? "locations hub" : p.startsWith("/services/") ? "service" : p === "/services" ? "services hub" : ["/privacy-policy", "/terms", "/disclaimer", "/cancellation-refund-policy"].includes(p) ? "legal" : p.startsWith("/resources/") ? "resource" : ["/doctor-home-visit-mumbai", "/doctor-on-call-mumbai"].includes(p) ? "landing" : "static";
+const q = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
+const header = ["URL", "Page type", "HTTP status", "Indexable", "Canonical (initial HTML)", "Canonical correct", "Title", "Title chars", "Meta description", "Desc chars", "H1", "H1 count", "In sitemap", "Internal inbound (all links)", "Internal inbound (contextual)", "Initial HTML has content", "Body words (main)", "JSON-LD types", "Issues"];
+const rows = [header.map(q).join(",")];
+for (const p of d.pages) {
+  const path = new URL(p.url).pathname; const want = path === "/" ? `${BASE}/` : `${BASE}${path}`;
+  const iss = [];
+  if (p.canonical.length !== 1 || p.canonical[0] !== want) iss.push("canonical wrong");
+  if (p.title[0].length > 60) iss.push(`title ${p.title[0].length}>60`);
+  if (p.description[0].length > 160) iss.push(`description ${p.description[0].length}>160`);
+  const t = type(path);
+  if (t === "blog (area)") iss.push("near-duplicate area template (A1)", "competes with location page (A2)");
+  if (t === "location") iss.push("competes with area blog (A2)");
+  if (path === "/locations/doctor-home-visit-borivali") iss.push("H1/title identical to blog; slug says borivali, H1 says Borivali West");
+  if (["/locations/doctor-home-visit-jogeshwari", "/locations/doctor-home-visit-andheri-west", "/locations/doctor-home-visit-andheri", "/locations/doctor-home-visit-vile-parle", "/locations/doctor-home-visit-santacruz", "/locations/doctor-home-visit-khar", "/locations/doctor-home-visit-bandra"].includes(path)) iss.push("few contextual inbound links (B1)");
+  if (["/services/physiotherapy-at-home", "/services/home-lab-testing", "/services/mental-health-support-at-home"].includes(path)) iss.push("only 2 inbound links (B2)");
+  if (t === "blog" && inb.mainIn[path].length <= 1) iss.push("linked only from /blog index (B3)");
+  if (p.mainWords < 300 && t !== "legal") iss.push(`thin (${p.mainWords} words)`);
+  if (t === "blog" || t === "blog (area)") iss.push("no named author/reviewer (C1)");
+  if (path === "/") iss.push("1 FAQ question in JSON-LD not visible (D3)");
+  if (p.imgs.some((i) => !i.width || !i.height)) iss.push("img without width/height (E2)");
+  if (p.imgs.some((i) => i.src && i.src.startsWith("http"))) iss.push("third-party (Unsplash) images (E2)");
+  rows.push([p.url, t, p.status, p.robots.some((r) => /noindex/i.test(r)) ? "no" : "yes", p.canonical.join(" | "), p.canonical.length === 1 && p.canonical[0] === want ? "yes" : "NO", p.title[0], p.title[0].length, p.description[0], p.description[0].length, p.h1.join(" | "), p.h1.length, "yes", inb.inbound[path].length, inb.mainIn[path].length, p.rootEmpty || p.mainWords < 50 ? "NO" : "yes", p.mainWords, [...new Set(flat(p.ld).map((x) => [].concat(x["@type"]).join("/")))].join(" + "), iss.join("; ") || "-"].map(q).join(","));
+}
+fs.mkdirSync("C:/xampp/htdocs/doconnect-emergent/deploy/seo-audit-2026-12-24/tools", { recursive: true });
+fs.writeFileSync("C:/xampp/htdocs/doconnect-emergent/deploy/seo-audit-2026-12-24/url-inventory.csv", "\uFEFF" + rows.join("\r\n"));
+console.log("rows", rows.length - 1);
