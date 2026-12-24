@@ -1,3 +1,7 @@
+# BEGIN MilesWeb-ErrorPages
+ErrorDocument 503 /error_pages/503.html
+# END MilesWeb-ErrorPages
+
 # Doconnect React SPA + legacy PHP redirects (Apache / cPanel)
 <IfModule mod_rewrite.c>
   RewriteEngine On

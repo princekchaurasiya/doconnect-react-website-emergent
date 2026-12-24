@@ -88,10 +88,12 @@ memory/test_credentials.md
 android-sdk/
 
 # overlay black-box crash/user-report dumps — session data, never history
-**/.emergent/recordings/
 .env
 .env.*
 *.env
 credentials.json
 *.key
 .credentials
+
+# Lead/patient data exports - never commit
+deploy/*-production-import.sql
