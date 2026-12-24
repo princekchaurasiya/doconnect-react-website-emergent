@@ -3,7 +3,7 @@ import { MapPin, ArrowRight, Phone } from "lucide-react";
 import Seo, { breadcrumbSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import CtaBand from "../components/CtaBand";
-import { SITE } from "../data/site";
+import { SITE, SERVICE_AREA_LINE, SERVICE_AREA_TEXT } from "../data/site";
 import { LOCATIONS, locationPath } from "../data/locations";
 
 export default function Locations() {
@@ -11,7 +11,7 @@ export default function Locations() {
     <>
       <Seo
         title="Doctor Home Visit Locations in Mumbai | Doconnect"
-        description="Doconnect provides doctor home visits across Mumbai's western suburbs — Andheri, Jogeshwari, Goregaon, Malad, Vile Parle, Ram Mandir and nearby areas. Call 084248 45423."
+        description="Doctor home visits on Mumbai's Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call 084248 45423."
         path="/locations"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }])]}
       />
@@ -20,14 +20,15 @@ export default function Locations() {
           <Reveal className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Service Locations</p>
             <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-              Doctor home visits across Mumbai
+              Western line, Borivali to Bandra
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Doconnect is based in Andheri West and serves Mumbai's western suburbs with 24/7 doctor home visits
-              and at-home medical services. Choose your area below for local details — or call{" "}
-              <a href={SITE.phoneTel} className="font-semibold text-teal-700">{SITE.phoneDisplay}</a> to confirm
-              coverage for your exact location.
+              {SERVICE_AREA_TEXT} The office is in Andheri West, and the line is open 24 hours. Choose a station
+              below, or call{" "}
+              <a href={SITE.phoneTel} className="font-semibold text-teal-700">{SITE.phoneDisplay}</a> if your
+              building is on this stretch.
             </p>
+            <p className="mt-4 text-base font-semibold text-slate-900">{SERVICE_AREA_LINE}</p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {LOCATIONS.map((l, i) => (
@@ -56,7 +57,8 @@ export default function Locations() {
               <div className="flex h-full flex-col justify-center rounded-2xl border border-dashed border-teal-300 bg-teal-50/50 p-6 text-center">
                 <h2 className="text-base font-semibold text-slate-900">Your area not listed?</h2>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  We cover many more pockets across the western suburbs. Call us and we will confirm availability honestly.
+                  If your building is on the Western line between Borivali and Bandra and is not listed, call. We do
+                  not visit the Central line or the Harbour line.
                 </p>
                 <a href={SITE.phoneTel} data-testid="locations-call-btn"
                   className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">

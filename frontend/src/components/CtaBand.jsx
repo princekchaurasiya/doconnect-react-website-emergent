@@ -4,7 +4,7 @@ import { SITE } from "../data/site";
 
 export default function CtaBand({
   title = "Need a doctor at home?",
-  text = "Call or WhatsApp Doconnect and we will confirm a doctor's availability for your location in Mumbai.",
+  text = "Call or WhatsApp Doconnect. We visit only the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
 }) {
   return (
     <section className="py-16 sm:py-20" data-testid="cta-band">

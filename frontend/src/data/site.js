@@ -19,18 +19,18 @@ export const SITE = {
   rating: "5.0",
   ratingNote: "Google rating",
   googleReviewsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Doconnect+Home+Visit+Doctor+Andheri+West+Mumbai",
+    "https://www.google.com/search?q=Doconnect+%7C+Home+visit+doctor+on+call+%7C+Doctor+For+Home+Visit&hl=en&stick=H4sIAAAAAAAA_-NgU1I1qDBOSjVPMk8xSUoyTUpJMjO0MqgwNDVNtTQxTjJKTDE1SE62XMRq65KfnJ-Xl5pcolCj4JGfm6pQllmcWaKQkp9ckl-kkJ-nkJyYkwOUc4EIuAExWFkYSBkAqY5ZjmkAAAA",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=" +
     encodeURIComponent(
-      "S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai, Maharashtra 400053"
+      "Doconnect Home visit doctor on call BMC Colony Anand Nagar Andheri West Mumbai 400053"
     ),
   mapEmbed:
     "https://www.google.com/maps?q=" +
     encodeURIComponent(
-      "S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai, Maharashtra 400053"
+      "Doconnect Home visit doctor on call BMC Colony Anand Nagar Andheri West Mumbai 400053"
     ) +
-    "&output=embed",
+    "&hl=en&z=17&output=embed",
 };
 
 export const NAV = [
@@ -61,7 +61,7 @@ export const TRUST_STRIP = [
   { title: "Available 24/7", text: "Day or night, our team is reachable." },
   { title: "Doctor Home Visits", text: "Qualified doctors at your doorstep." },
   { title: "Convenient At-Home Care", text: "No travel, no clinic queues." },
-  { title: "Mumbai Service Area", text: "Serving suburbs across Mumbai." },
+  { title: "Western line only", text: "Borivali to Bandra. Not Central or Harbour." },
 ];
 
 export const TESTIMONIALS = [
@@ -110,7 +110,7 @@ export const IMAGES = {
   physioAlt: "Physiotherapy exercise guidance",
   mumbai:
     "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=70",
-  mumbaiAlt: "Mumbai city skyline, Doconnect service area",
+  mumbaiAlt: "Western line from Borivali to Bandra, the only stretch Doconnect visits",
   care:
     "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=70",
   careAlt: "Caring hands supporting an elderly person",
@@ -119,31 +119,59 @@ export const IMAGES = {
   doctorTabletAlt: "Doctor reviewing patient records on a laptop",
 };
 
-/** Verified office location — Anand Nagar, Andheri West */
+/** Verified office location — Anand Nagar, Andheri West (production values) */
 export const GEO_COORDINATES = {
-  latitude: 19.1136,
-  longitude: 72.8697,
+  latitude: 19.13852,
+  longitude: 72.82896,
 };
 
-export const MUMBAI_AREAS_SERVED = [
+/** Service-area wording used across production (Western line only). */
+export const SERVICE_AREA_LINE =
+  "Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line.";
+
+export const SERVICE_AREA_TEXT =
+  "Doconnect visits homes only on Mumbai's Western line, from Borivali to Bandra. That includes Borivali, Kandivali, Malad, Goregaon, Ram Mandir, Jogeshwari, Andheri, Vile Parle, Santacruz, Khar and Bandra. We do not visit the Central line or the Harbour line.";
+
+export const SERVICE_AREAS = [
+  "Borivali",
+  "Kandivali",
+  "Malad",
+  "Goregaon",
+  "Ram Mandir",
+  "Jogeshwari",
   "Andheri West",
   "Andheri",
-  "Jogeshwari",
-  "Goregaon",
-  "Malad",
-  "Ram Mandir",
   "Vile Parle",
-  "Mumbai",
+  "Santacruz",
+  "Khar",
+  "Bandra",
 ];
+
+const AREA_SAME_AS = {
+  Mumbai: "https://en.wikipedia.org/wiki/Mumbai",
+  "Andheri West": "https://en.wikipedia.org/wiki/Andheri",
+  Andheri: "https://en.wikipedia.org/wiki/Andheri",
+  Jogeshwari: "https://en.wikipedia.org/wiki/Jogeshwari",
+  Goregaon: "https://en.wikipedia.org/wiki/Goregaon",
+  Malad: "https://en.wikipedia.org/wiki/Malad",
+  "Vile Parle": "https://en.wikipedia.org/wiki/Vile_Parle",
+};
 
 export const ORGANIZATION_ID = `${SITE.domain}/#organization`;
 export const WEBSITE_ID = `${SITE.domain}/#website`;
 
+const OPEN_ALL_WEEK = {
+  "@type": "OpeningHoursSpecification",
+  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  opens: "00:00",
+  closes: "23:59",
+};
+
 export const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "Physician"],
+  "@type": "MedicalClinic",
   "@id": ORGANIZATION_ID,
-  name: "Doconnect | Doctor home visit Mumbai",
+  name: "Doconnect",
   alternateName: "Doconnect Home Healthcare",
   url: SITE.domain,
   image: IMAGES.hero,
@@ -151,8 +179,10 @@ export const localBusinessSchema = {
   telephone: "+918424845423",
   email: SITE.email,
   description:
-    "Doctor home visits and at-home medical care in Mumbai. Open 24 hours. Based in Andheri West.",
+    "Doconnect sends a doctor to the patient's home on Mumbai's Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Office: S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053.",
+  slogan: "Doctor home visit in Mumbai",
   priceRange: "$$",
+  currenciesAccepted: "INR",
   address: {
     "@type": "PostalAddress",
     streetAddress: "S-II C-1, BMC Colony, Anand Nagar",
@@ -167,46 +197,45 @@ export const localBusinessSchema = {
     longitude: GEO_COORDINATES.longitude,
   },
   hasMap: SITE.directionsUrl,
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ],
-    opens: "00:00",
-    closes: "23:59",
-  },
-  areaServed: MUMBAI_AREAS_SERVED.map((name) => ({
-    "@type": "AdministrativeArea",
-    name,
-  })),
-  medicalSpecialty: ["PrimaryCare", "HomeHealth"],
   sameAs: [SITE.googleReviewsUrl],
+  openingHoursSpecification: OPEN_ALL_WEEK,
+  areaServed: SERVICE_AREAS.map((name) => {
+    const node = { "@type": "AdministrativeArea", name: `${name}, Mumbai` };
+    if (AREA_SAME_AS[name]) node.sameAs = AREA_SAME_AS[name];
+    return node;
+  }),
+  medicalSpecialty: "PrimaryCare",
+  knowsAbout: [
+    "Doctor home visit",
+    "Home nursing",
+    "Nebulisation at home",
+    "Injection at home",
+    "Wound dressing at home",
+    "IV fluid therapy at home",
+    "Physiotherapy at home",
+    "Home sample collection",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Home medical services in Mumbai",
+    itemListElement: [
+      "Doctor home visit",
+      "Nebulisation at home",
+      "Injection at home",
+      "Wound care at home",
+      "IV fluid therapy",
+      "Nursing care",
+      "Physiotherapy",
+      "Home lab testing",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "MedicalProcedure", name } })),
+  },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+918424845423",
     contactType: "customer service",
     areaServed: "IN",
     availableLanguage: ["English", "Hindi", "Marathi"],
-    hoursAvailable: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
-      ],
-      opens: "00:00",
-      closes: "23:59",
-    },
+    hoursAvailable: OPEN_ALL_WEEK,
   },
 };
 
@@ -225,7 +254,7 @@ export const webSiteSchema = {
 export function locationLocalSchema(loc, path) {
   return {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "MedicalClinic",
     "@id": `${SITE.domain}${path}#local`,
     name: `Doconnect — Doctor Home Visit in ${loc.name}`,
     url: `${SITE.domain}${path}`,

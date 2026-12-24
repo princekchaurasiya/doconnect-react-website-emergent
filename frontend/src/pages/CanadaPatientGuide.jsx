@@ -280,7 +280,7 @@ export default function CanadaPatientGuide() {
 
           <CtaBand
             title="In Mumbai and need a doctor at home?"
-            text="Doconnect supports Canadian visitors and NRIs with 24-hour doctor home visits across Mumbai."
+            text="Doconnect supports Canadian visitors and NRIs with 24-hour doctor home visits on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line."
           />
 
           <section id="visa" className="scroll-mt-24 mt-14">

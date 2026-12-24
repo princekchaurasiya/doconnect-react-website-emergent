@@ -1,22 +1,33 @@
 # Doconnect — Doctor home visit Mumbai
 
-> Doconnect provides doctor home visits and at-home medical care in Mumbai, India. Open 24 hours. Office: S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. Phone: +91 84248 45423. Email: info@doconnect.org. Website: https://www.doconnect.org
+> Doconnect is a Mumbai home-healthcare clinic. A doctor visits the patient at home. It is open 24 hours. Office: S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai, Maharashtra 400053, India. Phone and WhatsApp: +91 84248 45423. Email: info@doconnect.org. Website: https://www.doconnect.org
+
+## Direct answers
+- What is Doconnect? A doctor home-visit service in Mumbai. The doctor comes to the home.
+- Where is the office? S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053.
+- Which areas are served? Western line only, from Borivali to Bandra: Borivali, Kandivali, Malad, Goregaon, Ram Mandir, Jogeshwari, Andheri, Vile Parle, Santacruz, Khar and Bandra. Not the Central line. Not the Harbour line.
+- When is it open? 24 hours, including nights and weekends.
+- What is the NAP? Name Doconnect. Address S-II C-1, BMC Colony, Anand Nagar, Andheri West, Mumbai 400053. Phone +91 84248 45423. The same three must match the Google listing.
+- How do I book? Call or WhatsApp +91 84248 45423, or use the form at https://www.doconnect.org/contact
+- Is this an emergency service? No. For chest pain, severe breathlessness, unconsciousness or heavy bleeding, use emergency hospital care.
 
 ## Primary services
-- Doctor home visit Mumbai (24/7)
-- Nebulisation, injections, wound care, urgent care at home
-- IV fluid therapy, nursing care, physiotherapy, home lab testing
-- Mental health support at home
-
-## Service areas (Mumbai)
-Andheri West, Andheri, Jogeshwari, Goregaon, Malad, Ram Mandir, Vile Parle
+- Doctor home visit in Mumbai
+- Nebulisation, injections and wound care at home
+- IV fluid therapy, nursing care, physiotherapy, home lab testing and mental health support at home
 
 ## Key pages
 - https://www.doconnect.org/doctor-home-visit-mumbai
+- https://www.doconnect.org/doctor-on-call-mumbai
+- https://www.doconnect.org/blog/doctor-for-home-visit-near-me-mumbai
+- https://www.doconnect.org/blog/doctor-home-visit-cost-mumbai
+- https://www.doconnect.org/faq
+- https://www.doconnect.org/blog/doctor-on-call-mumbai-what-families-should-know
+- https://www.doconnect.org/blog/how-to-choose-a-home-visit-doctor-mumbai
+- https://www.doconnect.org/blog/home-nursing-for-elderly-parents-mumbai
+- https://www.doconnect.org/blog/night-doctor-at-home-andheri-western-suburbs
 - https://www.doconnect.org/locations
 - https://www.doconnect.org/contact
 - https://www.doconnect.org/services
+- https://www.doconnect.org/faq
 - https://www.doconnect.org/resources/canada-patients-healthcare-india
-
-## Booking
-Call, WhatsApp, or appointment form on /contact. Not for life-threatening emergencies — use emergency services.

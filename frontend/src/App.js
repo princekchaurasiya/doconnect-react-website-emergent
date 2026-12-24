@@ -12,6 +12,7 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import DoctorHomeVisit from "./pages/DoctorHomeVisit";
+import DoctorOnCallMumbai from "./pages/DoctorOnCallMumbai";
 import Locations from "./pages/Locations";
 import LocationDetail from "./pages/LocationDetail";
 import Packages from "./pages/Packages";
@@ -48,7 +49,8 @@ function useLenis() {
   }, []);
 }
 
-function Shell() {
+/** Routes + chrome. Rendered by BrowserRouter in the browser and by StaticRouter at build time. */
+export function Shell() {
   useLenis();
   return (
     <div className="min-h-screen bg-white text-slate-900 font-body antialiased">
@@ -61,6 +63,7 @@ function Shell() {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/doctor-home-visit-mumbai" element={<DoctorHomeVisit />} />
+          <Route path="/doctor-on-call-mumbai" element={<DoctorOnCallMumbai />} />
           <Route path="/locations" element={<Locations />} />
           <Route path="/locations/:slug" element={<LocationDetail />} />
           <Route path="/packages" element={<Packages />} />

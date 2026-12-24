@@ -9,7 +9,7 @@ import Reveal, { MaskedLine } from "../components/Reveal";
 import MapSection from "../components/MapSection";
 import Founder from "../components/Founder";
 import CtaBand, { EmergencyNote } from "../components/CtaBand";
-import { SITE, TRUST_STRIP, TESTIMONIALS, IMAGES, webSiteSchema } from "../data/site";
+import { SITE, TRUST_STRIP, IMAGES, webSiteSchema, SERVICE_AREA_LINE, SERVICE_AREA_TEXT } from "../data/site";
 import { SERVICES } from "../data/services";
 import { LOCATIONS, locationPath } from "../data/locations";
 import { PACKAGES } from "../data/packages";
@@ -39,7 +39,7 @@ export default function Home() {
     <>
       <Seo
         title="Doconnect | Doctor Home Visit in Mumbai | Doctor at Home"
-        description="Book a doctor home visit in Mumbai with Doconnect. Qualified doctors, 24/7 availability, transparent pricing. Serving Andheri, Jogeshwari, Goregaon, Malad and more."
+        description="Book a doctor home visit on Mumbai's Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Call 084248 45423."
         path="/"
         jsonLd={[
           webSiteSchema,
@@ -59,18 +59,17 @@ export default function Home() {
             <div className="lg:col-span-7">
               <MaskedLine delay={0.05}>
                 <span className="inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-700">
-                  <Clock className="h-3.5 w-3.5" /> Open 24 hours · Mumbai
+                  <Clock className="h-3.5 w-3.5" /> Open 24 hours · Andheri West, Mumbai
                 </span>
               </MaskedLine>
               <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]" data-testid="hero-heading">
-                <MaskedLine delay={0.15}>Doctor Home Visits</MaskedLine>
-                <MaskedLine delay={0.28}>in Mumbai, <span className="text-teal-700">When You</span></MaskedLine>
-                <MaskedLine delay={0.41}>Need Care at Home</MaskedLine>
+                <MaskedLine delay={0.15}>A doctor can</MaskedLine>
+                <MaskedLine delay={0.28}>come to <span className="text-teal-700">the home</span></MaskedLine>
               </h1>
               <MaskedLine delay={0.55}>
                 <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Get professional medical care at home without the hassle of travelling to a clinic or waiting in
-                  long queues. Book a qualified doctor for a convenient home consultation in Mumbai.
+                  Call Doconnect when someone at home needs a doctor and travelling to a clinic is difficult. The team
+                  confirms the condition, the doctor, and an arrival time before the visit.
                 </p>
               </MaskedLine>
               <MaskedLine delay={0.68}>
@@ -92,10 +91,10 @@ export default function Home() {
                       <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                       <strong className="text-slate-900">5.0</strong>
                     </span>
-                    Google Rating
+                    Google listing
                   </span>
                   <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-teal-700 hover:underline" data-testid="hero-reviews-link">
-                    See our Google profile
+                    Open the Doconnect profile
                   </a>
                 </div>
               </MaskedLine>
@@ -103,7 +102,7 @@ export default function Home() {
             <div className="lg:col-span-5">
               <Reveal delay={0.3} className="relative">
                 <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.15)]">
-                  <img src={IMAGES.hero} alt={IMAGES.heroAlt} className="w-full h-[380px] sm:h-[440px] object-cover" fetchpriority="high" data-testid="hero-image" />
+                  <img src={IMAGES.hero} alt={IMAGES.heroAlt} className="w-full h-[380px] sm:h-[440px] object-cover" fetchPriority="high" data-testid="hero-image" />
                 </div>
                 <div className="absolute -bottom-5 left-5 right-5 sm:right-auto rounded-2xl border border-slate-100 bg-white/95 backdrop-blur px-5 py-4 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.12)]">
                   <p className="flex items-center gap-2 text-sm font-semibold text-slate-900">
@@ -113,7 +112,7 @@ export default function Home() {
                     </span>
                     Doctors available now
                   </p>
-                  <p className="mt-1 text-xs text-slate-500">Andheri West · Jogeshwari · Goregaon · Malad & more</p>
+                  <p className="mt-1 text-xs text-slate-500">Western line · Borivali to Bandra</p>
                 </div>
               </Reveal>
             </div>
@@ -132,20 +131,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* MARQUEE */}
-      <div className="border-y border-slate-100 bg-slate-50 py-3 overflow-hidden" aria-hidden="true">
-        <div className="marquee-track flex gap-10 whitespace-nowrap text-sm font-medium text-slate-500">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex gap-10 shrink-0">
-              {["Doctor Home Visit", "Open 24 Hours", "Andheri West", "Jogeshwari", "Goregaon", "Malad", "Vile Parle", "Ram Mandir", "Nursing Care", "Home Lab Testing", "IV Fluid Therapy", "Physiotherapy at Home"].map((w) => (
-                <span key={w + copy} className="inline-flex items-center gap-10">
-                  {w} <span className="h-1 w-1 rounded-full bg-teal-500 inline-block" />
-                </span>
-              ))}
-            </div>
-          ))}
+      {/* LOCAL ANSWER (name, address, phone, service area in plain text) */}
+      <section className="border-y border-slate-100 bg-white" data-testid="local-answer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <h2 className="text-xl font-bold text-slate-900">Doctor home visit in Mumbai</h2>
+          <div className="mt-3 max-w-3xl space-y-3 text-base leading-relaxed text-slate-700">
+            <p>
+              Doconnect is a home-healthcare clinic in Mumbai. A doctor comes to the patient's home for the
+              consultation. The office is at {SITE.addressFull}. Phone and WhatsApp:{" "}
+              <a href={SITE.phoneTel} className="font-semibold text-teal-700">{SITE.phoneDisplay}</a>. Email:{" "}
+              <a href={`mailto:${SITE.email}`} className="font-semibold text-teal-700">{SITE.email}</a>. The service
+              is open 24 hours, including nights and weekends.
+            </p>
+            <p>
+              {SERVICE_AREA_TEXT} Families book by phone, WhatsApp, or the form on the contact page. The team confirms
+              the patient's condition, a doctor, and an arrival time before the visit.
+            </p>
+            <p>
+              This is not an emergency service. Chest pain, severe breathlessness, unconsciousness, or heavy bleeding
+              needs a hospital emergency department.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* WHY CHOOSE */}
       <section className="py-16 sm:py-24 bg-white" data-testid="why-choose-section">
@@ -210,7 +218,8 @@ export default function Home() {
               </h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 From doctor consultations to wound care, IV therapy and home lab testing — professional services
-                delivered at home across Mumbai.
+                delivered at home on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour
+                line.
               </p>
             </div>
             <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all" data-testid="services-view-all">
@@ -226,7 +235,22 @@ export default function Home() {
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-teal-800">Doctor for Home Visit</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  Full medical consultation at home — examination, diagnosis, treatment plan and follow-up guidance.
+                  Examination, a treatment plan, and follow-up guidance at the patient's home.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
+                  Learn more <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            </Reveal>
+            <Reveal>
+              <Link to="/doctor-on-call-mumbai" data-testid="service-card-doctor-on-call"
+                className="group block h-full rounded-2xl border border-teal-200 bg-teal-50/60 p-6 hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.15)] transition-all duration-200">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-white">
+                  <Phone className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-teal-800">Doctor on call</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  A 24-hour line for a home visit when the patient should not travel, including at night.
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
                   Learn more <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
@@ -262,11 +286,11 @@ export default function Home() {
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Service Areas</p>
               <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-                Serving Mumbai's western suburbs
+                Western line, Borivali to Bandra
               </h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                Doconnect is based in Andheri West and provides doctor home visits across the western suburbs.
-                Explore your area for local details, or call us to confirm coverage for your exact location.
+                {SERVICE_AREA_LINE} The office is in Andheri West. Pick your station below, or call if the building is
+                on this stretch and not listed.
               </p>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {LOCATIONS.map((l) => (
@@ -332,34 +356,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-16 sm:py-24 bg-white" data-testid="testimonials-section">
+      {/* GOOGLE LISTING NOTE (production removed on-page testimonials) */}
+      <section className="bg-white py-10" data-testid="google-rating-badge">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Patient Experiences</p>
-            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-              What patients say about Doconnect
-            </h2>
-            <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3" data-testid="google-rating-badge">
-              <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
-              <p className="text-sm text-slate-800">
-                <strong>5.0 Google Rating</strong> —{" "}
-                <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700 hover:underline">
-                  view our Google Business profile
-                </a>
-              </p>
-            </div>
-          </Reveal>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TESTIMONIALS.slice(0, 3).map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.06}>
-                <figure className="h-full rounded-2xl border border-slate-200/80 bg-white p-6">
-                  <blockquote className="text-sm text-slate-700 leading-relaxed">"{t.text}"</blockquote>
-                  <figcaption className="mt-4 text-sm font-semibold text-slate-900">— {t.name}</figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
+          <p className="max-w-2xl text-base text-slate-700">
+            Patient comments on this page are not shown, because only the Google listing is the public review record.{" "}
+            <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-800 underline">
+              Open the Doconnect Google profile
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -378,7 +384,7 @@ export default function Home() {
             </Link>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            {POSTS.slice(0, 3).map((p, i) => (
+            {POSTS.filter((p) => !p.isResourceLink).slice(0, 3).map((p, i) => (
               <Reveal key={p.slug} delay={i * 0.06}>
                 <Link to={postPath(p.slug)} data-testid={`blog-card-${p.slug}`}
                   className="group block h-full rounded-2xl border border-slate-200/80 bg-white overflow-hidden hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.12)] hover:border-teal-300 transition-all duration-200">

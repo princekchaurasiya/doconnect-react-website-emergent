@@ -8,8 +8,8 @@ export default function Faq() {
   return (
     <>
       <Seo
-        title="FAQs — Doctor Home Visit in Mumbai | Doconnect"
-        description="Answers to common questions about booking a doctor home visit in Mumbai — areas covered, pricing, 24/7 availability, follow-ups and more. Doconnect."
+        title="Doctor Home Visit Mumbai: Charges, Near Me, Elderly Care | Doconnect"
+        description="Doctor home visits only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Call 084248 45423."
         path="/faq"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]),

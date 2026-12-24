@@ -15,7 +15,7 @@ export default function Services() {
     <>
       <Seo
         title="Home Healthcare Services in Mumbai | Doconnect"
-        description="Doctor home visits, nursing care, physiotherapy, IV fluid therapy, wound care, home lab testing and more — professional medical services at home across Mumbai."
+        description="Doctor home visits, nursing, physiotherapy, IV fluids, wound care and home lab tests on the Western line only, from Borivali to Bandra. Not Central or Harbour line."
         path="/services"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]}
       />
@@ -28,7 +28,8 @@ export default function Services() {
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
               Doconnect brings medical care to your doorstep. Every service below is delivered at your home by
-              qualified doctors and trained professionals, across Mumbai's western suburbs — 24 hours a day.
+              qualified doctors and trained professionals, only on the Western line from Borivali to Bandra. Not the
+              Central line. Not the Harbour line. Open 24 hours.
             </p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

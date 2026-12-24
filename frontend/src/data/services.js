@@ -1,11 +1,15 @@
+// Services (10).
+// Restored verbatim from the content recovered from the production bundle
+// (main.7707e394.js). See deploy/production-recovery-2026-12-24/RECOVERY-REPORT.md.
+// Regenerate with: node deploy/production-recovery-2026-12-24/tools/restore-data.mjs
+
 export const SERVICES = [
   {
     slug: "nebulisation-at-home",
     name: "Nebulisation at Home",
     icon: "Wind",
     tagline: "Respiratory relief with nebulisation support during a home visit.",
-    intro:
-      "Doconnect provides nebulisation support at home for patients who have been advised nebulised medication by their doctor. Our team assists with the procedure in the comfort of your home, so patients with breathing discomfort do not need to travel to a clinic for every session.",
+    intro: "Doconnect provides nebulisation support at home for patients who have been advised nebulised medication by their doctor. Our team assists with the procedure in the comfort of your home, so patients with breathing discomfort do not need to travel to a clinic for every session.",
     whoFor: [
       "Patients advised nebulisation by their treating doctor",
       "Elderly patients who find travel difficult",
@@ -30,8 +34,7 @@ export const SERVICES = [
       "Suitable for elderly and mobility-limited patients",
       "Professional supervision during the procedure",
     ],
-    emergency:
-      "Severe breathlessness, blue lips, or inability to speak in sentences are medical emergencies. Please seek emergency hospital care immediately instead of waiting for a home visit.",
+    emergency: "Severe breathlessness, blue lips, or inability to speak in sentences are medical emergencies. Please seek emergency hospital care immediately instead of waiting for a home visit.",
     faq: [
       {
         q: "Do I need a prescription for nebulisation at home?",
@@ -43,7 +46,7 @@ export const SERVICES = [
       },
       {
         q: "How do I book a nebulisation session at home?",
-        a: "Call or WhatsApp Doconnect on 084248 45423, share your requirement and location in Mumbai, and our team will confirm availability and timing.",
+        a: "Call or WhatsApp Doconnect on 084248 45423 and share the requirement and the address. Visits are only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
       },
     ],
   },
@@ -52,8 +55,7 @@ export const SERVICES = [
     name: "Blood Sugar Check at Home",
     icon: "Droplets",
     tagline: "Convenient blood sugar testing for diabetes management at home.",
-    intro:
-      "Regular blood sugar monitoring is essential for diabetes management. Doconnect offers blood sugar checks at home, helping patients track their levels without repeated trips to a lab or clinic. Results help your treating doctor make timely adjustments to your care plan.",
+    intro: "Regular blood sugar monitoring is essential for diabetes management. Doconnect offers blood sugar checks at home, helping patients track their levels without repeated trips to a lab or clinic. Results help your treating doctor make timely adjustments to your care plan.",
     whoFor: [
       "Patients managing diabetes who need regular monitoring",
       "Elderly patients with limited mobility",
@@ -78,12 +80,11 @@ export const SERVICES = [
       "Helpful for elderly and chronic care patients",
       "Supports better long-term diabetes management",
     ],
-    emergency:
-      "Very high or very low sugar readings with symptoms like confusion, sweating, or unconsciousness need urgent medical attention. Visit the nearest emergency department immediately.",
+    emergency: "Very high or very low sugar readings with symptoms like confusion, sweating, or unconsciousness need urgent medical attention. Visit the nearest emergency department immediately.",
     faq: [
       {
         q: "Can I book a sugar test at home in Mumbai?",
-        a: "Yes. Call Doconnect on 084248 45423 to schedule a blood sugar check at home, anywhere in our Mumbai service area.",
+        a: "Yes, if the home is on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call Doconnect on 084248 45423 to schedule a blood sugar check.",
       },
       {
         q: "Do you provide fasting sugar checks?",
@@ -100,8 +101,7 @@ export const SERVICES = [
     name: "Injection Administration at Home",
     icon: "Syringe",
     tagline: "Safe administration of prescribed injections in your home.",
-    intro:
-      "Many treatment plans require injections on a schedule — antibiotics, vitamins, or other prescribed medication. Doconnect sends trained professionals to administer prescribed injections at home, following proper hygiene and safety protocols.",
+    intro: "Many treatment plans require injections on a schedule — antibiotics, vitamins, or other prescribed medication. Doconnect sends trained professionals to administer prescribed injections at home, following proper hygiene and safety protocols.",
     whoFor: [
       "Patients with a prescription for injectable medication",
       "Post-surgery patients on a course of injections",
@@ -124,10 +124,9 @@ export const SERVICES = [
       "No daily travel for scheduled injections",
       "Sterile, professional administration at home",
       "Reduces stress for elderly and recovering patients",
-      "Flexible scheduling across Mumbai",
+      "Flexible scheduling on the Western line, Borivali to Bandra",
     ],
-    emergency:
-      "Signs of a severe allergic reaction — swelling, difficulty breathing, or rash spreading rapidly — require emergency care. Call emergency services immediately.",
+    emergency: "Signs of a severe allergic reaction — swelling, difficulty breathing, or rash spreading rapidly — require emergency care. Call emergency services immediately.",
     faq: [
       {
         q: "Is a prescription required for injection administration at home?",
@@ -139,7 +138,7 @@ export const SERVICES = [
       },
       {
         q: "Which areas of Mumbai are covered?",
-        a: "Doconnect serves Andheri, Jogeshwari, Goregaon, Malad, Vile Parle, Ram Mandir and nearby suburbs. Contact us to confirm coverage for your location.",
+        a: "Only the Western line, from Borivali to Bandra: Borivali, Kandivali, Malad, Goregaon, Ram Mandir, Jogeshwari, Andheri, Vile Parle, Santacruz, Khar and Bandra. Not the Central line. Not the Harbour line.",
       },
     ],
   },
@@ -148,8 +147,7 @@ export const SERVICES = [
     name: "Dressing & Wound Care at Home",
     icon: "Bandage",
     tagline: "Professional wound care, dressing changes and small stitches at home.",
-    intro:
-      "Proper wound care is critical for healing and preventing infection. Doconnect provides dressing changes, wound care, small stitches for minor lacerations, and urethral catheterisation support at home, with regular follow-ups to monitor healing.",
+    intro: "Proper wound care is critical for healing and preventing infection. Doconnect provides dressing changes, wound care, small stitches for minor lacerations, and urethral catheterisation support at home, with regular follow-ups to monitor healing.",
     whoFor: [
       "Post-surgical patients needing regular dressing changes",
       "Patients with diabetic wounds or slow-healing injuries",
@@ -174,8 +172,7 @@ export const SERVICES = [
       "Reduced infection risk from clinic exposure",
       "Ideal for post-operative and elderly patients",
     ],
-    emergency:
-      "Deep wounds, uncontrolled bleeding, or signs of spreading infection (fever, red streaks, pus) need immediate hospital attention. Do not wait for a scheduled home visit.",
+    emergency: "Deep wounds, uncontrolled bleeding, or signs of spreading infection (fever, red streaks, pus) need immediate hospital attention. Do not wait for a scheduled home visit.",
     faq: [
       {
         q: "Can stitches be done at home?",
@@ -196,8 +193,7 @@ export const SERVICES = [
     name: "Urgent Care at Home",
     icon: "Thermometer",
     tagline: "Prompt assessment for fever, abdominal pain and other urgent concerns.",
-    intro:
-      "When someone at home develops a high-grade fever, severe abdominal pain, shivering or chills, travelling to a clinic can be difficult. Doconnect doctors assess and manage such urgent, non-emergency conditions at home and guide you if hospital care is needed.",
+    intro: "When someone at home develops a high-grade fever, severe abdominal pain, shivering or chills, travelling to a clinic can be difficult. Doconnect doctors assess and manage such urgent, non-emergency conditions at home and guide you if hospital care is needed.",
     whoFor: [
       "Patients with high-grade fever or persistent chills",
       "Patients with abdominal pain needing assessment",
@@ -220,10 +216,9 @@ export const SERVICES = [
       "Prompt medical assessment without clinic queues",
       "Early treatment decisions at home",
       "Honest guidance on whether hospital care is required",
-      "Available across Mumbai, 24 hours",
+      "Western line only, Borivali to Bandra, 24 hours",
     ],
-    emergency:
-      "Chest pain, difficulty breathing, unconsciousness, seizures, or stroke-like symptoms are life-threatening emergencies. Call emergency services or reach the nearest emergency department immediately.",
+    emergency: "Chest pain, difficulty breathing, unconsciousness, seizures, or stroke-like symptoms are life-threatening emergencies. Call emergency services or reach the nearest emergency department immediately.",
     faq: [
       {
         q: "Can a doctor treat high fever at home?",
@@ -231,7 +226,7 @@ export const SERVICES = [
       },
       {
         q: "How quickly can a doctor reach for urgent care?",
-        a: "Doconnect operates 24 hours. Response time depends on your location in Mumbai and doctor availability — call 084248 45423 for the current estimate.",
+        a: "Doconnect operates 24 hours on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Response time depends on the address and doctor availability — call 084248 45423 for the current estimate.",
       },
       {
         q: "Is urgent home care available at night?",
@@ -244,8 +239,7 @@ export const SERVICES = [
     name: "IV Fluid Therapy at Home",
     icon: "Droplet",
     tagline: "Doctor-supervised IV fluids and medication support at home.",
-    intro:
-      "Patients who are dehydrated, weak after illness, or advised IV medication can often receive IV fluid therapy at home under medical supervision. Doconnect provides IV fluid administration with monitoring of vitals during the therapy and aftercare guidance.",
+    intro: "Patients who are dehydrated, weak after illness, or advised IV medication can often receive IV fluid therapy at home under medical supervision. Doconnect provides IV fluid administration with monitoring of vitals during the therapy and aftercare guidance.",
     whoFor: [
       "Patients advised IV fluids by their doctor",
       "Patients recovering from illness with poor oral intake",
@@ -270,8 +264,7 @@ export const SERVICES = [
       "Comfort of recovering at home",
       "Suitable for elderly and post-discharge patients",
     ],
-    emergency:
-      "If a patient develops breathlessness, chest discomfort, or swelling during or after IV therapy, seek emergency medical care immediately.",
+    emergency: "If a patient develops breathlessness, chest discomfort, or swelling during or after IV therapy, seek emergency medical care immediately.",
     faq: [
       {
         q: "Is IV fluid therapy at home safe?",
@@ -292,8 +285,7 @@ export const SERVICES = [
     name: "Nursing Care at Home",
     icon: "HeartPulse",
     tagline: "Professional nursing support for recovery, elderly and chronic care.",
-    intro:
-      "Some patients need more than a doctor visit — they need consistent nursing support. Doconnect provides professional nursing care at home, including post-operative care, elderly assistance, medication management and health monitoring for chronic conditions.",
+    intro: "Some patients need more than a doctor visit — they need consistent nursing support. Doconnect provides professional nursing care at home, including post-operative care, elderly assistance, medication management and health monitoring for chronic conditions.",
     whoFor: [
       "Patients recovering after surgery",
       "Elderly patients needing daily assistance",
@@ -318,8 +310,7 @@ export const SERVICES = [
       "Reduces the burden on family caregivers",
       "Doctor oversight for changing conditions",
     ],
-    emergency:
-      "Sudden breathing difficulty, chest pain, or a rapid decline in consciousness needs emergency hospital care. Do not wait for a scheduled nursing visit.",
+    emergency: "Sudden breathing difficulty, chest pain, or a rapid decline in consciousness needs emergency hospital care. Do not wait for a scheduled nursing visit.",
     faq: [
       {
         q: "Can I get a nurse for post-surgery care at home?",
@@ -327,7 +318,7 @@ export const SERVICES = [
       },
       {
         q: "Is nursing care available for elderly patients?",
-        a: "Yes. Our nursing services include elderly care assistance, health monitoring and medication support for senior citizens across Mumbai.",
+        a: "Yes. Nursing visits for elderly parents are available on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
       },
       {
         q: "Can nursing visits be scheduled daily?",
@@ -340,8 +331,7 @@ export const SERVICES = [
     name: "Physiotherapy at Home",
     icon: "Activity",
     tagline: "Rehabilitation, pain management and mobility support at home.",
-    intro:
-      "Recovery from injury, surgery, or mobility problems often requires regular physiotherapy. Doconnect provides physiotherapy at home with customised exercise plans, pain management techniques and rehabilitation guidance — without the strain of travelling to a clinic.",
+    intro: "Recovery from injury, surgery, or mobility problems often requires regular physiotherapy. Doconnect provides physiotherapy at home with customised exercise plans, pain management techniques and rehabilitation guidance — without the strain of travelling to a clinic.",
     whoFor: [
       "Patients recovering from fractures or surgery",
       "Elderly patients with reduced mobility",
@@ -366,8 +356,7 @@ export const SERVICES = [
       "No travel strain for injured or elderly patients",
       "Progress reviewed at every session",
     ],
-    emergency:
-      "Sudden inability to move a limb, loss of bladder control with back pain, or severe new weakness needs immediate hospital evaluation.",
+    emergency: "Sudden inability to move a limb, loss of bladder control with back pain, or severe new weakness needs immediate hospital evaluation.",
     faq: [
       {
         q: "Can physiotherapy be done at home after surgery?",
@@ -379,7 +368,7 @@ export const SERVICES = [
       },
       {
         q: "Which areas do you cover for physiotherapy?",
-        a: "We serve Andheri, Jogeshwari, Goregaon, Malad, Vile Parle, Ram Mandir and surrounding Mumbai suburbs. Call 084248 45423 to confirm.",
+        a: "Only the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call 084248 45423 to confirm the address.",
       },
     ],
   },
@@ -388,8 +377,7 @@ export const SERVICES = [
     name: "Home Lab Testing",
     icon: "FlaskConical",
     tagline: "Blood and urine sample collection from your doorstep.",
-    intro:
-      "Diagnostic tests should not require a tiring trip to a lab. Doconnect arranges home sample collection for blood and urine tests, with safe and hygienic collection and reports delivered to you — useful for diagnosis, monitoring and routine health checkups.",
+    intro: "Diagnostic tests should not require a tiring trip to a lab. Doconnect arranges home sample collection for blood and urine tests, with safe and hygienic collection and reports delivered to you — useful for diagnosis, monitoring and routine health checkups.",
     whoFor: [
       "Patients advised blood or urine tests",
       "Elderly patients who cannot travel to labs",
@@ -414,8 +402,7 @@ export const SERVICES = [
       "Convenient for elderly and chronic care patients",
       "Reports you can share directly with your doctor",
     ],
-    emergency:
-      "Lab tests support diagnosis but cannot replace urgent care. Severe symptoms should always be evaluated by a doctor first.",
+    emergency: "Lab tests support diagnosis but cannot replace urgent care. Severe symptoms should always be evaluated by a doctor first.",
     faq: [
       {
         q: "Which tests can be done from home?",
@@ -436,8 +423,7 @@ export const SERVICES = [
     name: "Mental Health Support at Home",
     icon: "Brain",
     tagline: "Confidential mental health support with flexible scheduling.",
-    intro:
-      "Mental wellbeing is part of complete healthcare. Doconnect offers professional mental health support with flexible scheduling, including support for stress management and common mental health concerns, in a setting where patients feel comfortable.",
+    intro: "Mental wellbeing is part of complete healthcare. Doconnect offers professional mental health support with flexible scheduling, including support for stress management and common mental health concerns, in a setting where patients feel comfortable.",
     whoFor: [
       "Patients experiencing stress or anxiety",
       "Elderly patients feeling isolated or low",
@@ -462,8 +448,7 @@ export const SERVICES = [
       "Flexible scheduling around your routine",
       "Clear referral pathways when specialist care is needed",
     ],
-    emergency:
-      "If you or a loved one has thoughts of self-harm, please reach out to a crisis helpline or the nearest emergency department immediately. Home visits are not a substitute for crisis care.",
+    emergency: "If you or a loved one has thoughts of self-harm, please reach out to a crisis helpline or the nearest emergency department immediately. Home visits are not a substitute for crisis care.",
     faq: [
       {
         q: "Is mental health support confidential?",

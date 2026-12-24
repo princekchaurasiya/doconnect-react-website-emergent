@@ -28,7 +28,7 @@ export default function Doctors() {
     <>
       <Seo
         title="Our Doctors | Dr. Anoop Jaiswar & Verified Doctor Network | Doconnect Mumbai"
-        description="Meet Dr. Anoop Jaiswar, founder of Doconnect — a physician with 10+ years of clinical & ICU experience, felicitated by MCGM for COVID frontline service. Doctor home visits across Mumbai."
+        description="Meet Dr. Anoop Jaiswar, founder of Doconnect. Doctor home visits on the Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line."
         path="/doctors"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Doctors", path: "/doctors" }]),
@@ -59,7 +59,8 @@ export default function Doctors() {
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">The wider Doconnect network</h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
               Beyond our founding physician, Doconnect works with a verified network of doctors, nurses and
-              physiotherapists across Mumbai's western suburbs.
+              physiotherapists on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour
+              line.
             </p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">

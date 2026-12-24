@@ -6,7 +6,7 @@ import {
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import { EmergencyNote } from "../components/CtaBand";
-import { SITE, ORGANIZATION_ID, MUMBAI_AREAS_SERVED } from "../data/site";
+import { SITE, ORGANIZATION_ID, SERVICE_AREAS } from "../data/site";
 import { SERVICES } from "../data/services";
 import { LOCATIONS, locationPath } from "../data/locations";
 
@@ -46,7 +46,7 @@ export default function ServiceDetail() {
     <>
       <Seo
         title={`${service.name} in Mumbai | Doconnect`}
-        description={`${service.tagline} Book ${service.name.toLowerCase()} in Mumbai with Doconnect — open 24 hours. Call 084248 45423.`}
+        description={`${service.tagline} Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call 084248 45423.`}
         path={`/services/${service.slug}`}
         jsonLd={[
           breadcrumbSchema([
@@ -60,7 +60,7 @@ export default function ServiceDetail() {
             "@type": "Service",
             name: service.name,
             provider: { "@id": ORGANIZATION_ID },
-            areaServed: MUMBAI_AREAS_SERVED.map((name) => ({
+            areaServed: SERVICE_AREAS.map((name) => ({
               "@type": "AdministrativeArea",
               name,
             })),
@@ -127,7 +127,8 @@ export default function ServiceDetail() {
               Booking takes one minute. Call <a href={SITE.phoneTel} className="font-semibold text-teal-700">{SITE.phoneDisplay}</a>,
               message us on <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-700">WhatsApp</a>,
               or use our <Link to="/contact" className="font-semibold text-teal-700">online booking form</Link>. Share the patient's
-              condition and your location in Mumbai, and our team will confirm availability and pricing upfront.
+              condition and the address. We visit only the Western line, from Borivali to Bandra. Not the Central line.
+              Not the Harbour line. The team confirms availability and pricing upfront.
             </p>
           </Section>
 

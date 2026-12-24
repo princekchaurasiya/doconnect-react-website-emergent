@@ -6,8 +6,12 @@ import {
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal, { MaskedLine } from "../components/Reveal";
 import CtaBand, { EmergencyNote } from "../components/CtaBand";
-import { SITE, IMAGES, ORGANIZATION_ID, MUMBAI_AREAS_SERVED } from "../data/site";
+import NapBlock from "../components/NapBlock";
+import { SITE, IMAGES, ORGANIZATION_ID, SERVICE_AREAS, SERVICE_AREA_LINE } from "../data/site";
 import { LOCATIONS, locationPath } from "../data/locations";
+import { POSTS, postPath, CLUSTER_POST_SLUGS } from "../data/posts";
+
+const CLUSTER_POSTS = CLUSTER_POST_SLUGS.map((slug) => POSTS.find((p) => p.slug === slug)).filter(Boolean);
 
 const WHO = [
   { icon: HeartPulse, title: "Elderly patients", text: "Seniors managing chronic conditions who find clinic travel exhausting or risky." },
@@ -41,7 +45,7 @@ export default function DoctorHomeVisit() {
     <>
       <Seo
         title="Doctor Home Visit in Mumbai | Book a Doctor at Home | Doconnect"
-        description="Book a doctor home visit in Mumbai with Doconnect. Qualified doctors at your doorstep, 24/7 availability, transparent pricing. Serving Andheri, Jogeshwari, Goregaon, Malad & more. Call 084248 45423."
+        description="How a doctor home visit in Mumbai works: book a doctor at home on the Western line, Borivali to Bandra. Not Central or Harbour. Open 24 hours. Call 084248 45423."
         path="/doctor-home-visit-mumbai"
         jsonLd={[
           breadcrumbSchema([
@@ -54,11 +58,11 @@ export default function DoctorHomeVisit() {
             "@type": "Service",
             name: "Doctor Home Visit in Mumbai",
             provider: { "@id": ORGANIZATION_ID },
-            areaServed: MUMBAI_AREAS_SERVED.map((name) => ({
+            areaServed: SERVICE_AREAS.map((name) => ({
               "@type": "AdministrativeArea",
               name,
             })),
-            description: "Professional doctor home visits across Mumbai — examination, diagnosis, treatment and follow-up care at your doorstep.",
+            description: "Doctor home visits on Mumbai's Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
           },
         ]}
       />
@@ -82,7 +86,10 @@ export default function DoctorHomeVisit() {
               <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">
                 A doctor home visit means a qualified doctor comes to you — examines the patient at home, explains
                 the diagnosis in plain language, and starts a treatment plan on the spot. For anyone too unwell, too
-                elderly, or too busy to travel, it is healthcare without the hardest part: getting there.
+                elderly, or too busy to travel, it is healthcare without the hardest part: getting there. If you need
+                someone on the phone first, including at night, use the{" "}
+                <Link to="/doctor-on-call-mumbai" className="font-semibold text-teal-800 underline">doctor on call</Link>{" "}
+                line. {SERVICE_AREA_LINE}
               </p>
             </MaskedLine>
             <MaskedLine delay={0.42}>
@@ -199,6 +206,23 @@ export default function DoctorHomeVisit() {
             <Link to="/locations" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
               View all locations <ArrowRight className="h-4 w-4" />
             </Link>
+          </Reveal>
+
+          <Reveal className="mt-14">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Guides in this cluster</h2>
+            <p className="mt-3 text-slate-600 leading-relaxed">
+              Each question and each Western-line station has its own page. The name, address and phone stay the same.
+            </p>
+            <ul className="mt-5 space-y-2">
+              {CLUSTER_POSTS.map((p) => (
+                <li key={p.slug}>
+                  <Link to={postPath(p.slug)} className="font-semibold text-teal-800 underline">{p.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <NapBlock />
+            </div>
           </Reveal>
         </div>
       </section>

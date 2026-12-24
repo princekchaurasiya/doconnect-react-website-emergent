@@ -23,8 +23,8 @@ export default function Packages() {
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
               Doconnect brings dependable healthcare home — doctor visits, nurse support, 24x7 doctor access and a
-              dedicated care coordinator who keeps your family informed. Every step of care is managed under one
-              trusted team.
+              dedicated care coordinator who keeps your family informed. Visits are only on the Western line, from
+              Borivali to Bandra. Not the Central line. Not the Harbour line.
             </p>
           </Reveal>
 

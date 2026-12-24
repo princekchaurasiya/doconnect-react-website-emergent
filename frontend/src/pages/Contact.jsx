@@ -10,7 +10,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact Doconnect | Book a Doctor Home Visit in Mumbai"
-        description="Book a doctor home visit in Mumbai with Doconnect. Call 084248 45423 (open 24 hours), WhatsApp us, or request a callback through our appointment form."
+        description="Book a doctor home visit on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Call 084248 45423, open 24 hours."
         path="/contact"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }]),
@@ -20,7 +20,7 @@ export default function Contact() {
             url: `${SITE.domain}/contact`,
             name: "Contact Doconnect — Doctor home visit Mumbai",
             description:
-              "Book a doctor home visit in Mumbai. Call 084248 45423, WhatsApp, or use the appointment form.",
+              "Book a doctor home visit on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
             mainEntity: { "@id": ORGANIZATION_ID },
           },
         ]}
@@ -33,8 +33,8 @@ export default function Contact() {
               Schedule an appointment
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Request a callback through the form, or reach us instantly by phone or WhatsApp. Doconnect is open
-              24 hours — a real person from our Mumbai team will respond.
+              Request a callback through the form, or reach us by phone or WhatsApp. We visit only the Western line,
+              from Borivali to Bandra. Not the Central line. Not the Harbour line. The line is open 24 hours.
             </p>
           </Reveal>
 

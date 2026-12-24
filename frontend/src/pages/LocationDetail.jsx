@@ -3,8 +3,11 @@ import { Phone, CalendarCheck, MapPin, ChevronRight, CheckCircle2, ArrowRight, C
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import { EmergencyNote } from "../components/CtaBand";
-import { SITE, locationLocalSchema } from "../data/site";
+import NapBlock from "../components/NapBlock";
+import { SITE, SERVICE_AREA_LINE, locationLocalSchema } from "../data/site";
 import { LOCATIONS, locationPath } from "../data/locations";
+import { AREA_BLOG_MAP } from "../data/areaBlogMap";
+import { postPath } from "../data/posts";
 import { SERVICES } from "../data/services";
 
 export default function LocationDetail() {
@@ -48,6 +51,17 @@ export default function LocationDetail() {
               {loc.h1}
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">{loc.intro}</p>
+            <p className="mt-4 text-base font-semibold text-slate-900" data-testid="location-service-line">{SERVICE_AREA_LINE}</p>
+            <div className="mt-6">
+              <NapBlock />
+            </div>
+            {AREA_BLOG_MAP[loc.slug] ? (
+              <p className="mt-4 text-base">
+                <Link className="font-semibold text-teal-800 underline" to={postPath(AREA_BLOG_MAP[loc.slug])}>
+                  Read the {loc.name} home-visit guide
+                </Link>
+              </p>
+            ) : null}
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link to="/contact" data-testid="location-book-btn"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">

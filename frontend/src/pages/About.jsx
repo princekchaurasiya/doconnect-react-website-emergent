@@ -18,7 +18,7 @@ export default function About() {
     <>
       <Seo
         title="About Doconnect | Home Healthcare Service in Mumbai"
-        description="Doconnect brings professional doctor home visits and at-home medical care to families across Mumbai. Learn about our approach to convenient, honest home healthcare."
+        description="Doconnect brings doctor home visits to the Western line only, from Borivali to Bandra. Not the Central line. Not the Harbour line."
         path="/about"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])]}
       />
@@ -41,9 +41,9 @@ export default function About() {
                 patients in a home setting — including care for chronic, elderly and bedridden patients.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                Based in Andheri West and open 24 hours, we serve Mumbai's western suburbs with doctor home visits,
-                nursing care, physiotherapy, home lab testing and procedure support such as injections, IV fluids and
-                wound care.
+                Based in Andheri West and open 24 hours, we visit only the Western line, from Borivali to Bandra. Not
+                the Central line. Not the Harbour line. Care includes doctor home visits, nursing care, physiotherapy,
+                home lab testing and procedure support such as injections, IV fluids and wound care.
               </p>
               <div className="mt-8">
                 <Link to="/doctor-home-visit-mumbai" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all" data-testid="about-homevisit-link">

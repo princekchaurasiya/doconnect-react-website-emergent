@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock, Star } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SITE, NAV } from "../data/site";
 import { SERVICES_NAV } from "../data/services";
 import { LOCATIONS, locationPath } from "../data/locations";
@@ -13,12 +13,13 @@ export default function Footer() {
           <div className="col-span-2">
             <Wordmark />
             <p className="mt-4 text-sm text-slate-600 leading-relaxed max-w-xs">
-              Professional doctor home visits and at-home medical services across Mumbai. Open 24 hours.
+              Doctor home visits on the Western line only, from Borivali to Bandra. Not the Central line. Not the
+              Harbour line. Open 24 hours.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5" data-testid="footer-rating">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-              <span className="text-xs font-semibold text-slate-800">5.0 Google Rating</span>
-            </div>
+            <a href={SITE.googleReviewsUrl} target="_blank" rel="noopener noreferrer"
+              className="mt-4 inline-flex text-sm font-semibold text-teal-800 underline" data-testid="footer-rating">
+              Google listing: 5.0
+            </a>
           </div>
           <div>
             <h3 className="text-sm font-semibold text-slate-900">Doconnect</h3>
@@ -27,6 +28,7 @@ export default function Footer() {
                 { label: "About Us", to: "/about" },
                 { label: "Contact", to: "/contact" },
                 { label: "Doctor Home Visit", to: "/doctor-home-visit-mumbai" },
+                { label: "Doctor on Call", to: "/doctor-on-call-mumbai" },
                 { label: "Locations", to: "/locations" },
                 { label: "Packages", to: "/packages" },
                 { label: "Doctors", to: "/doctors" },
@@ -45,6 +47,11 @@ export default function Footer() {
               <li>
                 <Link to="/doctor-home-visit-mumbai" className="text-slate-600 hover:text-teal-700 transition-colors">
                   Doctor Home Visit
+                </Link>
+              </li>
+              <li>
+                <Link to="/doctor-on-call-mumbai" className="text-slate-600 hover:text-teal-700 transition-colors">
+                  Doctor on Call
                 </Link>
               </li>
               {SERVICES_NAV.slice(0, 5).map((s) => (
@@ -104,8 +111,9 @@ export default function Footer() {
             </p>
           </address>
           <p className="text-xs text-slate-500 leading-relaxed md:text-right">
-            Doconnect provides doctor home visits and at-home medical services in Mumbai. For life-threatening
-            emergencies, contact emergency medical services or visit the nearest emergency department immediately.
+            Doconnect provides doctor home visits and at-home medical services only on the Western line, from
+            Borivali to Bandra. Not the Central line. Not the Harbour line. For life-threatening emergencies, contact
+            emergency medical services or visit the nearest emergency department immediately.
             <br />
             <span className="mt-2 block">© {new Date().getFullYear()} Doconnect. All rights reserved.</span>
           </p>

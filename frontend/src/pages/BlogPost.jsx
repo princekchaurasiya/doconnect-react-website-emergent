@@ -3,6 +3,7 @@ import { Clock, ChevronRight, ArrowRight, Phone } from "lucide-react";
 import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import { EmergencyNote } from "../components/CtaBand";
+import NapBlock from "../components/NapBlock";
 import { SITE } from "../data/site";
 import { POSTS, postPath } from "../data/posts";
 import { LOCATIONS, locationPath } from "../data/locations";
@@ -18,16 +19,19 @@ export default function BlogPost() {
     return <Navigate to={post.resourcePath} replace />;
   }
   const path = postPath(post.slug);
-  const related = POSTS.filter((p) => p.slug !== slug).slice(0, 3);
+  const related = POSTS.filter((p) => p.slug !== slug && !p.isResourceLink).slice(0, 3);
+  const relatedPath = (p) => (p.isResourceLink && p.resourcePath ? p.resourcePath : postPath(p.slug));
+  const absoluteImage = post.image.startsWith("http") ? post.image : `${SITE.domain}${post.image}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: post.metaDescription,
-    image: post.image,
+    image: absoluteImage,
     datePublished: post.date,
     dateModified: post.updated,
+    abstract: post.directAnswer || post.excerpt,
     author: { "@type": "Organization", name: "Doconnect Editorial Team", url: SITE.domain },
     publisher: { "@type": "Organization", name: "Doconnect", url: SITE.domain },
     mainEntityOfPage: `${SITE.domain}${path}`,
@@ -39,7 +43,7 @@ export default function BlogPost() {
         title={`${post.title} | Doconnect Blog`}
         description={post.metaDescription}
         path={path}
-        image={post.image}
+        image={absoluteImage}
         jsonLd={[
           articleSchema,
           faqSchema(post.faq),
@@ -72,6 +76,12 @@ export default function BlogPost() {
               <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {post.readTime}</span>
             </div>
           </Reveal>
+
+          {post.directAnswer ? (
+            <p className="mt-8 border border-slate-200 bg-slate-50 p-5 text-lg leading-relaxed text-slate-800" data-testid="post-direct-answer">
+              {post.directAnswer}
+            </p>
+          ) : null}
 
           <Reveal delay={0.1} className="mt-8">
             <div className="rounded-3xl overflow-hidden border border-slate-200">
@@ -116,6 +126,28 @@ export default function BlogPost() {
                       ))}
                     </ul>
                   )}
+                  {s.table ? (
+                    <div className="mt-4 overflow-x-auto">
+                      <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                        <thead>
+                          <tr>
+                            {s.table.headers.map((h) => (
+                              <th key={h} className="border-b border-slate-300 px-3 py-2 font-semibold text-slate-900">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {s.table.rows.map((row, r) => (
+                            <tr key={row[0]}>
+                              {row.map((cell, c) => (
+                                <td key={`${r}-${c}`} className="border-b border-slate-200 px-3 py-2 align-top text-slate-700">{cell}</td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </section>
               </Reveal>
             ))}
@@ -139,10 +171,14 @@ export default function BlogPost() {
           </Reveal>
 
           <Reveal className="mt-12">
+            <NapBlock />
+          </Reveal>
+
+          <Reveal className="mt-12">
             <div className="rounded-3xl bg-teal-700 px-6 py-10 sm:px-10 text-center" data-testid="post-cta">
-              <h2 className="text-xl sm:text-2xl font-bold text-white">Need a doctor at home in Mumbai?</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-white">Need a doctor at home on the Western line?</h2>
               <p className="mt-3 text-teal-50 text-sm sm:text-base max-w-md mx-auto">
-                Doconnect is open 24 hours. Book a home visit or talk to our team right away.
+                From Borivali to Bandra only. Not the Central line. Not the Harbour line. Doconnect is open 24 hours.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
                 <Link to="/contact" data-testid="post-book-btn"
@@ -161,11 +197,24 @@ export default function BlogPost() {
             <EmergencyNote />
           </Reveal>
 
+          {post.further?.length ? (
+            <Reveal className="mt-12">
+              <h2 className="text-xl font-semibold text-slate-900">Read next on Doconnect</h2>
+              <ul className="mt-4 space-y-2">
+                {post.further.map((f) => (
+                  <li key={f.to}>
+                    <Link to={f.to} className="text-base font-semibold text-teal-800 underline">{f.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+
           <Reveal className="mt-12">
             <h2 className="text-xl font-semibold text-slate-900">Related reading</h2>
             <div className="mt-5 grid sm:grid-cols-3 gap-4">
               {related.map((r) => (
-                <Link key={r.slug} to={postPath(r.slug)} data-testid={`related-post-${r.slug}`}
+                <Link key={r.slug} to={relatedPath(r)} data-testid={`related-post-${r.slug}`}
                   className="group rounded-2xl border border-slate-200/80 bg-white p-5 hover:border-teal-300 transition-colors">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-700">{r.category}</p>
                   <h3 className="mt-2 text-sm font-semibold text-slate-900 leading-snug group-hover:text-teal-800">{r.title}</h3>
@@ -180,6 +229,9 @@ export default function BlogPost() {
           <Reveal className="mt-12">
             <h2 className="text-xl font-semibold text-slate-900">Doconnect services near you</h2>
             <div className="mt-5 flex flex-wrap gap-2.5">
+              <Link to="/doctor-on-call-mumbai" className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-100 transition-colors">
+                Doctor on call
+              </Link>
               <Link to="/doctor-home-visit-mumbai" className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-semibold text-teal-700 hover:bg-teal-100 transition-colors">
                 Doctor Home Visit Mumbai
               </Link>
