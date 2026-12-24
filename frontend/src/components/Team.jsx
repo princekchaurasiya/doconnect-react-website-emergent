@@ -130,6 +130,23 @@ function Registration({ d }) {
   ) : null;
 }
 
+/**
+ * Dr. Anoop Jaiswar is on the panel too, built from the same FOUNDER record as his co-founder card so the two never
+ * drift apart. His full profile lives in the co-founders section (not duplicated here); the panel entry links to it.
+ */
+const ANOOP_ENTRY = {
+  id: `panel-${FOUNDER_ID}`,
+  name: FOUNDER.name,
+  qualification: FOUNDER.credentials[0],
+  credentials: FOUNDER.credentials,
+  role: "Co-Founder",
+  photo: FOUNDER.photo,
+  photoAlt: FOUNDER.photoAlt,
+  profileHash: FOUNDER_ID,
+  registration: null,
+};
+const PANEL = [ANOOP_ENTRY, ...DOCTOR_PANEL];
+
 export function DoctorPanel({ compact = false }) {
   return (
     <section className="py-16 sm:py-24 bg-slate-50" id="doctor-panel" data-testid="doctor-panel">
@@ -146,8 +163,8 @@ export function DoctorPanel({ compact = false }) {
         </Reveal>
 
         {compact ? (
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 max-w-3xl">
-            {DOCTOR_PANEL.map((d, i) => (
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {PANEL.map((d, i) => (
               <Reveal key={d.id} delay={i * 0.08}>
                 <article className="h-full rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.1)]" data-testid={`panel-card-${d.id}`}>
                   <div className={`${FRAME} rounded-2xl`}>
@@ -158,8 +175,9 @@ export function DoctorPanel({ compact = false }) {
                     <p className="mt-1 text-sm text-slate-600">
                       {d.qualification}{d.specialty ? ` · ${d.specialty}` : ""}
                     </p>
+                    {d.role ? <p className="mt-0.5 text-xs font-medium text-teal-700">{d.role}</p> : null}
                     {d.consultationType ? <div className="mt-3"><TeleBadge>{d.consultationType}</TeleBadge></div> : null}
-                    <Link to={`/doctors#${d.id}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
+                    <Link to={`/doctors#${d.profileHash || d.id}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
                       View profile <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -169,9 +187,9 @@ export function DoctorPanel({ compact = false }) {
           </div>
         ) : (
           <div className="mt-12 space-y-10">
-            {DOCTOR_PANEL.map((d, i) => (
+            {PANEL.map((d, i) => (
               <Reveal key={d.id} delay={i * 0.06}>
-                <article id={d.id} className="scroll-mt-24 grid gap-8 rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-8 md:grid-cols-12 md:items-start shadow-[0_12px_32px_-12px_rgba(15,23,42,0.1)]" data-testid={`panel-card-${d.id}`}>
+                <article id={d.profileHash ? undefined : d.id} className="scroll-mt-24 grid gap-8 rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-8 md:grid-cols-12 md:items-start shadow-[0_12px_32px_-12px_rgba(15,23,42,0.1)]" data-testid={`panel-card-${d.id}`}>
                   <div className="md:col-span-4 lg:col-span-3 max-w-xs w-full mx-auto md:mx-0">
                     <div className={FRAME}>
                       <Picture src={d.photo} alt={d.photoAlt} sizes="(min-width: 768px) 280px, 70vw" className={PHOTO} />
@@ -182,8 +200,11 @@ export function DoctorPanel({ compact = false }) {
                       <h3 className="text-xl sm:text-2xl font-bold text-slate-900">{d.name}</h3>
                       {d.consultationType ? <TeleBadge>{d.consultationType}</TeleBadge> : null}
                     </div>
+                    {d.role ? <p className="mt-1 text-sm font-medium text-teal-700">{d.role}</p> : null}
                     <ul className="mt-4 space-y-2">
-                      <li className="flex gap-2.5 text-sm text-slate-700"><BadgeCheck className="h-5 w-5 text-teal-600 shrink-0" /> {d.qualification}</li>
+                      {(d.credentials || [d.qualification]).map((c) => (
+                        <li key={c} className="flex gap-2.5 text-sm text-slate-700"><BadgeCheck className="h-5 w-5 text-teal-600 shrink-0" /> {c}</li>
+                      ))}
                       {d.specialty ? <li className="flex gap-2.5 text-sm text-slate-700"><Stethoscope className="h-5 w-5 text-teal-600 shrink-0" /> {d.specialty}</li> : null}
                       {d.experience ? <li className="flex gap-2.5 text-sm text-slate-700"><BadgeCheck className="h-5 w-5 text-teal-600 shrink-0" /> {d.experience}</li> : null}
                     </ul>
@@ -206,6 +227,11 @@ export function DoctorPanel({ compact = false }) {
                           seizure, one-sided weakness or heavy bleeding needs a hospital emergency department.
                         </p>
                       </div>
+                    ) : d.profileHash ? (
+                      <p className="mt-6 text-sm text-slate-600 leading-relaxed">
+                        Consultation type and availability are confirmed by our care team when you call.{" "}
+                        <a href={`#${d.profileHash}`} className="font-semibold text-teal-700 underline">Read {d.name.replace("Dr. ", "Dr. ")}'s full profile</a> in the co-founders section above.
+                      </p>
                     ) : (
                       <p className="mt-6 text-sm text-slate-600 leading-relaxed">
                         Consultation type and availability are confirmed by our care team when you call.
