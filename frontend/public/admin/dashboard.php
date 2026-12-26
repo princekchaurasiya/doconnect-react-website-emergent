@@ -36,11 +36,33 @@ foreach ($expRows as $e) {
     $spend += (int) $e['amount_inr'];
 }
 
+$expAll = $db->query(
+    "SELECT DATE_FORMAT(expense_month,'%Y-%m') AS m,
+            SUM(CASE WHEN category='google_ads' THEN amount_inr ELSE 0 END) AS ads,
+            SUM(CASE WHEN category='domain' THEN amount_inr ELSE 0 END) AS domain,
+            SUM(amount_inr) AS total
+     FROM monthly_expenses GROUP BY m ORDER BY m"
+)->fetchAll(PDO::FETCH_ASSOC);
+
+$leadMonths = $db->query(
+    "SELECT DATE_FORMAT(created_at,'%Y-%m') AS m, COUNT(*) c FROM appointments WHERE deleted_at IS NULL GROUP BY m ORDER BY m"
+)->fetchAll(PDO::FETCH_ASSOC);
+
 admin_head('Dashboard');
 admin_nav('dashboard');
 echo '<div class="card"><h1>Dashboard</h1>';
-echo '<form method="get"><p class="muted">Month</p><input type="month" name="month" value="' . h($month) . '" onchange="this.form.submit()"></form>';
-echo '<div class="pills"><span class="pill">Leads: ' . $total . '</span>';
+echo '<p class="muted">Pick a month for lead counts and that month&apos;s expense lines. The table below shows <strong>all imported expense months</strong> (Sep–Dec 2026).</p>';
+
+echo '<div class="pills">';
+foreach ($expAll as $row) {
+    $m = $row['m'];
+    $cls = $m === $month ? 'pill' : 'pill dim';
+    echo '<a class="' . $cls . '" href="dashboard.php?month=' . h($m) . '">' . h($m) . ' · spend ₹' . number_format((int) $row['total']) . '</a>';
+}
+echo '</div>';
+
+echo '<form method="get" style="margin:12px 0"><p class="muted">Month</p><input type="month" name="month" value="' . h($month) . '" onchange="this.form.submit()"></form>';
+echo '<div class="pills"><span class="pill">Leads in ' . h($month) . ': ' . $total . '</span>';
 foreach (ADMIN_STATUSES as $s) {
     if (!empty($by[$s])) {
         echo '<span class="pill">' . h(admin_status_label($s)) . ': ' . $by[$s] . '</span>';
@@ -53,13 +75,35 @@ if ($spend > 0) {
 }
 echo '</div>';
 
-echo '<h2>Monthly expenses (saved figures)</h2><table><thead><tr><th>Category</th><th>Amount ₹</th></tr></thead><tbody>';
+echo '<h2>All months — Google Ads &amp; domain (imported)</h2><table><thead><tr><th>Month</th><th>Google Ads ₹</th><th>Domain ₹</th><th>Total spend ₹</th></tr></thead><tbody>';
+foreach ($expAll as $row) {
+    echo '<tr><td><a href="dashboard.php?month=' . h($row['m']) . '">' . h($row['m']) . '</a></td>';
+    echo '<td>' . number_format((int) $row['ads']) . '</td><td>' . number_format((int) $row['domain']) . '</td>';
+    echo '<td>' . number_format((int) $row['total']) . '</td></tr>';
+}
+echo '</tbody></table>';
+
+echo '<h2>' . h($month) . ' expense lines</h2><table><thead><tr><th>Category</th><th>Amount ₹</th></tr></thead><tbody>';
 if (!$expRows) {
-    echo '<tr><td colspan="2" class="muted">No expenses saved for this month.</td></tr>';
+    echo '<tr><td colspan="2" class="muted">No expense lines for this month.</td></tr>';
 } else {
     foreach ($expRows as $e) {
         echo '<tr><td>' . h(str_replace('_', ' ', (string) $e['category'])) . '</td><td>' . number_format((int) $e['amount_inr']) . '</td></tr>';
     }
 }
-echo '</tbody></table><p class="muted">Expenses are entered in the database import / manual SQL — this page does not edit them yet.</p></div>';
+echo '</tbody></table>';
+
+echo '<h2>Leads stored by month</h2><table><thead><tr><th>Month</th><th>Count</th></tr></thead><tbody>';
+if (!$leadMonths) {
+    echo '<tr><td colspan="2" class="muted">No leads.</td></tr>';
+} else {
+    foreach ($leadMonths as $row) {
+        echo '<tr><td>' . h($row['m']) . '</td><td>' . (int) $row['c'] . '</td></tr>';
+    }
+}
+echo '</tbody></table>';
+if (count($leadMonths) === 1 && ($leadMonths[0]['m'] ?? '') === '2026-12') {
+    echo '<p class="muted">The SQL import you provided contains <strong>only December 2026 leads</strong> (2 Dec – 23 Dec). Older months are not in that file. If you have more months from the old admin, send an export and we can import them.</p>';
+}
+echo '</div>';
 admin_foot();

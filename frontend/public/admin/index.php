@@ -120,7 +120,8 @@ if ($view === 'add') {
 }
 
 // ---- Leads list -----------------------------------------------------------------------------
-$range = $_GET['range'] ?? 'month';
+// Default: all dates (import is multi-month for expenses; leads file was Dec-only but users expect full history).
+$range = $_GET['range'] ?? 'all';
 [$fromDt, $toDt] = admin_date_bounds($range, trim((string) ($_GET['from'] ?? '')), trim((string) ($_GET['to'] ?? '')));
 $filter = $_GET['filter'] ?? 'all';
 $q = trim((string) ($_GET['q'] ?? ''));
@@ -198,7 +199,8 @@ $rangeLabel = $fromDt && $toDt ? (substr($fromDt, 0, 10) . ' – ' . substr($toD
 echo '<div class="card"><h1 style="margin:0">Leads</h1>';
 echo '<p class="muted">Keyword column shows which search term brought the user. ₹ amount is on won deals. Showing <strong>' . h($rangeLabel) . '</strong>.</p>';
 
-echo '<div class="filters"><a class="pill' . ($range === 'month' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'month', 'page' => 1])) . '">This month</a>';
+echo '<div class="filters"><a class="pill' . ($range === 'all' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'all', 'page' => 1, 'from' => '', 'to' => ''])) . '">All dates</a>';
+echo '<a class="pill' . ($range === 'month' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'month', 'page' => 1, 'from' => '', 'to' => ''])) . '">This month</a>';
 foreach (['lastmonth' => 'Last month', 'today' => 'Today', 'week' => 'Last 7 days', 'all' => 'All dates'] as $rk => $rl) {
     echo '<a class="pill dim" href="index.php?' . h(admin_query_string(['range' => $rk, 'page' => 1, 'from' => '', 'to' => ''])) . '">' . h($rl) . '</a>';
 }
