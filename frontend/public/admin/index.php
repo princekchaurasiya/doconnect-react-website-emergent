@@ -124,8 +124,12 @@ $range = $_GET['range'] ?? 'month';
 [$fromDt, $toDt] = admin_date_bounds($range, trim((string) ($_GET['from'] ?? '')), trim((string) ($_GET['to'] ?? '')));
 $filter = $_GET['filter'] ?? 'all';
 $q = trim((string) ($_GET['q'] ?? ''));
-$per = in_array((int) ($_GET['per'] ?? 25), [10, 25, 50, 100], true) ? (int) $_GET['per'] : 25;
+$perRaw = (int) ($_GET['per'] ?? 25);
+$per = in_array($perRaw, [10, 25, 50, 100], true) ? $perRaw : 25;
 $page = max(1, (int) ($_GET['page'] ?? 1));
+if ($per < 1) {
+    $per = 25;
+}
 
 $where = [];
 $params = [];
