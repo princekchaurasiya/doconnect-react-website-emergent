@@ -30,7 +30,7 @@ function h(string $s): string
     return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
 
-$statuses = ['new', 'contacted', 'scheduled', 'closed', 'spam'];
+$statuses = ['new', 'contacted', 'scheduled', 'won', 'lost', 'closed', 'spam'];
 
 if (isset($_GET['logout'])) {
     unset($_SESSION['doconnect_admin']);
