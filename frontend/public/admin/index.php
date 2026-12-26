@@ -1,214 +1,303 @@
 <?php
 declare(strict_types=1);
 
-session_start();
+require __DIR__ . '/lib.php';
 
-$configPath = dirname(__DIR__) . '/api/config.php';
-if (!is_readable($configPath)) {
-    http_response_code(503);
-    echo '<p>Missing api/config.php — see deploy/CPANEL-FORMS-ADMIN.md</p>';
+admin_handle_auth();
+if (!admin_logged_in()) {
+    admin_login_page();
     exit;
 }
 
-/** @var array<string, mixed> $cfg */
-$cfg = require $configPath;
+$db = admin_pdo();
+$view = $_GET['view'] ?? 'leads';
 
-function pdo(array $cfg): PDO
-{
-    $dsn = sprintf(
-        'mysql:host=%s;dbname=%s;charset=utf8mb4',
-        $cfg['db_host'] ?? 'localhost',
-        $cfg['db_name'] ?? ''
-    );
-    return new PDO($dsn, (string) ($cfg['db_user'] ?? ''), (string) ($cfg['db_pass'] ?? ''), [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    ]);
-}
-
-function h(string $s): string
-{
-    return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
-}
-
-$statuses = ['new', 'contacted', 'scheduled', 'won', 'lost', 'closed', 'spam'];
-
-if (isset($_GET['logout'])) {
-    unset($_SESSION['doconnect_admin']);
-    header('Location: index.php');
-    exit;
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_user'], $_POST['login_pass'])) {
-    $user = trim((string) $_POST['login_user']);
-    $pass = (string) $_POST['login_pass'];
-    $okUser = hash_equals((string) ($cfg['admin_user'] ?? ''), $user);
-    $hash = (string) ($cfg['admin_pass_hash'] ?? '');
-    if ($okUser && $hash !== '' && password_verify($pass, $hash)) {
-        session_regenerate_id(true);
-        $_SESSION['doconnect_admin'] = true;
-        header('Location: index.php');
+// ---- POST actions ---------------------------------------------------------------------------
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['update_id'], $_POST['status'])) {
+        $id = trim((string) $_POST['update_id']);
+        $status = trim((string) $_POST['status']);
+        if (in_array($status, ADMIN_STATUSES, true) && preg_match('/^[a-f0-9-]{36}$/i', $id)) {
+            $earn = trim((string) ($_POST['earned_amount'] ?? ''));
+            $earnVal = $earn === '' ? null : max(0, (int) $earn);
+            $st = $db->prepare('UPDATE appointments SET status = :s, earned_amount = :e, updated_at = :u WHERE id = :id AND deleted_at IS NULL');
+            $st->execute([':s' => $status, ':e' => $earnVal, ':u' => gmdate('Y-m-d H:i:s'), ':id' => $id]);
+        }
+        header('Location: index.php?' . admin_query_string());
         exit;
     }
-    $loginError = 'Invalid username or password.';
+    if (isset($_POST['soft_delete_id'])) {
+        $id = trim((string) $_POST['soft_delete_id']);
+        if (preg_match('/^[a-f0-9-]{36}$/i', $id)) {
+            $db->prepare('UPDATE appointments SET deleted_at = :d WHERE id = :id')->execute([':d' => gmdate('Y-m-d H:i:s'), ':id' => $id]);
+        }
+        header('Location: index.php?' . admin_query_string(['filter' => 'deleted']));
+        exit;
+    }
+    if (isset($_POST['restore_id'])) {
+        $id = trim((string) $_POST['restore_id']);
+        if (preg_match('/^[a-f0-9-]{36}$/i', $id)) {
+            $db->prepare('UPDATE appointments SET deleted_at = NULL WHERE id = :id')->execute([':id' => $id]);
+        }
+        header('Location: index.php?' . admin_query_string(['filter' => 'all']));
+        exit;
+    }
+    if ($view === 'add' && isset($_POST['add_lead'])) {
+        $name = trim((string) ($_POST['patient_name'] ?? ''));
+        $mobile = preg_replace('/\D+/', '', (string) ($_POST['mobile'] ?? '')) ?? '';
+        if (strlen($name) >= 2 && strlen($mobile) >= 10) {
+            $id = admin_uuid();
+            $db->prepare(
+                'INSERT INTO appointments (id, patient_name, mobile, email, keyword, location, area, service, preferred_date, preferred_slot, message, source_channel, earned_amount, status, location_source, created_at)
+                 VALUES (:id,:n,:m,:e,:k,:loc,:a,:svc,:pd,:ps,:msg,:src,:earn,:st,:lsrc,:c)'
+            )->execute([
+                ':id' => $id,
+                ':n' => $name,
+                ':m' => $mobile,
+                ':e' => trim((string) ($_POST['email'] ?? '')) ?: null,
+                ':k' => trim((string) ($_POST['keyword'] ?? '')) ?: null,
+                ':loc' => trim((string) ($_POST['location'] ?? '')) ?: null,
+                ':a' => trim((string) ($_POST['area'] ?? '')) ?: null,
+                ':svc' => trim((string) ($_POST['service'] ?? '')) ?: 'Doctor home visit',
+                ':pd' => trim((string) ($_POST['preferred_date'] ?? '')) ?: null,
+                ':ps' => trim((string) ($_POST['preferred_slot'] ?? '')) ?: null,
+                ':msg' => trim((string) ($_POST['message'] ?? '')) ?: null,
+                ':src' => 'admin',
+                ':earn' => ($_POST['earned_amount'] ?? '') !== '' ? (int) $_POST['earned_amount'] : null,
+                ':st' => in_array($_POST['status'] ?? '', ADMIN_STATUSES, true) ? $_POST['status'] : 'new',
+                ':lsrc' => 'admin',
+                ':c' => (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('Y-m-d H:i:s'),
+            ]);
+            header('Location: index.php?' . admin_query_string());
+            exit;
+        }
+        $addError = 'Name (2+ chars) and valid mobile required.';
+    }
 }
 
-$loggedIn = !empty($_SESSION['doconnect_admin']);
-
-if ($loggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_id'], $_POST['status'])) {
-    $id = trim((string) $_POST['update_id']);
-    $status = trim((string) $_POST['status']);
-    if (in_array($status, $statuses, true) && preg_match('/^[a-f0-9-]{36}$/i', $id)) {
-        $db = pdo($cfg);
-        $stmt = $db->prepare('UPDATE appointments SET status = :status, updated_at = :u WHERE id = :id');
-        $stmt->execute([':status' => $status, ':u' => gmdate('Y-m-d H:i:s'), ':id' => $id]);
+// ---- Clicks view ----------------------------------------------------------------------------
+if ($view === 'clicks') {
+    admin_head('Clicks');
+    admin_nav('clicks');
+    $rows = $db->query('SELECT * FROM ad_clicks WHERE deleted_at IS NULL ORDER BY created_at DESC LIMIT 200')->fetchAll(PDO::FETCH_ASSOC);
+    echo '<div class="card"><h1>Clicks</h1><p class="muted">Orphan ad / call events logged from the site.</p>';
+    if (!$rows) {
+        echo '<p class="muted">No clicks yet.</p>';
+    } else {
+        echo '<table class="desk"><thead><tr><th>When</th><th>Type</th><th>Patient</th><th>Mobile</th><th>Keyword</th><th>Details</th></tr></thead><tbody>';
+        foreach ($rows as $r) {
+            echo '<tr><td>' . h(admin_format_ist((string) $r['created_at'])) . '</td><td>' . h((string) $r['event_type']) . '</td>';
+            echo '<td>' . h((string) ($r['patient_name'] ?? '')) . '</td><td>' . h((string) ($r['mobile'] ?? '')) . '</td>';
+            echo '<td>' . h((string) ($r['keyword'] ?? '')) . '</td><td>' . h((string) ($r['details'] ?? '')) . '</td></tr>';
+        }
+        echo '</tbody></table>';
     }
-    header('Location: index.php');
+    echo '</div>';
+    admin_foot();
     exit;
 }
 
-$stats = [];
-$rows = [];
-if ($loggedIn) {
-    $db = pdo($cfg);
-    foreach ($statuses as $st) {
-        $c = $db->prepare('SELECT COUNT(*) FROM appointments WHERE status = ?');
-        $c->execute([$st]);
-        $stats[$st] = (int) $c->fetchColumn();
+// ---- Add client -----------------------------------------------------------------------------
+if ($view === 'add') {
+    admin_head('Add client');
+    admin_nav('add');
+    echo '<div class="card" style="max-width:560px"><h1>Add client</h1>';
+    if (!empty($addError)) {
+        echo '<p class="err">' . h($addError) . '</p>';
     }
-    $stats['total'] = array_sum($stats);
-    $q = $db->query('SELECT * FROM appointments ORDER BY created_at DESC LIMIT 200');
-    $rows = $q ? $q->fetchAll(PDO::FETCH_ASSOC) : [];
+    echo '<form method="post"><input type="hidden" name="add_lead" value="1">';
+    $fields = ['patient_name' => 'Patient name', 'mobile' => 'Mobile', 'email' => 'Email', 'keyword' => 'Keyword', 'location' => 'Location', 'area' => 'Area', 'service' => 'Service', 'preferred_date' => 'Preferred date', 'preferred_slot' => 'Slot', 'message' => 'Message', 'earned_amount' => 'Amount ₹ (optional)'];
+    foreach ($fields as $n => $label) {
+        echo '<p class="muted">' . h($label) . '</p><input type="text" name="' . h($n) . '"' . ($n === 'patient_name' || $n === 'mobile' ? ' required' : '') . '>';
+    }
+    echo '<p class="muted">Status</p><select name="status">';
+    foreach (ADMIN_STATUSES as $s) {
+        echo '<option value="' . h($s) . '">' . h(admin_status_label($s)) . '</option>';
+    }
+    echo '</select><p style="margin-top:14px"><button type="submit">Save lead</button></p></form></div>';
+    admin_foot();
+    exit;
 }
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Doconnect leads</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; overflow-x: hidden; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px; box-sizing: border-box; }
-    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); max-width: 100%; box-sizing: border-box; }
-    h1 { font-size: 1.35rem; margin: 0 0 8px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-    .pill { background: #ecfdf5; color: #0f766e; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .leads-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; table-layout: fixed; }
-    .leads-table th, .leads-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; word-break: break-word; }
-    .leads-table th { background: #f8fafc; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
-    input, select, button { font: inherit; }
-    input[type=text], input[type=password] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; }
-    button { background: #0f766e; color: #fff; border: 0; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-    .err { color: #b91c1c; font-size: 14px; margin-top: 8px; }
-    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    a { color: #0f766e; }
-    .msg { max-width: 200px; white-space: pre-wrap; word-break: break-word; }
-    .status-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .status-form select { flex: 1 1 120px; min-width: 0; max-width: 100%; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    @media (max-width: 768px) {
-      .card { padding: 12px; }
-      .leads-table thead { display: none; }
-      .leads-table, .leads-table tbody, .leads-table tr, .leads-table td { display: block; width: 100%; box-sizing: border-box; }
-      .leads-table tr {
-        margin-bottom: 14px;
-        padding: 12px;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        background: #fafafa;
-      }
-      .leads-table tr:last-child { margin-bottom: 0; }
-      .leads-table td {
-        border: 0;
-        padding: 8px 0;
-        display: grid;
-        grid-template-columns: minmax(90px, 38%) 1fr;
-        gap: 8px 12px;
-        align-items: start;
-      }
-      .leads-table td::before {
-        content: attr(data-label);
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: .04em;
-        color: #64748b;
-      }
-      .leads-table td:last-child { padding-bottom: 0; display: block; }
-      .leads-table td:last-child::before { display: block; margin-bottom: 8px; }
-      .msg { max-width: none; }
-      .status-form { width: 100%; }
-      .status-form select { flex: 1 1 auto; }
+
+// ---- Leads list -----------------------------------------------------------------------------
+$range = $_GET['range'] ?? 'month';
+[$fromDt, $toDt] = admin_date_bounds($range, trim((string) ($_GET['from'] ?? '')), trim((string) ($_GET['to'] ?? '')));
+$filter = $_GET['filter'] ?? 'all';
+$q = trim((string) ($_GET['q'] ?? ''));
+$per = in_array((int) ($_GET['per'] ?? 25), [10, 25, 50, 100], true) ? (int) $_GET['per'] : 25;
+$page = max(1, (int) ($_GET['page'] ?? 1));
+
+$where = [];
+$params = [];
+if ($filter === 'deleted') {
+    $where[] = 'deleted_at IS NOT NULL';
+} else {
+    $where[] = 'deleted_at IS NULL';
+    if ($filter !== 'all' && in_array($filter, ADMIN_STATUSES, true)) {
+        $where[] = 'status = ?';
+        $params[] = $filter;
     }
-  </style>
-</head>
-<body>
-<div class="wrap">
-<?php if (!$loggedIn): ?>
-  <div class="card" style="max-width:400px;margin:40px auto;">
-    <h1>Doconnect admin</h1>
-    <p style="color:#64748b;font-size:14px;">Appointment / callback leads</p>
-    <form method="post">
-      <p style="margin:12px 0 6px;font-size:13px;font-weight:600;">Username</p>
-      <input type="text" name="login_user" autocomplete="username" required>
-      <p style="margin:12px 0 6px;font-size:13px;font-weight:600;">Password</p>
-      <input type="password" name="login_pass" autocomplete="current-password" required>
-      <p style="margin-top:16px;"><button type="submit">Sign in</button></p>
-      <?php if (!empty($loginError)): ?><p class="err"><?= h($loginError) ?></p><?php endif; ?>
-    </form>
-  </div>
-<?php else: ?>
-  <div class="top">
-    <h1>Leads &amp; appointments</h1>
-    <a href="?logout=1">Log out</a>
-  </div>
-  <div class="stats">
-    <span class="pill">Total: <?= (int) $stats['total'] ?></span>
-    <?php foreach ($statuses as $st): ?>
-      <span class="pill"><?= h(ucfirst($st)) ?>: <?= (int) ($stats[$st] ?? 0) ?></span>
-    <?php endforeach; ?>
-  </div>
-  <div class="card">
-    <?php if (count($rows) === 0): ?>
-      <p style="color:#64748b;">No submissions yet.</p>
-    <?php else: ?>
-      <table class="leads-table">
-        <thead>
-          <tr>
-            <th>When (UTC)</th>
-            <th>Patient</th>
-            <th>Mobile</th>
-            <th>Service / area</th>
-            <th>Message</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($rows as $r): ?>
-          <tr>
-            <td data-label="When (UTC)"><?= h((string) $r['created_at']) ?></td>
-            <td data-label="Patient"><?= h((string) $r['patient_name']) ?><br><span style="color:#64748b;"><?= h((string) ($r['email'] ?? '')) ?></span></td>
-            <td data-label="Mobile"><a href="tel:<?= h(preg_replace('/\D+/', '', (string) $r['mobile'])) ?>"><?= h((string) $r['mobile']) ?></a></td>
-            <td data-label="Service / area"><?= h((string) ($r['service'] ?? '')) ?><br><?= h((string) ($r['location'] ?? '')) ?><br><?= h((string) ($r['preferred_date'] ?? '')) ?> <?= h((string) ($r['preferred_slot'] ?? '')) ?></td>
-            <td class="msg" data-label="Message"><?= h((string) ($r['message'] ?? '')) ?></td>
-            <td data-label="Status">
-              <form method="post" class="status-form">
-                <input type="hidden" name="update_id" value="<?= h((string) $r['id']) ?>">
-                <select name="status">
-                  <?php foreach ($statuses as $st): ?>
-                    <option value="<?= h($st) ?>" <?= ($r['status'] ?? '') === $st ? 'selected' : '' ?>><?= h(ucfirst($st)) ?></option>
-                  <?php endforeach; ?>
-                </select>
-                <button type="submit" style="padding:6px 10px;font-size:12px;">Save</button>
-              </form>
-            </td>
-          </tr>
-        <?php endforeach; ?>
-        </tbody>
-      </table>
-    <?php endif; ?>
-  </div>
-<?php endif; ?>
-</div>
-</body>
-</html>
+}
+if ($fromDt !== null) {
+    $where[] = 'created_at >= ?';
+    $params[] = $fromDt;
+}
+if ($toDt !== null) {
+    $where[] = 'created_at <= ?';
+    $params[] = $toDt;
+}
+if ($q !== '') {
+    $where[] = '(patient_name LIKE ? OR mobile LIKE ? OR keyword LIKE ? OR message LIKE ? OR location LIKE ? OR area LIKE ?)';
+    $like = '%' . $q . '%';
+    array_push($params, $like, $like, $like, $like, $like, $like);
+}
+$whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
+
+$countStmt = $db->prepare("SELECT COUNT(*) FROM appointments $whereSql");
+$countStmt->execute($params);
+$total = (int) $countStmt->fetchColumn();
+$pages = max(1, (int) ceil($total / $per));
+$page = min($page, $pages);
+$offset = ($page - 1) * $per;
+
+$listStmt = $db->prepare("SELECT * FROM appointments $whereSql ORDER BY created_at DESC LIMIT $per OFFSET $offset");
+$listStmt->execute($params);
+$rows = $listStmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Status counts (same date bounds, not deleted)
+$countBase = 'FROM appointments WHERE deleted_at IS NULL';
+$dateClause = '';
+$dateParams = [];
+if ($fromDt !== null) {
+    $dateClause .= ' AND created_at >= ?';
+    $dateParams[] = $fromDt;
+}
+if ($toDt !== null) {
+    $dateClause .= ' AND created_at <= ?';
+    $dateParams[] = $toDt;
+}
+$cs = $db->prepare("SELECT status, COUNT(*) c FROM appointments WHERE deleted_at IS NULL $dateClause GROUP BY status");
+$cs->execute($dateParams);
+$byStatus = [];
+foreach ($cs->fetchAll(PDO::FETCH_ASSOC) as $r) {
+    $byStatus[$r['status']] = (int) $r['c'];
+}
+$delStmt = $db->prepare("SELECT COUNT(*) FROM appointments WHERE deleted_at IS NOT NULL $dateClause");
+$delStmt->execute($dateParams);
+$deletedN = (int) $delStmt->fetchColumn();
+$allN = array_sum($byStatus);
+
+admin_head('Leads');
+admin_nav('leads');
+
+$rangeLabel = $fromDt && $toDt ? (substr($fromDt, 0, 10) . ' – ' . substr($toDt, 0, 10)) : 'All dates';
+echo '<div class="card"><h1 style="margin:0">Leads</h1>';
+echo '<p class="muted">Keyword column shows which search term brought the user. ₹ amount is on won deals. Showing <strong>' . h($rangeLabel) . '</strong>.</p>';
+
+echo '<div class="filters"><a class="pill' . ($range === 'month' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'month', 'page' => 1])) . '">This month</a>';
+foreach (['lastmonth' => 'Last month', 'today' => 'Today', 'week' => 'Last 7 days', 'all' => 'All dates'] as $rk => $rl) {
+    echo '<a class="pill dim" href="index.php?' . h(admin_query_string(['range' => $rk, 'page' => 1, 'from' => '', 'to' => ''])) . '">' . h($rl) . '</a>';
+}
+echo '<form method="get" style="display:inline-flex;gap:6px;align-items:center;margin-left:8px">';
+foreach ($_GET as $k => $v) {
+    if (!in_array($k, ['from', 'to', 'range'], true) && is_string($v)) {
+        echo '<input type="hidden" name="' . h($k) . '" value="' . h($v) . '">';
+    }
+}
+echo '<input type="date" name="from" style="width:auto"><input type="date" name="to" style="width:auto"><button type="submit" class="btn2">Apply</button></form></div>';
+
+echo '<span class="pills">';
+echo '<a class="pill' . ($filter === 'all' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['filter' => 'all', 'page' => 1])) . '">All ' . $allN . '</a>';
+foreach (ADMIN_STATUSES as $st) {
+    $n = $byStatus[$st] ?? 0;
+    $lab = $st === 'spam' ? 'Junk' : ucfirst($st);
+    echo '<a class="pill' . ($filter === $st ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['filter' => $st, 'page' => 1])) . '">' . h($lab) . ' ' . $n . '</a>';
+}
+echo '<a class="pill' . ($filter === 'deleted' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['filter' => 'deleted', 'page' => 1])) . '">Deleted ' . $deletedN . '</a>';
+echo '</span>';
+
+echo '<form method="get" class="filters"><input type="search" name="q" placeholder="Search name, mobile, keyword…" value="' . h($q) . '" style="max-width:280px">';
+foreach ($_GET as $k => $v) {
+    if ($k !== 'q' && $k !== 'page' && is_string($v)) {
+        echo '<input type="hidden" name="' . h($k) . '" value="' . h($v) . '">';
+    }
+}
+echo '<select name="per" style="width:auto" onchange="this.form.submit()">';
+foreach ([10, 25, 50, 100] as $n) {
+    echo '<option value="' . $n . '"' . ($per === $n ? ' selected' : '') . '>Show ' . $n . '</option>';
+}
+echo '</select><button type="submit">Search</button></form>';
+
+echo '<p class="muted">Page ' . $page . ' of ' . $pages . ' · ' . $total . ' rows</p>';
+
+if (!$rows) {
+    echo '<p class="muted">No leads in this view.</p>';
+} else {
+    echo '<table class="desk"><thead><tr><th>Date</th><th>Patient</th><th>Keyword</th><th>Request</th><th>Message</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+    foreach ($rows as $r) {
+        $mob = h((string) $r['mobile']);
+        $wa = 'https://wa.me/91' . preg_replace('/\D+/', '', (string) $r['mobile']);
+        echo '<tr><td>' . h(admin_format_ist((string) $r['created_at'])) . '</td>';
+        echo '<td><strong>' . h((string) $r['patient_name']) . '</strong><br>' . $mob;
+        if ((int) ($r['earned_amount'] ?? 0) > 0) {
+            echo '<br><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span>';
+        }
+        echo '<br><a href="tel:' . $mob . '">Call</a> · <a href="' . h($wa) . '">WhatsApp</a></td>';
+        echo '<td>';
+        if (!empty($r['keyword'])) {
+            echo '<span class="kw">' . h((string) $r['keyword']) . '</span>';
+            if (!empty($r['keyword_match'])) {
+                echo '<br><span class="muted">' . h((string) $r['keyword_match']) . '</span>';
+            }
+        } else {
+            echo '<span class="muted">No keyword</span>';
+        }
+        echo '</td><td>' . h((string) ($r['service'] ?? ''));
+        if (!empty($r['preferred_date'])) {
+            echo '<br><span class="muted">' . h((string) $r['preferred_date'] . ' ' . ($r['preferred_slot'] ?? '')) . '</span>';
+        }
+        echo '</td><td class="muted">' . h(substr((string) ($r['message'] ?? ''), 0, 120)) . '</td>';
+        echo '<td>' . h((string) ($r['location'] ?? '')) . '<br><span class="muted">' . h((string) ($r['area'] ?? '')) . ' ' . h((string) ($r['pincode'] ?? '')) . '</span></td>';
+        echo '<td>' . h(admin_status_label((string) $r['status'])) . '</td><td>';
+        if ($filter !== 'deleted') {
+            echo '<form method="post" style="display:flex;flex-wrap:wrap;gap:4px;max-width:220px">';
+            echo '<input type="hidden" name="update_id" value="' . h((string) $r['id']) . '">';
+            echo '<select name="status" style="width:100%">';
+            foreach (ADMIN_STATUSES as $s) {
+                echo '<option value="' . h($s) . '"' . (($r['status'] ?? '') === $s ? ' selected' : '') . '>' . h(admin_status_label($s)) . '</option>';
+            }
+            echo '</select><input type="number" name="earned_amount" placeholder="₹" style="width:70px" value="' . h((string) ($r['earned_amount'] ?? '')) . '">';
+            echo '<button type="submit" style="padding:6px 8px;font-size:11px">Save</button></form>';
+            echo '<form method="post" onsubmit="return confirm(\'Delete?\')" style="margin-top:6px"><input type="hidden" name="soft_delete_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2" style="padding:4px 8px;font-size:11px">Delete</button></form>';
+        } else {
+            echo '<form method="post"><input type="hidden" name="restore_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2">Restore</button></form>';
+        }
+        echo '</td></tr>';
+    }
+    echo '</tbody></table>';
+    foreach ($rows as $r) {
+        echo '<div class="mob lead"><strong>' . h((string) $r['patient_name']) . '</strong> · ' . h(admin_format_ist((string) $r['created_at']));
+        echo '<br>' . h((string) $r['mobile']) . ' · ' . h(admin_status_label((string) $r['status']));
+        if (!empty($r['keyword'])) {
+            echo '<br><span class="kw">' . h((string) $r['keyword']) . '</span>';
+        }
+        if ((int) ($r['earned_amount'] ?? 0) > 0) {
+            echo '<br><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span>';
+        }
+        echo '</div>';
+    }
+}
+
+if ($pages > 1) {
+    echo '<p class="pills">';
+    if ($page > 1) {
+        echo '<a class="pill dim" href="index.php?' . h(admin_query_string(['page' => $page - 1])) . '">← Prev</a>';
+    }
+    if ($page < $pages) {
+        echo '<a class="pill dim" href="index.php?' . h(admin_query_string(['page' => $page + 1])) . '">Next →</a>';
+    }
+    echo '</p>';
+}
+
+echo '</div>';
+admin_foot();
