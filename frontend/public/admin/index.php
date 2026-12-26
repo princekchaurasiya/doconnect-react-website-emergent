@@ -243,7 +243,7 @@ if (!$rows) {
     foreach ($rows as $r) {
         $mob = h((string) $r['mobile']);
         $wa = 'https://wa.me/91' . preg_replace('/\D+/', '', (string) $r['mobile']);
-        echo '<tr><td>' . h(admin_format_ist((string) $r['created_at'])) . '</td>';
+        echo '<tr><td>' . admin_format_ist_html((string) $r['created_at']) . '</td>';
         echo '<td><strong>' . h((string) $r['patient_name']) . '</strong><br>' . $mob;
         if ((int) ($r['earned_amount'] ?? 0) > 0) {
             echo '<br><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span>';
@@ -282,7 +282,7 @@ if (!$rows) {
     }
     echo '</tbody></table>';
     foreach ($rows as $r) {
-        echo '<div class="mob lead"><strong>' . h((string) $r['patient_name']) . '</strong> · ' . h(admin_format_ist((string) $r['created_at']));
+        echo '<div class="mob lead"><strong>' . h((string) $r['patient_name']) . '</strong> · ' . admin_format_ist_html((string) $r['created_at']);
         echo '<br>' . h((string) $r['mobile']) . ' · ' . h(admin_status_label((string) $r['status']));
         if (!empty($r['keyword'])) {
             echo '<br><span class="kw">' . h((string) $r['keyword']) . '</span>';

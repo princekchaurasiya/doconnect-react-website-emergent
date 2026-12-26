@@ -96,14 +96,28 @@ function admin_date_bounds(string $range, ?string $from, ?string $to): array
     };
 }
 
-function admin_format_ist(string $utcOrLocal): string
+function admin_time_ist(string $stored): ?DateTime
 {
     try {
-        $d = new DateTime($utcOrLocal, new DateTimeZone('Asia/Kolkata'));
+        return new DateTime($stored, new DateTimeZone('Asia/Kolkata'));
     } catch (Throwable) {
-        return $utcOrLocal;
+        return null;
     }
-    return $d->format('j M Y g:i A');
+}
+
+function admin_format_ist(string $stored): string
+{
+    $d = admin_time_ist($stored);
+    return $d ? $d->format('j M Y g:i A') . ' IST' : $stored;
+}
+
+function admin_format_ist_html(string $stored): string
+{
+    $d = admin_time_ist($stored);
+    if (!$d) {
+        return h($stored);
+    }
+    return h($d->format('j M Y')) . '<br><span class="muted">' . h($d->format('g:i A')) . ' IST</span>';
 }
 
 function admin_status_label(string $s): string
