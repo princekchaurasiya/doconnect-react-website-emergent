@@ -33,8 +33,9 @@ export default function Contact() {
               Schedule an appointment
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Request a callback through the form, or reach us by phone or WhatsApp. We visit only the Western line,
-              from Borivali to Bandra. Not the Central line. Not the Harbour line. The line is open 24 hours.
+              Request a callback through the form, or reach us by phone or WhatsApp. Choose the monthly plan if you
+              want 2 home visits free and doctor calls free, from ₹5,000 a month. We visit only the Western
+              line, from Borivali to Bandra. Not the Central line. Not the Harbour line. The line is open 24 hours.
             </p>
           </Reveal>
 

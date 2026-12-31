@@ -15,6 +15,7 @@ import { SERVICES } from "../data/services";
 import { LOCATIONS, locationPath } from "../data/locations";
 import { PACKAGES } from "../data/packages";
 import { FAQS } from "../data/faqs";
+import MembershipOffer from "../components/MembershipOffer";
 import { POSTS, postPath } from "../data/posts";
 
 const ICONS = { Wind, Droplets, Syringe, Bandage, Thermometer, Droplet, HeartPulse, Activity, FlaskConical, Brain, Stethoscope };
@@ -136,6 +137,47 @@ export default function Home() {
               ))}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* HOME VIDEO */}
+      <section className="border-y border-slate-100 bg-slate-50 py-14 sm:py-20" data-testid="home-video-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Open 24 hours</p>
+              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+                Doconnect is available at night, and through the day
+              </h2>
+              <p className="mt-4 max-w-xl text-slate-600 leading-relaxed">
+                A doctor home visit is not limited to clinic hours. Doconnect is open at night and available 24 hours,
+                including weekends. Call at any hour on Mumbai's Western line, from Borivali to Bandra.
+              </p>
+              <a
+                href={SITE.phoneTel}
+                data-testid="home-video-call-btn"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition-colors"
+              >
+                <Phone className="h-4 w-4" /> Call {SITE.phoneDisplay}
+              </a>
+            </Reveal>
+            <Reveal delay={0.1} className="flex justify-center lg:justify-end">
+              <div className="w-full max-w-[320px] overflow-hidden rounded-3xl border border-slate-200 bg-black shadow-[0_20px_50px_-12px_rgba(15,23,42,0.18)]">
+                <video
+                  className="block h-auto w-full"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/videos/home-visit-poster.jpg"
+                  data-testid="home-video"
+                  aria-label="Doconnect video about doctor home visits, available at night and 24 hours"
+                >
+                  <source src="/videos/home-visit.mp4" type="video/mp4" />
+                  Your browser cannot play this video. Call 084248 45423.
+                </video>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -265,6 +307,21 @@ export default function Home() {
                 </span>
               </Link>
             </Reveal>
+            <Reveal>
+              <Link to="/surgery-care" data-testid="service-card-surgery"
+                className="group block h-full rounded-2xl border border-teal-200 bg-teal-50/60 p-6 hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.15)] transition-all duration-200">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-white">
+                  <Stethoscope className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-teal-800">Surgery guidance</h3>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Know which surgeon to see and whether an operation is needed. Surgery is done in hospital, not at home.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
+                  Learn more <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            </Reveal>
             {SERVICES.map((s, i) => {
               const Icon = ICONS[s.icon] || Stethoscope;
               return (
@@ -324,16 +381,39 @@ export default function Home() {
       <CoFounders />
       <DoctorPanel compact />
 
+      {/* MEMBERSHIP */}
+      <section className="py-16 sm:py-24 bg-slate-50" data-testid="membership-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Monthly plan</p>
+            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+              2 home visits free. Doctor call free. ₹5,000 a month.
+            </h2>
+            <p className="mt-4 text-slate-600 leading-relaxed">
+              The monthly plan starts at ₹5,000. In that month, 2 home visits are free and doctor calls are free.
+            </p>
+          </Reveal>
+          <Reveal className="mt-10">
+            <MembershipOffer compact />
+          </Reveal>
+          <Reveal className="mt-6">
+            <Link to="/packages" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all" data-testid="membership-details-link">
+              See the monthly plan <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
       {/* PACKAGES PREVIEW */}
-      <section className="py-16 sm:py-24 bg-slate-50" data-testid="packages-section">
+      <section className="py-16 sm:py-24 bg-white" data-testid="packages-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Care Packages</p>
             <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-              Simple care arrangements for every need
+              Or book care without a monthly plan
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              Transparent plans built around how often you need care. Pricing is shared on a quick call — no hidden charges.
+              One illness does not need the monthly plan. These options are priced for the visits you actually book.
             </p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

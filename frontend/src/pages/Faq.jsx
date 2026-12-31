@@ -8,8 +8,8 @@ export default function Faq() {
   return (
     <>
       <Seo
-        title="Doctor Home Visit FAQ: Charges, Near Me, Elderly | Doconnect"
-        description="Doctor home visits only on the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line. Open 24 hours. Call 084248 45423."
+        title="Doctor Home Visit, Monthly Plan & Surgery FAQ | Doconnect"
+        description="Doctor home visit, monthly plan and surgery guidance questions. Plan from ₹5,000. 2 home visits free. Doctor call free. Call 084248 45423."
         path="/faq"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "FAQ", path: "/faq" }]),
@@ -24,8 +24,9 @@ export default function Faq() {
               Frequently asked questions
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Everything families usually ask before booking a doctor home visit with Doconnect. Need something
-              specific? <Link to="/contact" className="font-semibold text-teal-700 hover:underline">Contact us</Link>.
+              Simple answers about a doctor home visit and the monthly plan. The plan starts at ₹5,000. In that
+              plan, 2 home visits are free and doctor calls are free. Need something specific?{" "}
+              <Link to="/contact" className="font-semibold text-teal-700 hover:underline">Contact us</Link>.
             </p>
           </Reveal>
           <div className="mt-12 space-y-3">

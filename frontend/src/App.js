@@ -17,6 +17,8 @@ import Locations from "./pages/Locations";
 import LocationDetail from "./pages/LocationDetail";
 import Packages from "./pages/Packages";
 import Doctors from "./pages/Doctors";
+import DoctorProfile from "./pages/DoctorProfile";
+import SurgeryCare from "./pages/SurgeryCare";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Faq from "./pages/Faq";
@@ -68,6 +70,8 @@ export function Shell() {
           <Route path="/locations/:slug" element={<LocationDetail />} />
           <Route path="/packages" element={<Packages />} />
           <Route path="/doctors" element={<Doctors />} />
+          <Route path="/surgery-care" element={<SurgeryCare />} />
+          <Route path="/doctors/:slug" element={<DoctorProfile />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/resources/canada-patients-healthcare-india" element={<CanadaPatientGuide />} />

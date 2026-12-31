@@ -10,6 +10,16 @@ export const SITE = {
     encodeURIComponent(
       "Hello Doconnect, I would like to book a doctor home visit in Mumbai."
     ),
+  whatsappSurgery:
+    "https://wa.me/918424845423?text=" +
+    encodeURIComponent(
+      "Hello Doconnect, I need surgery guidance. Please help me speak with the right doctor."
+    ),
+  whatsappMembership:
+    "https://wa.me/918424845423?text=" +
+    encodeURIComponent(
+      "Hello Doconnect, I want the monthly plan from ₹5,000. Please confirm 2 home visits free and doctor call free."
+    ),
   email: "info@doconnect.org",
   addressLine1: "S-II C-1, BMC Colony, Anand Nagar,",
   addressLine2: "Andheri West, Mumbai, Maharashtra 400053",
@@ -38,6 +48,7 @@ export const NAV = [
   { label: "About", to: "/about" },
   { label: "Services", to: "/services" },
   { label: "Doctor Home Visit", to: "/doctor-home-visit-mumbai" },
+  { label: "Surgery", to: "/surgery-care" },
   { label: "Locations", to: "/locations" },
   { label: "Packages", to: "/packages" },
   { label: "Doctors", to: "/doctors" },
@@ -209,8 +220,8 @@ export const localBusinessSchema = {
   },
   hasMap: SITE.directionsUrl,
   founder: [
-    { "@type": "Person", "@id": `${SITE.domain}/doctors#dr-anoop-jaiswar`, name: "Dr. Anoop Jaiswar", jobTitle: "Co-Founder & General Physician", url: `${SITE.domain}/doctors#dr-anoop-jaiswar` },
-    { "@type": "Person", "@id": `${SITE.domain}/doctors#prince-chaurasiya`, name: "Prince Chaurasiya", jobTitle: "Co-Founder, Technology & technical operations", url: `${SITE.domain}/doctors#prince-chaurasiya` },
+    { "@type": "Person", "@id": `${SITE.domain}/doctors/dr-anoop-jaiswar`, name: "Dr. Anoop Jaiswar", jobTitle: "Founder & General Physician", url: `${SITE.domain}/doctors/dr-anoop-jaiswar` },
+    { "@type": "Person", "@id": `${SITE.domain}/doctors/prince-chaurasiya`, name: "Prince Chaurasiya", jobTitle: "Co-Founder, Technology & technical operations", url: `${SITE.domain}/doctors/prince-chaurasiya` },
   ],
   openingHoursSpecification: OPEN_ALL_WEEK,
   areaServed: SERVICE_AREAS.map((name) => {

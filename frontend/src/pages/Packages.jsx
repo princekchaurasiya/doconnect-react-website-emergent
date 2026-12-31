@@ -1,31 +1,56 @@
 import { CheckCircle2, Phone, Info, Star } from "lucide-react";
-import Seo, { breadcrumbSchema } from "../components/Seo";
+import Seo, { breadcrumbSchema, faqSchema } from "../components/Seo";
 import Reveal from "../components/Reveal";
 import CtaBand from "../components/CtaBand";
-import { SITE } from "../data/site";
-import { PACKAGES, PLANS, PLAN_INCLUSIONS, PRICING_NOTE } from "../data/packages";
+import MembershipOffer from "../components/MembershipOffer";
+import { SITE, ORGANIZATION_ID } from "../data/site";
+import { PACKAGES, PLANS, PLAN_INCLUSIONS, PRICING_NOTE, MEMBERSHIP } from "../data/packages";
+import { MEMBERSHIP_FAQS } from "../data/faqs";
 
 export default function Packages() {
   return (
     <>
       <Seo
-        title="Home Healthcare Packages & Plans in Mumbai | Doconnect"
-        description="Doconnect care plans: doctor home visits, nurse visits, 24x7 doctor on call, home lab tests, a care coordinator. Transparent pricing on call: 084248 45423."
+        title="Monthly Plan from ₹5,000 | Doconnect"
+        description="Monthly plan from ₹5,000. 2 home visits free and doctor call free. Home visits from Borivali to Bandra. Call 084248 45423."
         path="/packages"
-        jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/packages" }])]}
+        jsonLd={[
+          breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/packages" }]),
+          faqSchema(MEMBERSHIP_FAQS),
+          {
+            "@context": "https://schema.org",
+            "@type": "Offer",
+            name: "Doconnect monthly plan",
+            url: `${SITE.domain}/packages`,
+            description: MEMBERSHIP.summary,
+            priceCurrency: "INR",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              minPrice: MEMBERSHIP.priceFrom,
+              priceCurrency: "INR",
+              unitText: "MONTH",
+            },
+            availability: "https://schema.org/InStock",
+            seller: { "@id": ORGANIZATION_ID },
+          },
+        ]}
       />
       <section className="bg-white py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Packages & Plans</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Monthly plan</p>
             <h1 className="mt-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-              Choose a plan that fits your family's needs
+              2 home visits free. Doctor call free. ₹5,000 a month.
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Doconnect brings dependable healthcare home — doctor visits, nurse support, 24x7 doctor access and a
-              dedicated care coordinator who keeps your family informed. Visits are only on the Western line, from
-              Borivali to Bandra. Not the Central line. Not the Harbour line.
+              If someone at home needs a doctor more than once, take the monthly plan. It starts at ₹5,000. In that
+              month, 2 home visits are free and doctor calls are free. Home visits are only from Borivali to Bandra,
+              on the Western line. Not the Central line. Not the Harbour line.
             </p>
+          </Reveal>
+
+          <Reveal className="mt-10">
+            <MembershipOffer />
           </Reveal>
 
           <Reveal className="mt-8">
@@ -35,8 +60,66 @@ export default function Packages() {
             </div>
           </Reveal>
 
+          <div className="mt-12 grid gap-6 lg:grid-cols-2">
+            <Reveal>
+              <div className="h-full rounded-3xl border border-slate-200/80 bg-white p-7" data-testid="membership-confirm">
+                <h2 className="text-xl font-bold text-slate-900">We tell you this on the call</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  Ask these before the plan starts. We answer them on the call.
+                </p>
+                <ul className="mt-5 space-y-2.5">
+                  {MEMBERSHIP.confirmOnCall.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-slate-700">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="h-full rounded-3xl border border-slate-200/80 bg-slate-50 p-7" data-testid="membership-exclusions">
+                <h2 className="text-xl font-bold text-slate-900">What you pay extra for</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  The ₹5,000 plan gives 2 home visits free and doctor calls free. Anything else is priced before it is done.
+                </p>
+                <ul className="mt-5 space-y-2.5">
+                  {MEMBERSHIP.notIncluded.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-slate-700">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal className="mt-16">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">How to join</h2>
+            <ol className="mt-5 space-y-3">
+              {[
+                "Call, WhatsApp, or fill the form and choose the monthly plan.",
+                "Tell us who needs the doctor, what the problem is, and the address.",
+                "Our team confirms the ₹5,000 plan, the 2 free home visits, and the free doctor calls.",
+                "The first free home visit is booked. The second free visit and the free calls stay with the same team.",
+              ].map((s, i) => (
+                <li key={s} className="flex gap-4">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white text-xs font-bold">{i + 1}</span>
+                  <p className="text-sm text-slate-600 leading-relaxed pt-1">{s}</p>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+
           {/* SUBSCRIPTION PLANS */}
-          <div className="mt-12 grid md:grid-cols-2 gap-6 max-w-4xl">
+          <Reveal className="mt-16">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+              Need more than 2 free home visits?
+            </h2>
+            <p className="mt-3 max-w-2xl text-slate-600 leading-relaxed">
+              Nursing, closer monitoring and longer recovery plans are quoted separately. The coordinator shares that price on the call.
+            </p>
+          </Reveal>
+          <div className="mt-8 grid md:grid-cols-2 gap-6 max-w-4xl">
             {PLANS.map((plan, i) => (
               <Reveal key={plan.slug} delay={i * 0.08}>
                 <div
@@ -107,10 +190,10 @@ export default function Packages() {
           {/* CARE ARRANGEMENTS */}
           <Reveal className="mt-16">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-              Or pick a flexible care arrangement
+              Or book care without a monthly plan
             </h2>
             <p className="mt-3 text-slate-600 leading-relaxed max-w-2xl">
-              Not every family needs a monthly plan. These arrangements adapt to how often you actually need care.
+              One illness does not need the monthly plan. These options are priced for the visits you actually book.
             </p>
           </Reveal>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -141,25 +224,26 @@ export default function Packages() {
             ))}
           </div>
 
-          <Reveal className="mt-12 max-w-3xl">
-            <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">How plans work</h2>
-            <ol className="mt-5 space-y-3">
-              {[
-                "Call or WhatsApp us and describe the patient's needs.",
-                "A care coordinator suggests the right plan and shares transparent pricing.",
-                "The first doctor visit is scheduled promptly, and your care coordinator stays in touch.",
-                "The plan adjusts as the patient's needs change — no rigid lock-ins.",
-              ].map((s, i) => (
-                <li key={s} className="flex gap-4">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-700 text-white text-xs font-bold">{i + 1}</span>
-                  <p className="text-sm text-slate-600 leading-relaxed pt-1">{s}</p>
-                </li>
+          <Reveal className="mt-16">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Questions about the monthly plan</h2>
+            <div className="mt-6 space-y-3">
+              {MEMBERSHIP_FAQS.map((f, i) => (
+                <details key={f.q} className="group rounded-2xl border border-slate-200/80 bg-white p-5 open:border-teal-300 transition-colors" data-testid={`membership-faq-${i}`}>
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 text-sm sm:text-base font-semibold text-slate-900 list-none">
+                    {f.q}
+                    <span className="text-teal-600 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">{f.a}</p>
+                </details>
               ))}
-            </ol>
+            </div>
           </Reveal>
         </div>
       </section>
-      <CtaBand title="Not sure which plan fits?" text="A two-minute call with our care coordinator is all it takes — honest advice, transparent pricing." />
+      <CtaBand
+        title="Start the monthly plan"
+        text="Call or WhatsApp 084248 45423. The plan starts at ₹5,000 a month. 2 home visits are free. Doctor calls are free."
+      />
     </>
   );
 }

@@ -12,6 +12,9 @@ const JOBS = [
   { out: "prince-chaurasiya", src: "prince-original.jpg", box: { left: 93, top: 40, width: 800, height: 1000 }, width: 1000 },
   { out: "priyanka-gupta", src: "priyanka-poster-original.jpg", box: { left: 0, top: 10, width: 420, height: 525 }, width: 420 },
   { out: "swaroop-choudhari", src: "swaroop-original.jpg", box: { left: 150, top: 60, width: 1900, height: 2375 }, width: 1200 },
+  { out: "purvi-aswani-mishra", src: "purvi-original.jpg", box: { left: 125, top: 0, width: 1004, height: 1254 }, width: 1000 },
+  { out: "anupam-shukla", src: "anupam-original.jpg", box: { left: 44, top: 0, width: 408, height: 510 }, width: 408 },
+  { out: "deepak-bhaskar", src: "deepak-original.jpg", box: { left: 5, top: 0, width: 231, height: 289 }, width: 231 },
 ];
 
 for (const j of JOBS) {

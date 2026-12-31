@@ -5,7 +5,7 @@ import Reveal from "../components/Reveal";
 import { CoFounders, DoctorPanel } from "../components/Team";
 import CtaBand from "../components/CtaBand";
 import { SITE, ORGANIZATION_ID } from "../data/site";
-import { FOUNDER, FOUNDER_ID, COFOUNDER, DOCTOR_PANEL } from "../data/team";
+import { FOUNDER, FOUNDER_ID, COFOUNDER, DOCTOR_PANEL, profilePath } from "../data/team";
 
 const APPROACH = [
   { icon: ShieldCheck, title: "Qualified doctors", text: "Doctors on the Doconnect panel are qualified physicians. Their qualifications and areas of practice are listed on this page." },
@@ -25,37 +25,37 @@ const peopleSchema = [
   {
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE.domain}/doctors#${FOUNDER_ID}`,
+    "@id": `${SITE.domain}${profilePath(FOUNDER_ID)}`,
     name: FOUNDER.name,
     jobTitle: FOUNDER.role,
     description: FOUNDER.bio,
     image: img(FOUNDER.photo),
-    url: `${SITE.domain}/doctors#${FOUNDER_ID}`,
+    url: `${SITE.domain}${profilePath(FOUNDER_ID)}`,
     worksFor: WORKS_FOR,
   },
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${SITE.domain}/doctors#${COFOUNDER.id}`,
+    "@id": `${SITE.domain}${profilePath(COFOUNDER.id)}`,
     name: COFOUNDER.name,
     jobTitle: `${COFOUNDER.role}, ${COFOUNDER.roleDetail}`,
     description: COFOUNDER.bio,
     image: img(COFOUNDER.photo),
-    url: `${SITE.domain}/doctors#${COFOUNDER.id}`,
+    url: `${SITE.domain}${profilePath(COFOUNDER.id)}`,
     worksFor: WORKS_FOR,
     sameAs: [COFOUNDER.association.url],
   },
   ...DOCTOR_PANEL.map((d) => ({
     "@context": "https://schema.org",
     "@type": "Physician",
-    "@id": `${SITE.domain}/doctors#${d.id}`,
+    "@id": `${SITE.domain}${profilePath(d.id)}`,
     name: d.name,
-    jobTitle: d.specialty ? `Physician, ${d.specialty}` : "Physician",
-    description: [d.qualification, d.specialty, d.experience, d.areas ? `Teleconsultation for ${d.areas.join(", ")}` : null]
+    jobTitle: d.role || (d.specialty ? `Physician, ${d.specialty}` : "Physician"),
+    description: [d.qualification, d.specialty, d.role, d.experience, d.areas ? d.areas.join(", ") : null]
       .filter(Boolean)
       .join(". "),
     image: img(d.photo),
-    url: `${SITE.domain}/doctors#${d.id}`,
+    url: `${SITE.domain}${profilePath(d.id)}`,
     ...(d.areas ? { knowsAbout: d.areas } : {}),
     worksFor: WORKS_FOR,
   })),
@@ -66,7 +66,7 @@ export default function Doctors() {
     <>
       <Seo
         title="Our Doctors & Co-Founders | Doconnect Mumbai"
-        description="Meet Doconnect's co-founders Dr. Anoop Jaiswar and Prince Chaurasiya, and doctors Swaroop Choudhari and Priyanka Gupta. Western line home visits, Mumbai."
+        description="Meet Doconnect founder Dr. Anoop Jaiswar, co-founder Prince Chaurasiya, and the doctor panel, including Dr. Anupam Shukla and Dr. Deepak Bhaskar. Western line home visits, Mumbai."
         path="/doctors"
         jsonLd={[
           breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Doctors", path: "/doctors" }]),
@@ -81,10 +81,10 @@ export default function Doctors() {
               Doctor-led care, from our founders to your doorstep
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Doconnect is co-founded by Dr. Anoop Jaiswar, a physician with over a decade of clinical and ICU
-              experience, and Prince Chaurasiya, who leads technology and operations. Alongside them, our doctor panel
-              includes Dr. Swaroop Choudhari and Dr. Priyanka Gupta. When you call, we match the right doctor to the
-              patient's need.
+              Doconnect was founded by Dr. Anoop Jaiswar, a physician with over a decade of clinical and ICU
+              experience. Prince Chaurasiya is co-founder and leads technology and operations. Our doctor panel
+              includes Dr. Swaroop Choudhari, Dr. Priyanka Gupta, Dr. Purvi Aswani Mishra, Dr. Anupam Shukla and Dr. Deepak Bhaskar. When you call, we match
+              the right doctor to the patient's need.
             </p>
           </Reveal>
         </div>

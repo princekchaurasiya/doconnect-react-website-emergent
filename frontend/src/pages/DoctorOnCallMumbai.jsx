@@ -74,6 +74,11 @@ export default function DoctorOnCallMumbai() {
               Book a visit
             </Link>
           </div>
+          <p className="mt-5 text-base leading-relaxed text-slate-700">
+            On the monthly plan, doctor calls are free and 2 home visits are free. The plan starts at ₹5,000.{" "}
+            <Link to="/packages" className="font-semibold text-teal-800 underline">See the monthly plan</Link>.
+            A call is not for emergencies.
+          </p>
 
           <section className="mt-14">
             <h2 className="text-2xl font-bold text-slate-900">How the call works</h2>

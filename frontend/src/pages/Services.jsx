@@ -15,7 +15,7 @@ export default function Services() {
     <>
       <Seo
         title="Home Healthcare Services in Mumbai | Doconnect"
-        description="Doctor home visits, nursing, physiotherapy, IV fluids, wound care and home lab tests on the Western line, Borivali to Bandra. Not Central or Harbour line."
+        description="Doctor home visits, surgery guidance, nursing, physiotherapy, IV fluids, wound care and home lab tests on the Western line, Borivali to Bandra. Not Central or Harbour line."
         path="/services"
         jsonLd={[breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]}
       />
@@ -27,9 +27,10 @@ export default function Services() {
               Home healthcare services in Mumbai
             </h1>
             <p className="mt-6 text-slate-600 leading-relaxed">
-              Doconnect brings medical care to your doorstep. Every service below is delivered at your home by
-              qualified doctors and trained professionals, only on the Western line from Borivali to Bandra. Not the
-              Central line. Not the Harbour line. Open 24 hours.
+              Doconnect brings medical care to your doorstep. Home services are delivered at the house by qualified
+              doctors and trained professionals, only on the Western line from Borivali to Bandra. Not the Central
+              line. Not the Harbour line. Surgery guidance is also available: the consultation helps you decide the
+              next step. Surgery itself is done in hospital, not at home. Open 24 hours.
             </p>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -45,6 +46,21 @@ export default function Services() {
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
                   View service <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            </Reveal>
+            <Reveal>
+              <Link to="/surgery-care" data-testid="services-page-card-surgery"
+                className="group block h-full rounded-2xl border border-teal-200 bg-teal-50/60 p-6 hover:-translate-y-1 hover:shadow-[0_12px_32px_-6px_rgba(13,148,136,0.15)] transition-all duration-200">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-700 text-white">
+                  <Stethoscope className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 text-base font-semibold text-slate-900 group-hover:text-teal-800">Surgery guidance</h2>
+                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                  Know which surgeon to see, whether an operation is needed, and what to ask before you agree.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700">
+                  View surgery care <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </Link>
             </Reveal>

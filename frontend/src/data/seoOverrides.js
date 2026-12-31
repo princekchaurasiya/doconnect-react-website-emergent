@@ -21,7 +21,7 @@ export const POST_SEO = {
     description: "A doctor for a home visit near you on Mumbai's Western line, Borivali to Bandra. Open 24 hours. Not a chat, and not the Central or Harbour line.",
   },
   "doctor-home-visit-cost-mumbai": {
-    description: "Doctor home visit charges in Mumbai are quoted on the call, before the doctor leaves. See what changes the bill. There is no single price for every home.",
+    description: "A single home visit is priced on the call. The monthly plan starts at ₹5,000. 2 home visits free. Doctor call free.",
   },
   "how-to-choose-a-home-visit-doctor-mumbai": {
     description: "Choose a home visit doctor on Mumbai's Western line by who actually comes, whether they refuse unsafe cases, and whether the price is clear.",

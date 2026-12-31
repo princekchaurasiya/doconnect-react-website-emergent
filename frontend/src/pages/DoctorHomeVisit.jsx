@@ -93,6 +93,13 @@ export default function DoctorHomeVisit() {
                 line. {SERVICE_AREA_LINE}
               </p>
             </MaskedLine>
+            <MaskedLine delay={0.36}>
+              <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                Need a doctor more than once this month? The{" "}
+                <Link to="/packages" className="font-semibold text-teal-800 underline">monthly plan</Link>{" "}
+                starts at ₹5,000. In that plan, 2 home visits are free and doctor calls are free.
+              </p>
+            </MaskedLine>
             <MaskedLine delay={0.42}>
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <Link to="/contact" data-testid="dhv-book-btn"

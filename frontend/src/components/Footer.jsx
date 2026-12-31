@@ -29,6 +29,7 @@ export default function Footer() {
                 { label: "Contact", to: "/contact" },
                 { label: "Doctor Home Visit", to: "/doctor-home-visit-mumbai" },
                 { label: "Doctor on Call", to: "/doctor-on-call-mumbai" },
+                { label: "Surgery care", to: "/surgery-care" },
                 { label: "Locations", to: "/locations" },
                 { label: "Packages", to: "/packages" },
                 { label: "Doctors", to: "/doctors" },

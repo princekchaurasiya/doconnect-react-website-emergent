@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 import Picture from "./Picture";
 import { EmergencyNote } from "./CtaBand";
 import { SITE } from "../data/site";
-import { FOUNDER, FOUNDER_ID, COFOUNDER, DOCTOR_PANEL } from "../data/team";
+import { FOUNDER, FOUNDER_ID, COFOUNDER, DOCTOR_PANEL, profilePath } from "../data/team";
 
 /**
  * Co-founders and doctor panel. Reuses the site's existing card language (rounded-3xl photo frame, floating name
@@ -70,11 +70,9 @@ export function CoFounders({ detailed = false }) {
               <blockquote className="mt-6 border-l-4 border-teal-600 pl-5 text-slate-700 italic leading-relaxed">
                 "{FOUNDER.quote}"
               </blockquote>
-              {!detailed ? (
-                <Link to={`/doctors#${FOUNDER_ID}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all" data-testid="founder-read-more">
-                  Read Dr. Jaiswar's full profile <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : null}
+              <Link to={profilePath(FOUNDER_ID)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all" data-testid="founder-read-more">
+                Read Dr. Jaiswar's full profile <ArrowRight className="h-4 w-4" />
+              </Link>
             </CoFounderCard>
           </Reveal>
 
@@ -103,11 +101,10 @@ export function CoFounders({ detailed = false }) {
                   </a>
                   , {COFOUNDER.association.description}. LeadTroopers is a separate business and not part of Doconnect.
                 </p>
-              ) : (
-                <Link to={`/doctors#${COFOUNDER.id}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
-                  Read {COFOUNDER.name.split(" ")[0]}'s full profile <ArrowRight className="h-4 w-4" />
-                </Link>
-              )}
+              ) : null}
+              <Link to={profilePath(COFOUNDER.id)} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
+                Read {COFOUNDER.name.split(" ")[0]}'s full profile <ArrowRight className="h-4 w-4" />
+              </Link>
             </CoFounderCard>
           </Reveal>
         </div>
@@ -139,7 +136,7 @@ const ANOOP_ENTRY = {
   name: FOUNDER.name,
   qualification: FOUNDER.credentials[0],
   credentials: FOUNDER.credentials,
-  role: "Co-Founder",
+  role: "Founder",
   photo: FOUNDER.photo,
   photoAlt: FOUNDER.photoAlt,
   profileHash: FOUNDER_ID,
@@ -177,7 +174,7 @@ export function DoctorPanel({ compact = false }) {
                     </p>
                     {d.role ? <p className="mt-0.5 text-xs font-medium text-teal-700">{d.role}</p> : null}
                     {d.consultationType ? <div className="mt-3"><TeleBadge>{d.consultationType}</TeleBadge></div> : null}
-                    <Link to={`/doctors#${d.profileHash || d.id}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
+                    <Link to={profilePath(d.profileHash || d.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:gap-3 transition-all">
                       View profile <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
@@ -213,7 +210,8 @@ export function DoctorPanel({ compact = false }) {
                     {d.areas ? (
                       <div className="mt-6 rounded-2xl border border-teal-200 bg-teal-50/60 p-5" data-testid="teleconsultation-box">
                         <p className="flex items-center gap-2 text-sm font-semibold text-teal-900">
-                          <Video className="h-4 w-4" /> Teleconsultation: areas of consultation
+                          {d.consultationType ? <Video className="h-4 w-4" /> : <Stethoscope className="h-4 w-4" />}
+                          {d.consultationType ? `${d.consultationType}: areas of consultation` : "Areas of consultation"}
                         </p>
                         <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                           {d.areas.map((a) => (
@@ -222,19 +220,23 @@ export function DoctorPanel({ compact = false }) {
                             </li>
                           ))}
                         </ul>
-                        <p className="mt-4 text-xs text-slate-600 leading-relaxed">
-                          Teleconsultation is not for emergencies. Chest pain, severe breathlessness, a collapse, a
-                          seizure, one-sided weakness or heavy bleeding needs a hospital emergency department.
-                        </p>
+                        {d.consultationType ? (
+                          <p className="mt-4 text-xs text-slate-600 leading-relaxed">
+                            Teleconsultation is not for emergencies. Chest pain, severe breathlessness, a collapse, a
+                            seizure, one-sided weakness or heavy bleeding needs a hospital emergency department.
+                          </p>
+                        ) : null}
+                        <Link to={profilePath(d.profileHash || d.id)} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700">
+                          Read {d.name.replace("Dr. ", "Dr. ")}'s full profile <ArrowRight className="h-4 w-4" />
+                        </Link>
                       </div>
-                    ) : d.profileHash ? (
-                      <p className="mt-6 text-sm text-slate-600 leading-relaxed">
-                        Consultation type and availability are confirmed by our care team when you call.{" "}
-                        <a href={`#${d.profileHash}`} className="font-semibold text-teal-700 underline">Read {d.name.replace("Dr. ", "Dr. ")}'s full profile</a> in the co-founders section above.
-                      </p>
                     ) : (
                       <p className="mt-6 text-sm text-slate-600 leading-relaxed">
-                        Consultation type and availability are confirmed by our care team when you call.
+                        {d.bio ? `${d.bio} ` : ""}
+                        Consultation type and availability are confirmed by our care team when you call.{" "}
+                        <Link to={profilePath(d.profileHash || d.id)} className="font-semibold text-teal-700 underline">
+                          Read {d.name.replace("Dr. ", "Dr. ")}'s full profile
+                        </Link>
                       </p>
                     )}
 

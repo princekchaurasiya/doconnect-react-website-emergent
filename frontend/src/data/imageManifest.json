@@ -667,6 +667,50 @@
    }
   ]
  },
+ "/images/team/purvi-aswani-mishra.jpg": {
+  "dir": "/images/team",
+  "base": "purvi-aswani-mishra",
+  "width": 1000,
+  "height": 1249,
+  "widths": [
+   {
+    "w": 420,
+    "h": 525
+   },
+   {
+    "w": 640,
+    "h": 799
+   },
+   {
+    "w": 960,
+    "h": 1199
+   }
+  ]
+ },
+ "/images/team/anupam-shukla.jpg": {
+  "dir": "/images/team",
+  "base": "anupam-shukla",
+  "width": 408,
+  "height": 510,
+  "widths": [
+   {
+    "w": 408,
+    "h": 510
+   }
+  ]
+ },
+ "/images/team/deepak-bhaskar.jpg": {
+  "dir": "/images/team",
+  "base": "deepak-bhaskar",
+  "width": 231,
+  "height": 289,
+  "widths": [
+   {
+    "w": 231,
+    "h": 289
+   }
+  ]
+ },
  "/images/dr-anoop-jaiswar.jpeg": {
   "dir": "/images",
   "base": "dr-anoop-jaiswar",

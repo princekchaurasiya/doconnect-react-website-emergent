@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { toast } from "sonner";
 import { CalendarCheck, Loader2 } from "lucide-react";
@@ -67,6 +68,7 @@ function serverFieldFromDetail(data) {
 }
 
 export default function BookingForm({ compact = false }) {
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState({
     patient_name: "",
     mobile: "",
@@ -79,6 +81,13 @@ export default function BookingForm({ compact = false }) {
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const requested = searchParams.get("service");
+    const service = requested === "membership" ? "Monthly plan" : requested === "surgery" ? "Surgery guidance" : "";
+    if (!service) return;
+    setForm((prev) => (prev.service ? prev : { ...prev, service }));
+  }, [searchParams]);
 
   const set = (k) => (e) => {
     const value = e.target.value;
@@ -267,6 +276,8 @@ export default function BookingForm({ compact = false }) {
           >
             <option value="">Select a service</option>
             <option value="Doctor Home Visit">Doctor Home Visit</option>
+            <option value="Monthly plan">Monthly plan — ₹5,000, 2 home visits free</option>
+            <option value="Surgery guidance">Surgery guidance</option>
             {SERVICES.map((s) => (
               <option key={s.slug} value={s.name}>
                 {s.name}

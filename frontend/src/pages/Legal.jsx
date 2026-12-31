@@ -25,7 +25,7 @@ const CONTENT = {
       { h: "Appointments", p: "Appointments are confirmed subject to doctor availability. Estimated arrival times are shared in good faith and may vary due to traffic, emergencies or clinical priorities. We communicate delays honestly." },
       { h: "Scope of care", p: "Home visits are suitable for non-emergency medical care. Doconnect services are not a substitute for emergency medical services or hospital care where these are required." },
       { h: "Patient responsibilities", p: "Patients and families agree to share accurate medical history, current medications and allergies, and to follow the treating doctor's advice regarding tests, medication and follow-up." },
-      { h: "Payments", p: "Visit charges are communicated before confirmation. Payment terms are explained at the time of booking. Prices may vary based on location, service type and timing." },
+      { h: "Payments", p: "The monthly plan starts at ₹5,000. In that plan, 2 home visits are free and doctor calls are free. A single visit, and any extra care, is priced before confirmation. Payment terms are explained at the time of booking. Prices may vary based on location, service type and timing." },
       { h: "Website content", p: "Content on this website is for general information. It does not constitute medical advice, diagnosis or treatment. Always consult a qualified doctor for your specific condition." },
       { h: "Contact", p: `Questions about these terms: ${SITE.email} or ${SITE.phoneDisplay}.` },
     ],

@@ -268,15 +268,15 @@ export const POSTS = [
   {
     slug: "doctor-home-visit-cost-mumbai",
     title: "Doctor Home Visit Charges in Mumbai",
-    metaDescription: "Doctor home visit charges in Mumbai are quoted on the call, before the doctor leaves. See what changes the bill. Doconnect does not invent one price for every home.",
+    metaDescription: "A single home visit is priced on the call. The monthly plan starts at ₹5,000. 2 home visits free. Doctor call free.",
     category: "Mumbai Healthcare",
     date: "2026-10-16",
-    updated: "2026-10-16",
+    updated: "2026-12-31",
     readTime: "11 min read",
     image: "/images/stock/doctor-tablet.jpg",
     imageAlt: "Two people holding hands in a comforting gesture",
-    excerpt: "Families ask for a price before they ask for a time. That is fair. Here is how a Mumbai home-visit bill is built, and why a blog should not invent a number for your parent.",
-    directAnswer: "Doconnect tells you the price on the call, before a doctor is sent. The figure depends on the visit itself, the suburb, the time, and whether a procedure such as an injection, a drip, or a dressing is added. Medicines from the pharmacy are separate.",
+    excerpt: "Families ask for a price before they ask for a time. That is fair. A single visit is priced on the call. The monthly plan starts at ₹5,000. 2 home visits are free and doctor calls are free.",
+    directAnswer: "A single Doconnect visit is priced on the call, before a doctor is sent. The monthly plan starts at ₹5,000. In that plan, 2 home visits are free and doctor calls are free. Medicines, procedures and a 3rd visit are separate.",
     further: [
       {
         to: "/packages",
@@ -296,14 +296,14 @@ export const POSTS = [
         h2: "What are the doctor home visit charges?",
         paragraphs: [
           "The charge is the amount Doconnect tells you on 084248 45423 before a doctor is sent. It is for this visit, in this suburb, at this hour. A procedure such as an injection, a drip, or a dressing is named separately if it is needed. Pharmacy medicines are not inside that figure.",
-          "Other clinics publish a starting price or a package with a long list of tests. A starting price is not your price. Ask what this booking costs, then decide.",
+          "A single visit is still priced for that booking. The monthly plan is different: it starts at ₹5,000, and in that plan 2 home visits are free and doctor calls are free. Ask which of the two you are buying, then decide.",
         ],
       },
       {
-        h2: "Why this page does not print a single rupee figure",
+        h2: "Why a single visit still has no one rupee figure",
         paragraphs: [
-          "A fever visit in Andheri West at 11 am is not the same job as a night call in Malad that also needs a drip. Printing one number would be tidy, and it would be wrong for half the people reading it.",
-          "What we will do is tell you, on 084248 45423, the amount for this visit before anyone starts travelling. If you do not like the figure, you can say no. There is no booking fee hiding behind the word consultation.",
+          "A fever visit in Andheri West at 11 am is not the same job as a night call in Malad that also needs a drip. One visit price would be tidy, and it would be wrong for half the people reading it.",
+          "What we will do is tell you, on 084248 45423, the amount for this visit before anyone starts travelling. If you do not like the figure, you can say no. The monthly plan price is published separately: from ₹5,000 a month, with 2 home visits free and doctor call free.",
         ],
       },
       {
@@ -330,7 +330,7 @@ export const POSTS = [
             ],
             [
               "A repeat visit",
-              "A follow-up is quoted again. It is often simpler than the first call, but it is not automatic",
+              "Without the monthly plan, a follow-up is priced again. On the monthly plan, 2 home visits are free",
             ],
           ],
         },
@@ -349,7 +349,7 @@ export const POSTS = [
         h2: "Packages are for repeat care, not for a single fever",
         paragraphs: [
           "One illness does not need a monthly plan. Call, book the visit, and finish. A package starts to make sense when a parent needs the same doctor on a rhythm: sugar and blood pressure reviews, a nurse for dressings, lab collection at home, and a family update after each visit.",
-          "Doconnect's plans are described on the packages page. The monthly amount is still confirmed for that household. A plan built for a bedridden parent is not the plan built for a couple who want a checkup twice a month.",
+          "The monthly plan starts at ₹5,000 and is described on the packages page. In that plan, 2 home visits are free and doctor calls are free. A bedridden parent who also needs nursing is priced beyond that starting plan.",
         ],
       },
       {

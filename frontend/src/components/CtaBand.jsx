@@ -5,6 +5,9 @@ import { SITE } from "../data/site";
 export default function CtaBand({
   title = "Need a doctor at home?",
   text = "Call or WhatsApp Doconnect. We visit only the Western line, from Borivali to Bandra. Not the Central line. Not the Harbour line.",
+  bookTo = "/contact",
+  bookLabel = "Book a Home Visit",
+  whatsapp = SITE.whatsapp,
 }) {
   return (
     <section className="py-16 sm:py-20" data-testid="cta-band">
@@ -14,11 +17,11 @@ export default function CtaBand({
           <p className="mt-3 text-teal-50 max-w-xl mx-auto text-sm sm:text-base">{text}</p>
           <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
             <Link
-              to="/contact"
+              to={bookTo}
               data-testid="ctaband-book-btn"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-teal-800 hover:bg-teal-50 transition-colors"
             >
-              <CalendarCheck className="h-4 w-4" /> Book a Home Visit
+              <CalendarCheck className="h-4 w-4" /> {bookLabel}
             </Link>
             <a
               href={SITE.phoneTel}
@@ -28,7 +31,7 @@ export default function CtaBand({
               <Phone className="h-4 w-4" /> Call {SITE.phoneDisplay}
             </a>
             <a
-              href={SITE.whatsapp}
+              href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="ctaband-whatsapp-btn"

@@ -57,8 +57,37 @@ export const PACKAGES = [
   },
 ];
 
+export const MEMBERSHIP = {
+  slug: "monthly-membership",
+  name: "Monthly membership",
+  priceFrom: 5000,
+  priceLabel: "₹5,000",
+  period: "per month",
+  hook: "2 home visits free. Doctor call free.",
+  summary:
+    "Pay ₹5,000 a month. In that month, 2 home visits are free and doctor calls are free. You do not pay again for those 2 visits or those calls.",
+  includes: [
+    "2 home visits free",
+    "Doctor call free",
+    "On each free home visit, the doctor checks the patient, explains the problem, and gives a prescription",
+    "Home visits only from Borivali to Bandra, on the Western line",
+  ],
+  confirmOnCall: [
+    "Is the plan for one person, or for the family?",
+    "If a free visit is not used this month, can it be used later in the same month?",
+    "What is the price of a 3rd home visit, a nurse, a blood test, an injection, a drip, or medicines?",
+  ],
+  notIncluded: [
+    "Medicines",
+    "Blood tests, nurse visits, injections and drips, unless our team has already said they are in your plan",
+    "A 3rd home visit in the same month",
+    "Hospital or emergency care",
+  ],
+  contactPath: "/contact?service=membership",
+};
+
 export const PRICING_NOTE =
-  "Package pricing depends on the patient's condition, visit frequency and location. Doconnect shares transparent pricing on a quick call — no hidden charges.";
+  "The monthly plan starts at ₹5,000. In that plan, 2 home visits are free and doctor calls are free. A single visit, or any extra care, is priced on the call before it is booked. No hidden charges.";
 
 export const PLAN_INCLUSIONS = [
   "MBBS General Physician doctor home visits",

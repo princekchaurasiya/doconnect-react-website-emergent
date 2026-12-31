@@ -19,7 +19,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const main = NAV.filter((n) =>
-    ["/", "/about", "/services", "/doctor-home-visit-mumbai", "/locations", "/packages", "/blog", "/contact"].includes(n.to)
+    ["/", "/about", "/services", "/doctor-home-visit-mumbai", "/surgery-care", "/packages", "/blog", "/contact"].includes(n.to)
   );
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-md" data-testid="site-header">
