@@ -83,7 +83,7 @@ export default function Doctors() {
             <p className="mt-6 text-slate-600 leading-relaxed">
               Doconnect was founded by Dr. Anoop Jaiswar, a physician with over a decade of clinical and ICU
               experience. Prince Chaurasiya is co-founder and leads technology and operations. Our doctor panel
-              includes Dr. Swaroop Choudhari, Dr. Priyanka Gupta, Dr. Purvi Aswani Mishra, Dr. Anupam Shukla and Dr. Deepak Bhaskar. When you call, we match
+              includes Dr. Swaroop Choudhari, Dr. Priyanka Gupta, Dr. Purvi Aswani Mishra, Dr. Anupam Shukla, Dr. Deepak Bhaskar and Dr. Anuj S Tiwari. When you call, we match
               the right doctor to the patient's need.
             </p>
           </Reveal>

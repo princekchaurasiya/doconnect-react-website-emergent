@@ -24,12 +24,12 @@ echo '<div class="card"><h1>Keywords</h1><p class="muted">Which search terms bro
 if (!$rows) {
     echo '<p class="muted">No keywords recorded yet.</p>';
 } else {
-    echo '<table><thead><tr><th>Keyword</th><th>Match</th><th>Leads</th><th>Won</th><th>Earned ₹</th></tr></thead><tbody>';
+    echo '<div class="table-scroll"><table><thead><tr><th>Keyword</th><th>Match</th><th>Leads</th><th>Won</th><th>Earned ₹</th></tr></thead><tbody>';
     foreach ($rows as $r) {
         echo '<tr><td class="kw">' . h((string) $r['keyword']) . '</td><td>' . h((string) ($r['keyword_match'] ?? '')) . '</td>';
         echo '<td>' . (int) $r['c'] . '</td><td>' . (int) $r['won'] . '</td><td>' . number_format((int) $r['earned']) . '</td></tr>';
     }
-    echo '</tbody></table>';
+    echo '</tbody></table></div>';
 }
 echo '</div>';
 admin_foot();

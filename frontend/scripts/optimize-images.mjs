@@ -108,7 +108,7 @@ for (const file of fs.readdirSync(blogDir).filter((f) => /\.jpe?g$/i.test(f))) {
 }
 
 // Team portraits (prepared by scripts/make-team-photos.mjs into image-src/team/)
-for (const name of ["prince-chaurasiya", "priyanka-gupta", "swaroop-choudhari", "purvi-aswani-mishra", "anupam-shukla", "deepak-bhaskar"]) {
+for (const name of ["prince-chaurasiya", "priyanka-gupta", "swaroop-choudhari", "purvi-aswani-mishra", "anupam-shukla", "deepak-bhaskar", "anuj-s-tiwari"]) {
   const v = await variants({ input: path.join(root, "image-src", "team", `${name}.jpg`), outDirRel: "images/team", base: name, widths: [420, 640, 960], fallback: true });
   manifest[`/images/team/${name}.jpg`] = { dir: "/images/team", base: name, width: v.fallback.w, height: v.fallback.h, widths: v.sizes.map(({ w, h }) => ({ w, h })) };
 }

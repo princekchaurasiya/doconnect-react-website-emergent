@@ -168,11 +168,11 @@ export default function Home() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="/videos/home-visit-poster.jpg"
+                  poster="/videos/home-visit-52s-poster.jpg"
                   data-testid="home-video"
                   aria-label="Doconnect video about doctor home visits, available at night and 24 hours"
                 >
-                  <source src="/videos/home-visit.mp4" type="video/mp4" />
+                  <source src="/videos/home-visit-52s.mp4" type="video/mp4" />
                   Your browser cannot play this video. Call 084248 45423.
                 </video>
               </div>

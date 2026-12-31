@@ -726,5 +726,25 @@
     "h": 1067
    }
   ]
+ },
+ "/images/team/anuj-s-tiwari.jpg": {
+  "dir": "/images/team",
+  "base": "anuj-s-tiwari",
+  "width": 1000,
+  "height": 1250,
+  "widths": [
+   {
+    "w": 420,
+    "h": 525
+   },
+   {
+    "w": 640,
+    "h": 800
+   },
+   {
+    "w": 960,
+    "h": 1200
+   }
+  ]
  }
 }

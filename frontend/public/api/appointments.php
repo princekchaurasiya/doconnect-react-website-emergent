@@ -171,11 +171,12 @@ if ($notifyList !== []) {
     $subject = 'Doconnect: new callback request';
     $text = "Patient: $patientName\nMobile: $mobile\nService: " . ($fields['service'] ?? '-')
         . "\nLocation: " . ($fields['location'] ?? '-');
-    $headers = 'From: noreply@doconnect.org';
+    $from = 'info@doconnect.org';
+    $headers = "From: Doconnect <{$from}>\r\nReply-To: {$from}";
     foreach ($notifyList as $notify) {
         $notify = trim((string) $notify);
         if ($notify !== '' && filter_var($notify, FILTER_VALIDATE_EMAIL)) {
-            @mail($notify, $subject, $text, $headers);
+            @mail($notify, $subject, $text, $headers, '-f' . $from);
         }
     }
 }

@@ -84,13 +84,33 @@ if ($view === 'clicks') {
     if (!$rows) {
         echo '<p class="muted">No clicks yet.</p>';
     } else {
-        echo '<table class="desk"><thead><tr><th>When</th><th>Type</th><th>Patient</th><th>Mobile</th><th>Keyword</th><th>Details</th></tr></thead><tbody>';
+        echo '<div class="table-scroll"><table class="desk"><thead><tr><th>When</th><th>Type</th><th>Patient</th><th>Mobile</th><th>Keyword</th><th>Details</th></tr></thead><tbody>';
         foreach ($rows as $r) {
             echo '<tr><td>' . h(admin_format_ist((string) $r['created_at'])) . '</td><td>' . h((string) $r['event_type']) . '</td>';
             echo '<td>' . h((string) ($r['patient_name'] ?? '')) . '</td><td>' . h((string) ($r['mobile'] ?? '')) . '</td>';
             echo '<td>' . h((string) ($r['keyword'] ?? '')) . '</td><td>' . h((string) ($r['details'] ?? '')) . '</td></tr>';
         }
-        echo '</tbody></table>';
+        echo '</tbody></table></div>';
+        foreach ($rows as $r) {
+            $mobile = (string) ($r['mobile'] ?? '');
+            echo '<div class="mob lead">';
+            echo '<strong>' . h((string) ($r['event_type'] ?? 'Click')) . '</strong>';
+            echo '<div class="lead-line muted">' . h(admin_format_ist((string) $r['created_at'])) . '</div>';
+            if (!empty($r['patient_name'])) {
+                echo '<div class="lead-line"><strong>' . h((string) $r['patient_name']) . '</strong></div>';
+            }
+            if ($mobile !== '') {
+                echo '<div class="lead-line">' . h($mobile) . '</div>';
+                echo '<div class="lead-actions"><a class="call" href="tel:' . h($mobile) . '">Call</a><a class="wa" href="' . h(admin_whatsapp_url($mobile)) . '">WhatsApp</a></div>';
+            }
+            if (!empty($r['keyword'])) {
+                echo '<div class="lead-line"><span class="kw">' . h((string) $r['keyword']) . '</span></div>';
+            }
+            if (!empty($r['details'])) {
+                echo '<div class="lead-line muted">' . h((string) $r['details']) . '</div>';
+            }
+            echo '</div>';
+        }
     }
     echo '</div>';
     admin_foot();
@@ -201,10 +221,10 @@ echo '<p class="muted">Keyword column shows which search term brought the user. 
 
 echo '<div class="filters"><a class="pill' . ($range === 'all' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'all', 'page' => 1, 'from' => '', 'to' => ''])) . '">All dates</a>';
 echo '<a class="pill' . ($range === 'month' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => 'month', 'page' => 1, 'from' => '', 'to' => ''])) . '">This month</a>';
-foreach (['lastmonth' => 'Last month', 'today' => 'Today', 'week' => 'Last 7 days', 'all' => 'All dates'] as $rk => $rl) {
-    echo '<a class="pill dim" href="index.php?' . h(admin_query_string(['range' => $rk, 'page' => 1, 'from' => '', 'to' => ''])) . '">' . h($rl) . '</a>';
+foreach (['lastmonth' => 'Last month', 'today' => 'Today', 'week' => 'Last 7 days'] as $rk => $rl) {
+    echo '<a class="pill' . ($range === $rk ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['range' => $rk, 'page' => 1, 'from' => '', 'to' => ''])) . '">' . h($rl) . '</a>';
 }
-echo '<form method="get" style="display:inline-flex;gap:6px;align-items:center;margin-left:8px">';
+echo '<form method="get" class="date-row">';
 foreach ($_GET as $k => $v) {
     if (!in_array($k, ['from', 'to', 'range'], true) && is_string($v)) {
         echo '<input type="hidden" name="' . h($k) . '" value="' . h($v) . '">';
@@ -239,14 +259,17 @@ echo '<p class="muted">Page ' . $page . ' of ' . $pages . ' · ' . $total . ' ro
 if (!$rows) {
     echo '<p class="muted">No leads in this view.</p>';
 } else {
-    echo '<table class="desk"><thead><tr><th>Date</th><th>Patient</th><th>Keyword</th><th>Request</th><th>Message</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
+    echo '<div class="table-scroll"><table class="desk"><thead><tr><th>Date</th><th>Patient</th><th>Keyword</th><th>Request</th><th>Message</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead><tbody>';
     foreach ($rows as $r) {
         $mob = h((string) $r['mobile']);
-        $wa = 'https://wa.me/91' . preg_replace('/\D+/', '', (string) $r['mobile']);
+        $wa = admin_whatsapp_url((string) $r['mobile']);
         echo '<tr><td>' . admin_format_ist_html((string) $r['created_at']) . '</td>';
         echo '<td><strong>' . h((string) $r['patient_name']) . '</strong><br>' . $mob;
         if ((int) ($r['earned_amount'] ?? 0) > 0) {
             echo '<br><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span>';
+        }
+        if (!empty($r['email'])) {
+            echo '<br><span class="muted">' . h((string) $r['email']) . '</span>';
         }
         echo '<br><a href="tel:' . $mob . '">Call</a> · <a href="' . h($wa) . '">WhatsApp</a></td>';
         echo '<td>';
@@ -266,31 +289,56 @@ if (!$rows) {
         echo '<td>' . h((string) ($r['location'] ?? '')) . '<br><span class="muted">' . h((string) ($r['area'] ?? '')) . ' ' . h((string) ($r['pincode'] ?? '')) . '</span></td>';
         echo '<td>' . h(admin_status_label((string) $r['status'])) . '</td><td>';
         if ($filter !== 'deleted') {
-            echo '<form method="post" style="display:flex;flex-wrap:wrap;gap:4px;max-width:220px">';
-            echo '<input type="hidden" name="update_id" value="' . h((string) $r['id']) . '">';
-            echo '<select name="status" style="width:100%">';
-            foreach (ADMIN_STATUSES as $s) {
-                echo '<option value="' . h($s) . '"' . (($r['status'] ?? '') === $s ? ' selected' : '') . '>' . h(admin_status_label($s)) . '</option>';
-            }
-            echo '</select><input type="number" name="earned_amount" placeholder="₹" style="width:70px" value="' . h((string) ($r['earned_amount'] ?? '')) . '">';
-            echo '<button type="submit" style="padding:6px 8px;font-size:11px">Save</button></form>';
+            admin_lead_update_form($r);
             echo '<form method="post" onsubmit="return confirm(\'Delete?\')" style="margin-top:6px"><input type="hidden" name="soft_delete_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2" style="padding:4px 8px;font-size:11px">Delete</button></form>';
         } else {
             echo '<form method="post"><input type="hidden" name="restore_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2">Restore</button></form>';
         }
         echo '</td></tr>';
     }
-    echo '</tbody></table>';
+    echo '</tbody></table></div>';
     foreach ($rows as $r) {
-        echo '<div class="mob lead"><strong>' . h((string) $r['patient_name']) . '</strong> · ' . admin_format_ist_html((string) $r['created_at']);
-        echo '<br>' . h((string) $r['mobile']) . ' · ' . h(admin_status_label((string) $r['status']));
+        $mobileRaw = (string) $r['mobile'];
+        $mob = h($mobileRaw);
+        echo '<article class="mob lead">';
+        echo '<strong>' . h((string) $r['patient_name']) . '</strong>';
+        echo '<div class="lead-line muted">' . admin_format_ist_html((string) $r['created_at']) . '</div>';
+        echo '<div class="lead-line"><a href="tel:' . $mob . '">' . $mob . '</a> · ' . h(admin_status_label((string) $r['status'])) . '</div>';
+        if (!empty($r['email'])) {
+            echo '<div class="lead-line"><a href="mailto:' . h((string) $r['email']) . '">' . h((string) $r['email']) . '</a></div>';
+        }
+        echo '<div class="lead-actions"><a class="call" href="tel:' . $mob . '">Call</a><a class="wa" href="' . h(admin_whatsapp_url($mobileRaw)) . '">WhatsApp</a></div>';
         if (!empty($r['keyword'])) {
-            echo '<br><span class="kw">' . h((string) $r['keyword']) . '</span>';
+            echo '<div class="lead-line"><span class="kw">' . h((string) $r['keyword']) . '</span>';
+            if (!empty($r['keyword_match'])) {
+                echo ' <span class="muted">' . h((string) $r['keyword_match']) . '</span>';
+            }
+            echo '</div>';
+        }
+        $request = trim((string) ($r['service'] ?? ''));
+        if (!empty($r['preferred_date']) || !empty($r['preferred_slot'])) {
+            $request = trim($request . ' · ' . trim((string) ($r['preferred_date'] ?? '') . ' ' . (string) ($r['preferred_slot'] ?? '')));
+        }
+        if ($request !== '') {
+            echo '<div class="lead-line">' . h($request) . '</div>';
+        }
+        $place = trim((string) ($r['location'] ?? '') . ' ' . (string) ($r['area'] ?? '') . ' ' . (string) ($r['pincode'] ?? ''));
+        if ($place !== '') {
+            echo '<div class="lead-line">' . h($place) . '</div>';
+        }
+        if (!empty($r['message'])) {
+            echo '<div class="lead-line">' . h((string) $r['message']) . '</div>';
         }
         if ((int) ($r['earned_amount'] ?? 0) > 0) {
-            echo '<br><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span>';
+            echo '<div class="lead-line"><span class="amt">₹' . number_format((int) $r['earned_amount']) . '</span></div>';
         }
-        echo '</div>';
+        if ($filter !== 'deleted') {
+            admin_lead_update_form($r);
+            echo '<form method="post" onsubmit="return confirm(\'Delete?\')" style="margin-top:8px"><input type="hidden" name="soft_delete_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2">Delete</button></form>';
+        } else {
+            echo '<form method="post" style="margin-top:8px"><input type="hidden" name="restore_id" value="' . h((string) $r['id']) . '"><button type="submit" class="btn2">Restore</button></form>';
+        }
+        echo '</article>';
     }
 }
 

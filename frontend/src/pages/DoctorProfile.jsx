@@ -122,6 +122,32 @@ export default function DoctorProfile() {
                 </p>
               ) : null}
 
+              {profile.awards ? (
+                <div className="mt-8">
+                  <p className="text-sm font-semibold text-slate-900">Awards and teaching</p>
+                  <ul className="mt-4 space-y-2.5">
+                    {profile.awards.map((item) => (
+                      <li key={item} className="flex gap-2.5 text-sm text-slate-700 leading-relaxed">
+                        <BadgeCheck className="h-5 w-5 text-teal-600 shrink-0" /> {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
+              {profile.publications ? (
+                <div className="mt-8">
+                  <p className="text-sm font-semibold text-slate-900">Research papers and publications</p>
+                  <ul className="mt-4 space-y-2.5">
+                    {profile.publications.map((item) => (
+                      <li key={item} className="flex gap-2.5 text-sm text-slate-700 leading-relaxed">
+                        <BadgeCheck className="h-5 w-5 text-teal-600 shrink-0" /> {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+
               {profile.areas ? (
                 <div className="mt-8 rounded-2xl border border-teal-200 bg-teal-50/60 p-5">
                   <p className="text-sm font-semibold text-teal-900">Areas of consultation</p>

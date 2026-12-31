@@ -75,15 +75,15 @@ if ($spend > 0) {
 }
 echo '</div>';
 
-echo '<h2>All months — Google Ads &amp; domain (imported)</h2><table><thead><tr><th>Month</th><th>Google Ads ₹</th><th>Domain ₹</th><th>Total spend ₹</th></tr></thead><tbody>';
+echo '<h2>All months — Google Ads &amp; domain (imported)</h2><div class="table-scroll"><table><thead><tr><th>Month</th><th>Google Ads ₹</th><th>Domain ₹</th><th>Total spend ₹</th></tr></thead><tbody>';
 foreach ($expAll as $row) {
     echo '<tr><td><a href="dashboard.php?month=' . h($row['m']) . '">' . h($row['m']) . '</a></td>';
     echo '<td>' . number_format((int) $row['ads']) . '</td><td>' . number_format((int) $row['domain']) . '</td>';
     echo '<td>' . number_format((int) $row['total']) . '</td></tr>';
 }
-echo '</tbody></table>';
+echo '</tbody></table></div>';
 
-echo '<h2>' . h($month) . ' expense lines</h2><table><thead><tr><th>Category</th><th>Amount ₹</th></tr></thead><tbody>';
+echo '<h2>' . h($month) . ' expense lines</h2><div class="table-scroll"><table><thead><tr><th>Category</th><th>Amount ₹</th></tr></thead><tbody>';
 if (!$expRows) {
     echo '<tr><td colspan="2" class="muted">No expense lines for this month.</td></tr>';
 } else {
@@ -91,9 +91,9 @@ if (!$expRows) {
         echo '<tr><td>' . h(str_replace('_', ' ', (string) $e['category'])) . '</td><td>' . number_format((int) $e['amount_inr']) . '</td></tr>';
     }
 }
-echo '</tbody></table>';
+echo '</tbody></table></div>';
 
-echo '<h2>Leads stored by month</h2><table><thead><tr><th>Month</th><th>Count</th></tr></thead><tbody>';
+echo '<h2>Leads stored by month</h2><div class="table-scroll"><table><thead><tr><th>Month</th><th>Count</th></tr></thead><tbody>';
 if (!$leadMonths) {
     echo '<tr><td colspan="2" class="muted">No leads.</td></tr>';
 } else {
@@ -101,7 +101,7 @@ if (!$leadMonths) {
         echo '<tr><td>' . h($row['m']) . '</td><td>' . (int) $row['c'] . '</td></tr>';
     }
 }
-echo '</tbody></table>';
+echo '</tbody></table></div>';
 if (count($leadMonths) === 1 && ($leadMonths[0]['m'] ?? '') === '2026-12') {
     echo '<p class="muted">The SQL import you provided contains <strong>only December 2026 leads</strong> (2 Dec – 23 Dec). Older months are not in that file. If you have more months from the old admin, send an export and we can import them.</p>';
 }

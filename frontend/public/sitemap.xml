@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.doconnect.org/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.doconnect.org/about</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.doconnect.org/services</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.doconnect.org/</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.doconnect.org/about</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.doconnect.org/services</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.doconnect.org/doctor-home-visit-mumbai</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.doconnect.org/doctor-on-call-mumbai</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.doconnect.org/surgery-care</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.doconnect.org/locations</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.doconnect.org/packages</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.doconnect.org/doctors</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.doconnect.org/packages</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.doconnect.org/doctors</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.doconnect.org/blog</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.doconnect.org/resources/canada-patients-healthcare-india</loc><changefreq>monthly</changefreq><priority>0.75</priority></url>
-  <url><loc>https://www.doconnect.org/faq</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.doconnect.org/contact</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.doconnect.org/faq</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.doconnect.org/contact</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.doconnect.org/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://www.doconnect.org/terms</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://www.doconnect.org/disclaimer</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
@@ -39,9 +39,17 @@
   <url><loc>https://www.doconnect.org/locations/doctor-home-visit-santacruz</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.doconnect.org/locations/doctor-home-visit-khar</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.doconnect.org/locations/doctor-home-visit-bandra</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-anoop-jaiswar</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/prince-chaurasiya</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-swaroop-choudhari</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-priyanka-gupta</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-purvi-aswani-mishra</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-anupam-shukla</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-deepak-bhaskar</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://www.doconnect.org/doctors/dr-anuj-s-tiwari</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.doconnect.org/blog/doctor-for-home-visit-near-me-mumbai</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/consult.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/doctor-on-call-mumbai-what-families-should-know</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/hero.jpg</image:loc></image:image></url>
-  <url><loc>https://www.doconnect.org/blog/doctor-home-visit-cost-mumbai</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/doctor-tablet.jpg</image:loc></image:image></url>
+  <url><loc>https://www.doconnect.org/blog/doctor-home-visit-cost-mumbai</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/doctor-tablet.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/how-to-choose-a-home-visit-doctor-mumbai</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/consult.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/home-nursing-for-elderly-parents-mumbai</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/elderly.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/night-doctor-at-home-andheri-western-suburbs</loc><lastmod>2026-10-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/stock-1584432810601.jpg</image:loc></image:image></url>
@@ -72,11 +80,4 @@
   <url><loc>https://www.doconnect.org/blog/blood-pressure-monitoring-at-home</loc><lastmod>2026-04-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/stock-1638202993928.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/home-healthcare-options-senior-citizens-mumbai</loc><lastmod>2026-04-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/care.jpg</image:loc></image:image></url>
   <url><loc>https://www.doconnect.org/blog/persistent-cough-when-medical-attention</loc><lastmod>2026-04-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority><image:image><image:loc>https://www.doconnect.org/images/stock/stock-1579684385127.jpg</image:loc></image:image></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-anoop-jaiswar</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/prince-chaurasiya</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-swaroop-choudhari</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-priyanka-gupta</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-purvi-aswani-mishra</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-anupam-shukla</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.doconnect.org/doctors/dr-deepak-bhaskar</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>

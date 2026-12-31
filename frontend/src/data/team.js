@@ -56,6 +56,8 @@ export const COFOUNDER = {
  * consultations go through Doconnect.
  * Dr. Deepak Bhaskar details and photograph were supplied for the panel. Clinic names, other hospital names and
  * another clinic's phone are not listed.
+ * Dr. Anuj S Tiwari details and photograph were supplied for the panel. The hospital named on the earlier profile
+ * screenshots, and that hospital's booking line, are not listed: consultations go through Doconnect.
  */
 export const DOCTOR_PANEL = [
   {
@@ -183,6 +185,44 @@ export const DOCTOR_PANEL = [
       "Arthritis and joint pain",
     ],
   },
+  {
+    id: "dr-anuj-s-tiwari",
+    name: "Dr. Anuj S Tiwari",
+    qualification: "MBBS, DNB (General Medicine)",
+    specialty: "Internal Medicine and Geriatrics",
+    experience: "7+ years' experience",
+    photo: "/images/team/anuj-s-tiwari.jpg",
+    photoAlt: "Dr. Anuj S Tiwari, physician, in a white coat with glasses",
+    registration: null,
+    bio: "Dr. Anuj S Tiwari is a physician in internal medicine and geriatrics. He sees adult and older patients for general medical problems, infections, and care when several conditions are present together. Consultations are arranged through Doconnect.",
+    credentials: [
+      "MBBS — Lokmanya Tilak Municipal Medical College and General Hospital, 2015",
+      "DNB (General Medicine) — Deenanath Mangeshkar Hospital and Research Centre, 2019",
+      "Postgraduate Diploma in Geriatric Medicine — Indira Gandhi National Open University (IGNOU), 2021",
+      "Fellowship in General Infectious Diseases — Christian Medical College, Vellore, 2022",
+      "Certificate Course in Infectious Diseases — Jupiter Hospital, 2026",
+    ],
+    awards: [
+      "Editor, Respiratory System Chapter, Common Medical Emergencies",
+      "Delivered multiple academic lectures on geriatrics, infectious diseases and critical care medicine for undergraduate and postgraduate medical students",
+      "Delivered multiple lectures on general health awareness and preventive healthcare for corporate audiences",
+    ],
+    areas: [
+      "Comprehensive geriatric assessment",
+      "Preventive geriatrics",
+      "Multimorbid complex cases and polypharmacy",
+      "Internal medicine",
+      "Infectious diseases",
+      "Critical care medicine",
+      "Preventive health",
+      "Medical education",
+    ],
+    publications: [
+      "Research paper, \"Early Respiratory Intervention in Victims of Smoke Inhalation: Clinical Profile and Outcome\", Annals of Medicine and Medical Sciences, 2025",
+      "Research paper, \"A Study to Evaluate Post-Acute Sequelae of SARS-CoV-2 Infection (PASC) Conducted in a Tertiary Health Care Centre in India: A Retrospective Cohort Study\", International Journal of Scientific Research (IJSR), 2024",
+      "Research paper, \"Unusual Presentation of Wegener's Granulomatosis in a Young Male\", Journal of the Association of Physicians of India, 2019",
+    ],
+  },
 ];
 
 export function profilePath(id) {
@@ -229,6 +269,8 @@ export const PROFILE_PAGES = [
     consultationType: d.consultationType,
     credentials: d.credentials || [d.qualification],
     areas: d.areas,
+    awards: d.awards,
+    publications: d.publications,
     bio: d.bio,
     registration: d.registration,
   })),
