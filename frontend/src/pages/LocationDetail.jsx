@@ -22,6 +22,7 @@ export default function LocationDetail() {
   const chipSlugs = new Set(loc.nearby.map(linkedNearbyName).filter(Boolean).map((l) => l.slug));
   const others = nearbyLocations(loc.slug, 8).filter((l) => !chipSlugs.has(l.slug)).slice(0, 3);
   const guide = AREA_BLOG_MAP[loc.slug] ? POSTS.find((p) => p.slug === AREA_BLOG_MAP[loc.slug]) : null;
+  const isBorivali = loc.slug === "borivali";
 
   return (
     <>
@@ -34,7 +35,7 @@ export default function LocationDetail() {
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Locations", path: "/locations" },
-            { name: loc.name, path },
+            { name: isBorivali ? "Borivali, Mumbai" : loc.name, path },
           ]),
           faqSchema(loc.faq),
         ]}
@@ -46,20 +47,26 @@ export default function LocationDetail() {
             <ChevronRight className="h-3 w-3" />
             <Link to="/locations" className="hover:text-teal-700">Locations</Link>
             <ChevronRight className="h-3 w-3" />
-            <span className="text-slate-700 font-medium">{loc.name}</span>
+            <span className="text-slate-700 font-medium">{isBorivali ? "Borivali, Mumbai" : loc.name}</span>
           </nav>
           <Reveal className="mt-8">
-            <span className="inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-700">
-              <Clock className="h-3.5 w-3.5" /> Available 24/7 in {loc.name}
-            </span>
+            {isBorivali ? null : (
+              <span className="inline-flex items-center gap-2 rounded-full border border-teal-200/70 bg-teal-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-teal-700">
+                <Clock className="h-3.5 w-3.5" /> Available 24/7 in {loc.name}
+              </span>
+            )}
             <h1 className="mt-5 text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]" data-testid="location-heading">
               {loc.h1}
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">{loc.intro}</p>
-            <p className="mt-4 text-base font-semibold text-slate-900" data-testid="location-service-line">{SERVICE_AREA_LINE}</p>
-            <div className="mt-6">
-              <NapBlock />
-            </div>
+            {isBorivali ? null : (
+              <>
+                <p className="mt-4 text-base font-semibold text-slate-900" data-testid="location-service-line">{SERVICE_AREA_LINE}</p>
+                <div className="mt-6">
+                  <NapBlock />
+                </div>
+              </>
+            )}
             {guide ? (
               <p className="mt-4 text-base text-slate-700">
                 Before you call, read{" "}
@@ -69,29 +76,83 @@ export default function LocationDetail() {
                 .
               </p>
             ) : null}
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <Link to="/contact" data-testid="location-book-btn"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">
-                <CalendarCheck className="h-4 w-4" /> Book a Home Visit
-              </Link>
-              <a href={SITE.phoneTel} data-testid="location-call-btn"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-6 py-3.5 text-sm font-semibold text-slate-800 hover:border-teal-300 hover:text-teal-700 transition-colors">
-                <Phone className="h-4 w-4" /> Call {SITE.phoneDisplay}
-              </a>
-              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" data-testid="location-whatsapp-btn"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 px-6 py-3.5 text-sm font-semibold text-green-700 hover:bg-green-100 transition-colors">
-                WhatsApp Us
-              </a>
-            </div>
+            {isBorivali ? (
+              <div className="mt-8">
+                <a href={SITE.phoneTel} data-testid="location-call-btn"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">
+                  <Phone className="h-4 w-4" /> Call {SITE.phoneDisplay}
+                </a>
+                <p className="mt-3 text-sm text-slate-600">
+                  Or message on{" "}
+                  <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" data-testid="location-whatsapp-btn" className="font-semibold text-teal-800 underline">
+                    WhatsApp
+                  </a>
+                  .
+                </p>
+              </div>
+            ) : (
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <Link to="/contact" data-testid="location-book-btn"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">
+                  <CalendarCheck className="h-4 w-4" /> Book a Home Visit
+                </Link>
+                <a href={SITE.phoneTel} data-testid="location-call-btn"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 px-6 py-3.5 text-sm font-semibold text-slate-800 hover:border-teal-300 hover:text-teal-700 transition-colors">
+                  <Phone className="h-4 w-4" /> Call {SITE.phoneDisplay}
+                </a>
+                <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" data-testid="location-whatsapp-btn"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-green-200 bg-green-50 px-6 py-3.5 text-sm font-semibold text-green-700 hover:bg-green-100 transition-colors">
+                  WhatsApp Us
+                </a>
+              </div>
+            )}
           </Reveal>
 
-          <div className="mt-12 space-y-5">
-            {loc.body.map((p, i) => (
-              <Reveal key={i}>
-                <p className="text-slate-600 leading-relaxed">{p}</p>
-              </Reveal>
-            ))}
-          </div>
+          {loc.sections ? (
+            <div className="mt-12 space-y-10">
+              {loc.sections.map((section) => (
+                <Reveal key={section.h2}>
+                  <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">{section.h2}</h2>
+                  {section.paragraphs.map((p) => (
+                    <p key={p} className="mt-4 text-slate-600 leading-relaxed">{p}</p>
+                  ))}
+                  {section.items ? (
+                    <div className="mt-6 space-y-5">
+                      {section.items.map((item) => (
+                        <div key={item.h3}>
+                          <h3 className="text-base font-semibold text-slate-900">{item.h3}</h3>
+                          <p className="mt-2 text-slate-600 leading-relaxed">{item.text}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </Reveal>
+              ))}
+              <p className="text-slate-600 leading-relaxed">
+                Nearby Western line pages:{" "}
+                <Link className="font-semibold text-teal-800 underline" to={locationPath("kandivali")}>Kandivali</Link>
+                {", "}
+                <Link className="font-semibold text-teal-800 underline" to={locationPath("malad")}>Malad</Link>
+                {" and "}
+                <Link className="font-semibold text-teal-800 underline" to={locationPath("goregaon")}>Goregaon</Link>
+                . Service pages:{" "}
+                <Link className="font-semibold text-teal-800 underline" to="/doctor-home-visit-mumbai">doctor home visit</Link>
+                {", "}
+                <Link className="font-semibold text-teal-800 underline" to="/services/injection-administration-at-home">injection administration</Link>
+                {" and "}
+                <Link className="font-semibold text-teal-800 underline" to="/services/iv-fluid-therapy-at-home">IV fluid therapy</Link>
+                .
+              </p>
+            </div>
+          ) : (
+            <div className="mt-12 space-y-5">
+              {loc.body.map((p, i) => (
+                <Reveal key={i}>
+                  <p className="text-slate-600 leading-relaxed">{p}</p>
+                </Reveal>
+              ))}
+            </div>
+          )}
 
           <Reveal className="mt-12">
             <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">Services available in {loc.name}</h2>
@@ -107,6 +168,13 @@ export default function LocationDetail() {
                 </li>
               ))}
             </ul>
+            {isBorivali ? (
+              <div className="mt-5 space-y-2 text-sm text-slate-600 leading-relaxed">
+                <p>Injections and IV fluids in Borivali need a valid doctor's prescription, and the patient must be suitable for care at home.</p>
+                <p>Mental health support is an enquiry. Call to ask. It is not a separate psychiatry clinic.</p>
+                <p>A doctor visit for sudden illness is a home consultation. It is not a separate urgent-care unit. Chest pain, collapse, or severe breathlessness needs emergency hospital care.</p>
+              </div>
+            ) : null}
           </Reveal>
 
           <Reveal className="mt-12">
@@ -134,7 +202,7 @@ export default function LocationDetail() {
               {loc.faq.map((f, i) => (
                 <details key={f.q} className="group rounded-2xl border border-slate-200/80 bg-white p-5 open:border-teal-300 transition-colors" data-testid={`location-faq-${i}`}>
                   <summary className="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-slate-900 list-none">
-                    {f.q}
+                    {isBorivali ? <h3 className="text-sm font-semibold text-slate-900">{f.q}</h3> : f.q}
                     <span className="text-teal-600 group-open:rotate-45 transition-transform text-lg leading-none">+</span>
                   </summary>
                   <p className="mt-3 text-sm text-slate-600 leading-relaxed">{f.a}</p>

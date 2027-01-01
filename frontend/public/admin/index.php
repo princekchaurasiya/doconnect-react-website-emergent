@@ -230,7 +230,7 @@ foreach ($_GET as $k => $v) {
         echo '<input type="hidden" name="' . h($k) . '" value="' . h($v) . '">';
     }
 }
-echo '<input type="date" name="from" style="width:auto"><input type="date" name="to" style="width:auto"><button type="submit" class="btn2">Apply</button></form></div>';
+echo '<input type="date" name="from" aria-label="From date"><input type="date" name="to" aria-label="To date"><button type="submit" class="btn2">Apply</button></form></div>';
 
 echo '<span class="pills">';
 echo '<a class="pill' . ($filter === 'all' ? '' : ' dim') . '" href="index.php?' . h(admin_query_string(['filter' => 'all', 'page' => 1])) . '">All ' . $allN . '</a>';

@@ -179,7 +179,9 @@ function admin_head(string $title): void
     .muted{color:#64748b;font-size:12px}
     .kw{background:#f0fdf4;padding:2px 6px;border-radius:4px;font-size:12px}
     .amt{color:#0f766e;font-weight:700}
-    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;max-width:100%}
+    .date-row{display:inline-flex;gap:6px;align-items:center;margin-left:8px;max-width:100%}
+    .date-row input[type=date]{width:auto;min-width:0}
     .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
     .lead-update{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
     .lead-update select{width:auto;min-width:120px;flex:1}
@@ -196,9 +198,11 @@ function admin_head(string $title): void
       nav a{margin-right:0;padding:4px 0}
       .card{padding:14px}
       .filters{width:100%}
-      .filters input[type=search]{max-width:none!important;flex:1 1 100%}
-      .filters input[type=date],.filters input[type=month]{width:100%!important;flex:1 1 140px}
-      .date-row{display:flex;flex-wrap:wrap;gap:6px;width:100%;margin-left:0!important}
+      .filters input[type=search]{max-width:none!important;flex:1 1 100%;min-width:0}
+      .filters input[type=month]{width:100%!important;min-width:0}
+      .date-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%;margin:4px 0 0}
+      .date-row input[type=date]{width:100%!important;min-width:0;max-width:100%}
+      .date-row button{grid-column:1/-1;width:100%;min-height:42px}
       .desk{display:none}
       .mob{display:block}
       .lead{border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}

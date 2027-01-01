@@ -7,24 +7,77 @@ export const LOCATIONS = [
   {
     slug: "borivali",
     name: "Borivali",
-    title: "Doctor Home Visit in Borivali, East & West | Doconnect",
-    h1: "Doctor Home Visit in Borivali, East and West",
-    metaDescription: "Book a doctor home visit in Borivali East or West. Borivali is the north end of our Western line area, Borivali to Bandra. Open 24 hours. Call 084248 45423.",
-    intro: "Doconnect comes to the house in Borivali East and West. Borivali is the northern end of our Western line area. We do not travel north of Borivali, and we do not visit the Central line or the Harbour line.",
+    title: "Doctor Home Visit in Borivali, Mumbai | Doconnect",
+    h1: "Doctor Home Visit in Borivali, Mumbai",
+    metaDescription: "Doctor home visit in Borivali East and West, Mumbai. Borivali is the north end of Doconnect's Western line area, from Borivali to Bandra. Call 084248 45423.",
+    intro: "A doctor can come to the house in Borivali East and Borivali West. Borivali is the northern end of Doconnect's Western line visits in Mumbai. Dahisar and places further north are outside this area, and so are the Central line and the Harbour line.",
     body: [
-      "Families in Borivali book Doconnect when a parent cannot face the train or a cab to a clinic. The visit covers a consultation at home, and, when already prescribed, an injection, a dressing, a sugar check or a drip.",
-      "Borivali is further from our Andheri West office than Jogeshwari, so the arrival window is longer. Ask for that window on the call. We would rather give a later honest time than a fast one we cannot keep.",
-      "Call or WhatsApp 084248 45423 with the patient's age, the problem, and the building. IC Colony, Gorai, Shimpoli and the station side are all worth naming, because the lanes are not all the same drive.",
+      "Families in Borivali book a home visit when a parent should not manage the station stairs, a cab, or a clinic wait. The doctor examines the patient at home. An injection, dressing, sugar check or drip is arranged only when it has already been prescribed and the patient is suitable for care at home.",
+      "The office is in Andheri West, so a Borivali visit is a longer drive than a visit in Jogeshwari. Ask for the arrival window on the call. A later honest time is better than a short promise the road will not keep.",
     ],
-    nearby: ["Kandivali","Malad","Goregaon"],
-    faq: [
+    sections: [
       {
-        q: "Do you come to Borivali?",
-        a: "Yes. Borivali is the north end of our Western line visits, East and West. We do not go further north, and we do not cover the Central or Harbour lines.",
+        h2: "Where a doctor can visit in Borivali",
+        paragraphs: [
+          "Borivali East and Borivali West are both on this Western line stretch. Name the building, the society, and a landmark the watchman will recognise. IC Colony, Gorai, Shimpoli and the station side are different drives, so the arrival window depends on the exact address.",
+        ],
+        items: [
+          {
+            h3: "Borivali West",
+            text: "Homes towards IC Colony, Shimpoli and the lanes off the station side can book a doctor at home. Say West when you call, because the road from Andheri West is not the same as the East side.",
+          },
+          {
+            h3: "Borivali East",
+            text: "Borivali East is covered as part of the same Western line area. Give the building name and a nearby landmark. An address that has left the Western line is not covered.",
+          },
+          {
+            h3: "What is outside Borivali coverage",
+            text: "Dahisar, and homes further north, are not in this service. Central line and Harbour line addresses are not covered either. If the address is outside, the call will say so.",
+          },
+        ],
       },
       {
-        q: "Is a night visit possible in Borivali?",
-        a: "The phone line is open 24 hours. Whether a doctor can come that night depends on the problem and on who is free. Ask for the arrival window before you agree.",
+        h2: "What a Borivali home visit can include",
+        paragraphs: [
+          "The usual request is a doctor consultation at home for fever, a follow-up, or a parent who should not travel. Related home services can be arranged from the same call when they fit the prescription and the patient's condition.",
+        ],
+        items: [
+          {
+            h3: "Doctor consultation",
+            text: "A general physician visit at home in Borivali. See the doctor home visit page for what the visit covers.",
+          },
+          {
+            h3: "Prescribed injection or IV fluid",
+            text: "Injections and IV fluids are given only against a valid doctor's prescription, and only if the patient is suitable for care at home. They are not started on request alone.",
+          },
+          {
+            h3: "Mental health enquiry",
+            text: "Mental health support is an enquiry, not a separate psychiatry clinic. Call and ask. A doctor visit may be arranged, or the family may be advised to see the right specialist. This is not crisis care.",
+          },
+        ],
+      },
+    ],
+    nearby: ["Kandivali", "Malad", "Goregaon"],
+    faq: [
+      {
+        q: "Do you come to Borivali East and Borivali West in Mumbai?",
+        a: "Yes. Both Borivali East and Borivali West are in the Doconnect home-visit area. Borivali is the north end of that Western line stretch, from Borivali to Bandra. Dahisar and places further north are not covered.",
+      },
+      {
+        q: "Do you visit Dahisar or areas north of Borivali?",
+        a: "No. Home visits stop at Borivali on the north side. Dahisar and further north are outside the area. Central line and Harbour line homes are not covered either.",
+      },
+      {
+        q: "Is a night doctor visit possible in Borivali?",
+        a: "The phone line is open 24 hours. Whether a doctor can come to Borivali that night depends on the problem and on who is free. Ask for the arrival window before you agree. Chest pain, collapse, or severe breathlessness needs emergency hospital care, not a home visit.",
+      },
+      {
+        q: "Can an injection or IV drip be given at home in Borivali?",
+        a: "Only with a valid doctor's prescription, and only if the patient is suitable for care at home. The team checks the prescription before the visit. A new illness should start with a doctor consultation.",
+      },
+      {
+        q: "Is mental health support a booked service in Borivali?",
+        a: "It is an enquiry. Call 084248 45423 and say what help is needed. Doconnect does not run a separate psychiatry clinic. A doctor home visit can be discussed, or the family can be guided to specialist care. Thoughts of self-harm need emergency or crisis help immediately.",
       },
     ],
   },

@@ -16,14 +16,18 @@ import { PROFILE_PAGES, profilePath } from "./team";
  *    <lastmod> at all rather than a made-up one.
  */
 export const PAGE_LASTMOD = {
-  "/locations/doctor-home-visit-borivali": "2026-12-24", // title, H1, description and intro rewritten
+  "/locations/doctor-home-visit-borivali": "2027-01-01", // Borivali Mumbai title, locality sections, FAQs and service notes
+  "/services/urgent-care-at-home": "2027-01-01", // renamed from Urgent Care at Home
+  "/services/mental-health-support-at-home": "2027-01-01", // clarified as an enquiry
+  "/services/injection-administration-at-home": "2027-01-01", // prescription and suitability disclaimer
+  "/services/iv-fluid-therapy-at-home": "2027-01-01", // prescription and suitability disclaimer
+  "/services": "2027-01-01", // service names updated
   "/": "2026-12-31", // founder title, doctor profile pages, monthly membership
   "/about": "2026-12-31", // founder title
   "/doctors": "2026-12-31", // founder title, Purvi, Anupam and Deepak on panel, profile pages
   "/packages": "2026-12-31", // monthly membership from ₹5,000
   "/faq": "2026-12-31", // membership questions
   "/contact": "2026-12-31", // membership and surgery enquiry on the booking form
-  "/services": "2026-12-31", // surgery guidance card
   "/surgery-care": "2026-12-31", // surgery guidance page
 };
 

@@ -87,6 +87,11 @@ export default function ServiceDetail() {
               {service.name} in Mumbai
             </h1>
             <p className="mt-6 text-base sm:text-lg text-slate-600 leading-relaxed">{service.intro}</p>
+            {service.disclaimer ? (
+              <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 leading-relaxed" data-testid="service-disclaimer">
+                {service.disclaimer}
+              </p>
+            ) : null}
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Link to="/contact" data-testid="service-book-btn"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-sm font-semibold text-white hover:bg-teal-800 transition-colors">
